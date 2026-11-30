@@ -1,0 +1,712 @@
+
+"use strict";
+
+// =====================================================
+// CRM EMPRESARIAL
+// DASHBOARD, SESIONES Y SELECTOR MULTIEMPRESA
+// =====================================================
+
+document.addEventListener("DOMContentLoaded", async () => {
+
+    // =================================================
+    // ICONOS SVG LOCALES
+    // =================================================
+
+    const icons = {
+
+        dashboard: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+
+        chat: '<path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/>',
+
+        calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
+
+        users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.9"/><circle cx="9" cy="7" r="4"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/>',
+
+        user: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/>',
+
+        check: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+
+        assign: '<path d="M3 7h18l-4-4M21 17H3l4 4M21 7l-4 4M3 17l4-4"/>',
+
+        activity: '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+
+        tasks: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v4H9zM9 12l2 2 4-4M9 18h6"/>',
+
+        building: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 21v-4h6v4M8 7h2M14 7h2M8 12h2M14 12h2"/>',
+
+        bot: '<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M12 3v4M8 12h.01M16 12h.01M9 16h6"/>',
+
+        chart: '<path d="M3 3v18h18M8 16v-5M13 16V7M18 16V4"/>',
+
+        settings: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+
+        wallet: '<rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 9h18M16 13h5v4h-5a2 2 0 0 1 0-4z"/>',
+
+        medical: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 7v10M7 12h10"/>',
+
+        car: '<path d="m5 11 2-6h10l2 6M3 17v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4zM5 17v3M19 17v3M7 14h1M16 14h1"/>',
+
+        legal: '<path d="M12 3v18M5 21h14M4 7h16M7 7l-4 8h8L7 7M17 7l-4 8h8l-4-8"/>'
+
+    };
+
+    function icon(name) {
+
+        return `
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.7"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+                ${icons[name] || icons.building}
+            </svg>
+        `;
+
+    }
+
+    document.querySelectorAll("[data-icon]").forEach(element => {
+        element.innerHTML = icon(element.dataset.icon);
+    });
+
+    // =================================================
+    // ELEMENTOS PRINCIPALES
+    // =================================================
+
+    const selector = document.getElementById("empresa");
+    const grid = document.getElementById("companiesGrid");
+    const dashboardView = document.getElementById("dashboardView");
+    const moduleView = document.getElementById("moduleView");
+
+    const menuItems = document.querySelectorAll(".menu-item");
+    const logout = document.querySelector(".logout");
+
+    // =================================================
+    // ESTADO DEL SISTEMA
+    // =================================================
+
+    let usuarioActual = null;
+    let empresas = [];
+    let empresaActual = null;
+    let moduloActual = "Dashboard";
+
+    selector.disabled = true;
+    selector.replaceChildren();
+    grid.replaceChildren();
+
+    dashboardView.hidden = true;
+    moduleView.hidden = true;
+
+    menuItems.forEach(boton => {
+        boton.disabled = true;
+    });
+
+    // =================================================
+    // CONFIGURACIÓN VISUAL DE EMPRESAS
+    // =================================================
+
+    const estilosEmpresas = {
+
+        mundicredit: {
+            descripcion: "Servicios financieros",
+            color: "#2563eb",
+            fondo: "#eff6ff",
+            icono: "wallet"
+        },
+
+        mundisalud: {
+            descripcion: "Servicios médicos",
+            color: "#16a34a",
+            fondo: "#ecfdf5",
+            icono: "medical"
+        },
+
+        mundicars: {
+            descripcion: "Servicios automotrices",
+            color: "#ea580c",
+            fondo: "#fff7ed",
+            icono: "car"
+        },
+
+        mundilegal: {
+            descripcion: "Servicios legales",
+            color: "#7c3aed",
+            fondo: "#f5f3ff",
+            icono: "legal"
+        }
+
+    };
+
+    // =================================================
+    // FUNCIONES AUXILIARES
+    // =================================================
+
+    function mostrarTexto(id, texto) {
+
+        const elemento = document.getElementById(id);
+
+        if (elemento) {
+            elemento.textContent = texto;
+        }
+
+    }
+
+    function mostrarEstado(texto) {
+
+        const banner = document.querySelector(".demo-banner");
+
+        if (banner) {
+            banner.textContent = texto;
+        }
+
+    }
+
+    function puedeVerGeneral() {
+
+        return usuarioActual &&
+            ["administrador", "supervisor"]
+                .includes(usuarioActual.rol);
+
+    }
+
+    // =================================================
+    // FECHA ACTUAL
+    // =================================================
+
+    mostrarTexto(
+        "currentDate",
+        new Intl.DateTimeFormat("es-EC", {
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+            timeZone: "America/Guayaquil"
+        }).format(new Date())
+    );
+
+    // =================================================
+    // VALIDAR SESIÓN DEL USUARIO
+    // =================================================
+
+    async function cargarSesion() {
+
+        try {
+
+            const response = await fetch("/api/auth/sesion", {
+
+                method: "GET",
+                credentials: "same-origin",
+                cache: "no-store"
+
+            });
+
+            if (response.status === 401) {
+
+                window.location.replace("/login.html");
+                return false;
+
+            }
+
+            if (!response.ok) {
+                throw new Error("No se pudo consultar la sesión.");
+            }
+
+            const data = await response.json();
+
+            if (!data.usuario ||
+                !Array.isArray(data.empresas)) {
+
+                throw new Error("Sesión no válida.");
+
+            }
+
+            usuarioActual = data.usuario;
+
+            empresas = data.empresas.map(empresa => {
+
+                const estilo = Object.hasOwn(
+                    estilosEmpresas,
+                    empresa.codigo
+                ) ? estilosEmpresas[empresa.codigo] : {
+                    descripcion: "Gestión empresarial",
+                    color: "#2563eb",
+                    fondo: "#eff6ff",
+                    icono: "building"
+                };
+
+                const colorValido =
+                    /^#[0-9a-f]{6}$/i.test(empresa.color || "");
+
+                return {
+
+                    id: empresa.id,
+                    codigo: empresa.codigo,
+                    nombre: empresa.nombre,
+                    descripcion: estilo.descripcion,
+                    color: colorValido
+                        ? empresa.color
+                        : estilo.color,
+                    fondo: estilo.fondo,
+                    icono: estilo.icono
+
+                };
+
+            });
+
+            if (empresas.length === 0) {
+
+                mostrarEstado("No tienes empresas autorizadas.");
+                return false;
+
+            }
+
+            return true;
+
+        } catch (error) {
+
+            console.error("Error de sesión:", error.message);
+
+            mostrarEstado(
+                "No se pudo verificar la sesión. Actualiza la página."
+            );
+
+            return false;
+
+        }
+
+    }
+
+    // =================================================
+    // PERFIL REAL DEL USUARIO
+    // =================================================
+
+    function cargarPerfil() {
+
+        const avatar = document.querySelector(".profile .avatar");
+        const nombre = document.querySelector(".profile strong");
+        const rol = document.querySelector(".profile small");
+
+        const roles = {
+            administrador: "Administrador",
+            supervisor: "Supervisor",
+            asesor: "Asesor"
+        };
+
+        const iniciales = usuarioActual.nombre
+            .trim()
+            .split(/\s+/)
+            .slice(0, 2)
+            .map(palabra => palabra.charAt(0).toUpperCase())
+            .join("");
+
+        if (avatar) {
+            avatar.textContent = iniciales;
+        }
+
+        if (nombre) {
+            nombre.textContent = usuarioActual.nombre;
+        }
+
+        if (rol) {
+            rol.textContent =
+                roles[usuarioActual.rol] || usuarioActual.rol;
+        }
+
+        const titulo = document.querySelector(
+            ".topbar-left strong"
+        );
+
+        if (titulo) {
+            titulo.textContent = "Panel empresarial";
+        }
+
+        mostrarEstado(
+            "Sesión autenticada · Módulos en desarrollo"
+        );
+
+        const footer = document.querySelector(".sidebar-footer");
+
+        if (footer) {
+
+            footer.replaceChildren();
+
+            const punto = document.createElement("span");
+            punto.className = "status-dot";
+
+            footer.append(punto, " Sesión activa");
+
+        }
+
+    }
+
+    // =================================================
+    // SELECTOR DE EMPRESAS AUTORIZADAS
+    // =================================================
+
+    function cargarSelector() {
+
+        selector.replaceChildren();
+
+        if (puedeVerGeneral()) {
+
+            selector.add(
+                new Option("Vista corporativa", "general")
+            );
+
+        }
+
+        empresas.forEach(empresa => {
+
+            selector.add(
+                new Option(empresa.nombre, empresa.codigo)
+            );
+
+        });
+
+        selector.disabled = false;
+
+    }
+
+    // =================================================
+    // RENDERIZAR TARJETAS DE EMPRESAS
+    // =================================================
+
+    function renderEmpresas() {
+
+        const lista = empresaActual === "general"
+            ? empresas
+            : empresas.filter(e => e.codigo === empresaActual);
+
+        grid.replaceChildren();
+
+        lista.forEach(empresa => {
+
+            const tarjeta = document.createElement("article");
+
+            tarjeta.className = "company-card";
+
+            tarjeta.style.setProperty(
+                "--company-color", empresa.color
+            );
+
+            tarjeta.style.setProperty(
+                "--company-bg", empresa.fondo
+            );
+
+            tarjeta.innerHTML = `
+                <div class="company-header">
+
+                    <div class="company-logo">
+                        ${icon(empresa.icono)}
+                    </div>
+
+                    <div>
+                        <h3></h3>
+                        <p></p>
+                    </div>
+
+                </div>
+
+                <div class="company-footer">
+
+                    <span class="company-status">
+                        <span class="status-dot"></span>
+                        Activa
+                    </span>
+
+                    <button type="button"
+                            class="company-button">
+                    </button>
+
+                </div>
+            `;
+
+            tarjeta.querySelector("h3").textContent =
+                empresa.nombre;
+
+            tarjeta.querySelector("p").textContent =
+                empresa.descripcion;
+
+            const boton = tarjeta.querySelector(".company-button");
+
+            boton.dataset.empresa = empresa.codigo;
+
+            boton.textContent = empresaActual === "general"
+                ? "Ingresar →"
+                : "Ver clientes →";
+
+            grid.appendChild(tarjeta);
+
+        });
+
+    }
+
+    // =================================================
+    // CAMBIAR EMPRESA
+    // =================================================
+
+    function cambiarEmpresa(codigo) {
+
+        if (!usuarioActual) return;
+
+        const empresa = empresas.find(e => e.codigo === codigo);
+
+        if (codigo === "general" && puedeVerGeneral()) {
+
+            empresaActual = "general";
+
+        } else if (empresa) {
+
+            empresaActual = empresa.codigo;
+
+        } else {
+
+            return;
+
+        }
+
+        selector.value = empresaActual;
+
+        mostrarTexto(
+            "dashboardTitle",
+            empresa
+                ? `Dashboard · ${empresa.nombre}`
+                : "Dashboard corporativo"
+        );
+
+        mostrarTexto(
+            "dashboardLabel",
+            empresa
+                ? "GESTIÓN POR EMPRESA"
+                : "RESUMEN GENERAL"
+        );
+
+        mostrarTexto(
+            "dashboardDescription",
+            empresa
+                ? `Espacio de trabajo independiente de ${empresa.nombre}.`
+                : "Monitoreo de las empresas autorizadas."
+        );
+
+        mostrarTexto(
+            "totalEmpresas",
+            empresa
+                ? "01"
+                : String(empresas.length).padStart(2, "0")
+        );
+
+        mostrarTexto(
+            "companiesTitle",
+            empresa
+                ? "Empresa seleccionada"
+                : "Empresas autorizadas"
+        );
+
+        renderEmpresas();
+        abrirModulo("Dashboard");
+
+    }
+
+    selector.addEventListener("change", () => {
+
+        cambiarEmpresa(selector.value);
+
+    });
+
+    grid.addEventListener("click", event => {
+
+        const boton = event.target.closest("[data-empresa]");
+
+        if (!boton || !usuarioActual) return;
+
+        if (empresaActual === "general") {
+
+            cambiarEmpresa(boton.dataset.empresa);
+
+        } else {
+
+            abrirModulo("Clientes");
+
+        }
+
+    });
+
+    // =================================================
+    // NAVEGACIÓN ENTRE MÓDULOS
+    // =================================================
+
+    function abrirModulo(nombre) {
+
+        if (!usuarioActual) return;
+
+        moduloActual = nombre;
+
+        menuItems.forEach(boton => {
+
+            boton.classList.toggle(
+                "active",
+                boton.dataset.module === moduloActual
+            );
+
+        });
+
+        mostrarTexto("breadcrumb", `Inicio / ${nombre}`);
+
+        if (nombre === "Dashboard") {
+
+            dashboardView.hidden = false;
+            moduleView.hidden = true;
+
+        } else {
+
+            dashboardView.hidden = true;
+            moduleView.hidden = false;
+
+            mostrarTexto("moduleTitle", nombre);
+
+            const empresa = empresas.find(
+                e => e.codigo === empresaActual
+            );
+
+            let descripcion = empresa
+                ? `Espacio de trabajo de ${empresa.nombre}.`
+                : "Vista corporativa del módulo.";
+
+            if (nombre === "CHATAPP" && !empresa) {
+
+                descripcion =
+                    "Selecciona una empresa para acceder a su espacio de conversaciones.";
+
+            }
+
+            mostrarTexto("moduleDescription", descripcion);
+
+        }
+
+    }
+
+    menuItems.forEach(boton => {
+
+        boton.addEventListener("click", () => {
+
+            abrirModulo(boton.dataset.module);
+
+        });
+
+    });
+
+    document.getElementById("backDashboard")
+        .addEventListener("click", () => {
+
+            abrirModulo("Dashboard");
+
+        });
+
+    // =================================================
+    // CONTRAER MENÚ LATERAL
+    // =================================================
+
+    document.getElementById("menuToggle")
+        .addEventListener("click", () => {
+
+            document.body.classList.toggle("sidebar-collapsed");
+
+        });
+
+    // =================================================
+    // CERRAR SESIÓN REAL
+    // =================================================
+
+    let cerrandoSesion = false;
+
+    if (logout) {
+
+        logout.addEventListener("click", async event => {
+
+            event.preventDefault();
+
+            if (cerrandoSesion) return;
+
+            cerrandoSesion = true;
+
+            const textoOriginal = logout.textContent;
+
+            logout.textContent = "Cerrando sesión...";
+
+            try {
+
+                const response = await fetch("/api/auth/logout", {
+
+                    method: "POST",
+                    credentials: "same-origin"
+
+                });
+
+                if (!response.ok && response.status !== 401) {
+
+                    throw new Error(
+                        "No se pudo cerrar la sesión."
+                    );
+
+                }
+
+                usuarioActual = null;
+                empresas = [];
+
+                window.location.replace("/login.html");
+
+            } catch (error) {
+
+                alert(error.message);
+
+                logout.textContent = textoOriginal;
+                cerrandoSesion = false;
+
+            }
+
+        });
+
+    }
+
+    // =================================================
+    // VERIFICAR AL REGRESAR CON EL BOTÓN DEL NAVEGADOR
+    // =================================================
+
+    window.addEventListener("pageshow", event => {
+
+        if (event.persisted) {
+
+            window.location.reload();
+
+        }
+
+    });
+
+    // =================================================
+    // INICIALIZACIÓN DEL SISTEMA
+    // =================================================
+
+    mostrarEstado("Verificando sesión...");
+
+    const sesionValida = await cargarSesion();
+
+    if (!sesionValida) return;
+
+    cargarPerfil();
+    cargarSelector();
+
+    menuItems.forEach(boton => {
+        boton.disabled = false;
+    });
+
+    if (puedeVerGeneral()) {
+
+        cambiarEmpresa("general");
+
+    } else {
+
+        cambiarEmpresa(empresas[0].codigo);
+
+    }
+
+});

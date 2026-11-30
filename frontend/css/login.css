@@ -1,0 +1,464 @@
+
+/* =====================================================
+   CRM EMPRESARIAL
+   DISEÑO CORPORATIVO - LOGIN
+===================================================== */
+
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --navy: #0f2038;
+    --text: #172b4d;
+    --muted: #64748b;
+    --border: #dbe3ed;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    background: #f1f5f9;
+    color: var(--text);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+.login-container {
+    display: grid;
+    grid-template-columns: 48% 52%;
+    min-height: 100vh;
+}
+
+/* PANEL CORPORATIVO */
+
+.corporate-panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 48px 60px;
+    background: linear-gradient(
+        145deg,
+        #0b172b 0%,
+        #122b49 60%,
+        #173d68 100%
+    );
+    color: white;
+}
+
+.corporate-panel::before,
+.corporate-panel::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.corporate-panel::before {
+    width: 480px;
+    height: 480px;
+    background: rgba(59, 130, 246, 0.08);
+    top: -230px;
+    right: -180px;
+}
+
+.corporate-panel::after {
+    width: 500px;
+    height: 500px;
+    background: rgba(59, 130, 246, 0.06);
+    bottom: -270px;
+    left: -180px;
+}
+
+/* IDENTIDAD CORPORATIVA */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.brand-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    font-size: 16px;
+    font-weight: 800;
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35);
+}
+
+.brand-info h1 {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.brand-info span {
+    display: block;
+    margin-top: 5px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #a6bad3;
+}
+
+/* CONTENIDO CORPORATIVO */
+
+.corporate-content {
+    max-width: 580px;
+    padding: 65px 0;
+    animation: appear 0.8s ease both;
+}
+
+.corporate-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #93c5fd;
+    border: 1px solid rgba(147, 197, 253, 0.25);
+    background: rgba(59, 130, 246, 0.09);
+    padding: 10px 16px;
+    border-radius: 30px;
+    margin-bottom: 28px;
+}
+
+.corporate-content h2 {
+    font-size: clamp(32px, 3.4vw, 54px);
+    line-height: 1.16;
+    letter-spacing: -1.8px;
+    font-weight: 750;
+}
+
+.corporate-content h2 span {
+    display: block;
+    color: #60a5fa;
+    margin-top: 8px;
+}
+
+.corporate-content p {
+    color: #b8c9dd;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-top: 25px;
+    max-width: 440px;
+}
+
+/* EMPRESAS */
+
+.companies {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 38px;
+    max-width: 460px;
+}
+
+.company {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.05);
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.25s ease;
+}
+
+.company:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.company-dot {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+.mundicredit .company-dot {
+    background: #60a5fa;
+    box-shadow: 0 0 12px #60a5fa;
+}
+
+.mundisalud .company-dot {
+    background: #4ade80;
+    box-shadow: 0 0 12px #4ade80;
+}
+
+.mundicars .company-dot {
+    background: #fb923c;
+    box-shadow: 0 0 12px #fb923c;
+}
+
+.mundilegal .company-dot {
+    background: #c4b5fd;
+    box-shadow: 0 0 12px #c4b5fd;
+}
+
+.corporate-footer {
+    color: #94a3b8;
+    font-size: 12px;
+    letter-spacing: 0.4px;
+    line-height: 1.6;
+}
+
+/* PANEL DE ACCESO */
+
+.access-panel {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8fafc;
+    padding: 60px 40px 100px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 440px;
+    animation: appear 0.65s ease both;
+}
+
+.access-label {
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.login-card h2 {
+    font-size: 40px;
+    color: var(--navy);
+    font-weight: 750;
+    letter-spacing: -1.5px;
+    margin-top: 18px;
+}
+
+.login-description {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.6;
+    margin-top: 10px;
+    margin-bottom: 36px;
+}
+
+/* FORMULARIO */
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 650;
+    color: #334155;
+    margin-bottom: 10px;
+}
+
+.form-group input {
+    width: 100%;
+    height: 55px;
+    border: 1px solid var(--border);
+    background: white;
+    border-radius: 10px;
+    padding: 0 16px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.form-group input::placeholder {
+    color: #94a3b8;
+}
+
+.form-group input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+}
+
+.password-container {
+    position: relative;
+}
+
+.password-container input {
+    padding-right: 90px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    font-family: inherit;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* BOTÓN PRINCIPAL */
+
+.login-button {
+    width: 100%;
+    height: 55px;
+    border: none;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    color: white;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 650;
+    cursor: pointer;
+    box-shadow: 0 7px 18px rgba(37, 99, 235, 0.22);
+    transition: 0.25s ease;
+    margin-top: 10px;
+}
+
+.login-button:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.35);
+}
+
+.login-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.85;
+}
+
+.login-button span {
+    font-size: 21px;
+}
+
+/* MENSAJES */
+
+.login-message {
+    padding: 14px;
+    border-radius: 8px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1d4ed8;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.login-message[hidden] {
+    display: none;
+}
+
+/* SEGURIDAD Y PIE DE PÁGINA */
+
+.security-info {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 24px;
+    border-top: 1px solid #e2e8f0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.access-footer {
+    position: absolute;
+    bottom: 25px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 11px;
+    color: #94a3b8;
+    line-height: 1.9;
+}
+
+/* ANIMACIONES */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* DISEÑO RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .corporate-panel {
+        padding: 35px;
+    }
+
+    .company {
+        padding: 14px 12px;
+    }
+}
+
+@media (max-width: 800px) {
+    .login-container {
+        grid-template-columns: 1fr;
+    }
+
+    .corporate-panel {
+        padding: 30px;
+    }
+
+    .corporate-content {
+        padding: 40px 0;
+    }
+
+    .corporate-content h2 {
+        font-size: 36px;
+    }
+
+    .access-panel {
+        min-height: 600px;
+        padding: 45px 25px 100px;
+    }
+
+    .login-card h2 {
+        font-size: 34px;
+    }
+}
+
+@media (max-width: 380px) {
+    .companies {
+        grid-template-columns: 1fr;
+    }
+
+    .brand-info h1 {
+        font-size: 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

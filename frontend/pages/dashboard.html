@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | CRM EMPRESARIAL</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+
+    <div class="app">
+
+        <!-- MENÚ LATERAL -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+                <div class="brand-logo">CRM</div>
+                <div>
+                    <h1>EMPRESARIAL</h1>
+                    <small>GESTIÓN CORPORATIVA</small>
+                </div>
+            </div>
+
+            <!-- SELECTOR MULTIEMPRESA -->
+
+            <div class="company-selector">
+                <label for="empresa">EMPRESA ACTUAL</label>
+
+                <select id="empresa">
+                    <option value="general">Vista corporativa</option>
+                    <option value="mundicredit">MundiCredit</option>
+                    <option value="mundisalud">MundiSalud</option>
+                    <option value="mundicars">MundiCars</option>
+                    <option value="mundilegal">MundiLegal</option>
+                </select>
+            </div>
+
+            <!-- NAVEGACIÓN -->
+
+            <nav class="navigation">
+
+                <p class="menu-label">GESTIÓN PRINCIPAL</p>
+
+                <button class="menu-item active" data-module="Dashboard">
+                    <span class="menu-icon" data-icon="dashboard"></span>
+                    Dashboard
+                </button>
+
+                <button class="menu-item" data-module="CHATAPP">
+                    <span class="menu-icon" data-icon="chat"></span>
+                    CHATAPP
+                </button>
+
+                <button class="menu-item" data-module="Calendario">
+                    <span class="menu-icon" data-icon="calendar"></span>
+                    Calendario
+                </button>
+
+                <p class="menu-label">GESTIÓN COMERCIAL</p>
+
+                <button class="menu-item" data-module="Clientes">
+                    <span class="menu-icon" data-icon="users"></span>
+                    Clientes
+                </button>
+
+                <button class="menu-item" data-module="Activar / Inactivar clientes">
+                    <span class="menu-icon" data-icon="check"></span>
+                    Activar / Inactivar clientes
+                </button>
+
+                <button class="menu-item" data-module="Asesores">
+                    <span class="menu-icon" data-icon="user"></span>
+                    Asesores
+                </button>
+
+                <button class="menu-item" data-module="Asignaciones">
+                    <span class="menu-icon" data-icon="assign"></span>
+                    Asignaciones
+                </button>
+
+                <button class="menu-item" data-module="Seguimientos">
+                    <span class="menu-icon" data-icon="activity"></span>
+                    Seguimientos
+                </button>
+
+                <button class="menu-item" data-module="Tareas">
+                    <span class="menu-icon" data-icon="tasks"></span>
+                    Tareas
+                </button>
+
+                <p class="menu-label">ADMINISTRACIÓN</p>
+
+                <button class="menu-item" data-module="Empresas">
+                    <span class="menu-icon" data-icon="building"></span>
+                    Empresas
+                </button>
+
+                <button class="menu-item" data-module="Usuarios">
+                    <span class="menu-icon" data-icon="users"></span>
+                    Usuarios
+                </button>
+
+                <button class="menu-item" data-module="Automatizaciones">
+                    <span class="menu-icon" data-icon="bot"></span>
+                    Automatizaciones
+                </button>
+
+                <button class="menu-item" data-module="Reportes">
+                    <span class="menu-icon" data-icon="chart"></span>
+                    Reportes
+                </button>
+
+                <button class="menu-item" data-module="Configuración">
+                    <span class="menu-icon" data-icon="settings"></span>
+                    Configuración
+                </button>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <span class="status-dot"></span>
+                Entorno de presentación
+            </div>
+
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+
+        <div class="main-area">
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button id="menuToggle" class="icon-button"
+                            aria-label="Abrir o cerrar menú">
+                        ☰
+                    </button>
+
+                    <div>
+                        <strong>Panel de administración</strong>
+                        <small id="breadcrumb">Inicio / Dashboard</small>
+                    </div>
+
+                </div>
+
+                <div class="topbar-right">
+
+                    <span class="current-date" id="currentDate"></span>
+
+                    <div class="profile">
+                        <div class="avatar">DP</div>
+                        <div>
+                            <strong>Demostración</strong>
+                            <small>Vista de presentación</small>
+                        </div>
+                    </div>
+
+                    <a href="/login.html" class="logout">
+                        Salir
+                    </a>
+
+                </div>
+
+            </header>
+
+            <main class="content">
+
+                <div class="demo-banner">
+                    <span class="status-dot"></span>
+                    Vista preliminar · Módulos en desarrollo
+                </div>
+
+                <!-- DASHBOARD -->
+
+                <section id="dashboardView">
+
+                    <div class="page-heading">
+                        <div>
+                            <span class="eyebrow" id="dashboardLabel">
+                                RESUMEN GENERAL
+                            </span>
+
+                            <h2 id="dashboardTitle">
+                                Dashboard corporativo
+                            </h2>
+
+                            <p id="dashboardDescription">
+                                Monitoreo de las operaciones de todas las empresas.
+                            </p>
+                        </div>
+
+                        <div class="period">
+                            Resumen operativo
+                        </div>
+                    </div>
+
+                    <!-- INDICADORES -->
+
+                    <div class="stats-grid">
+
+                        <article class="stat-card">
+                            <div class="stat-header">
+                                <span>Empresas</span>
+                                <div class="stat-icon blue" data-icon="building"></div>
+                            </div>
+                            <strong id="totalEmpresas">04</strong>
+                            <small>Empresas del grupo</small>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-header">
+                                <span>Clientes</span>
+                                <div class="stat-icon green" data-icon="users"></div>
+                            </div>
+                            <strong>—</strong>
+                            <small>Pendiente de conexión</small>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-header">
+                                <span>Asesores</span>
+                                <div class="stat-icon purple" data-icon="user"></div>
+                            </div>
+                            <strong>—</strong>
+                            <small>Pendiente de conexión</small>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-header">
+                                <span>Seguimientos</span>
+                                <div class="stat-icon orange" data-icon="activity"></div>
+                            </div>
+                            <strong>—</strong>
+                            <small>Pendiente de conexión</small>
+                        </article>
+
+                    </div>
+
+                    <!-- EMPRESAS -->
+
+                    <div class="section-heading">
+                        <div>
+                            <h3 id="companiesTitle">Empresas del grupo</h3>
+                            <p>Selecciona una empresa para consultar su espacio de trabajo.</p>
+                        </div>
+                    </div>
+
+                    <div class="companies-grid" id="companiesGrid"></div>
+
+                    <!-- RESUMEN INFERIOR -->
+
+                    <div class="bottom-grid">
+
+                        <article class="panel">
+                            <h3>Actividad comercial</h3>
+                            <p>Resumen de clientes y seguimientos</p>
+
+                            <div class="empty-state">
+                                <div class="empty-icon" data-icon="chart"></div>
+                                <strong>Sin indicadores disponibles</strong>
+                                <span>Los datos se mostrarán al conectar los módulos.</span>
+                            </div>
+                        </article>
+
+                        <article class="panel">
+                            <h3>Actividad reciente</h3>
+                            <p>Últimos movimientos del sistema</p>
+
+                            <div class="empty-state">
+                                <div class="empty-icon" data-icon="activity"></div>
+                                <strong>Sin actividad disponible</strong>
+                                <span>Consulta aquí los movimientos registrados.</span>
+                            </div>
+                        </article>
+
+                    </div>
+
+                </section>
+
+                <!-- VISTA DE MÓDULOS -->
+
+                <section id="moduleView" hidden>
+
+                    <div class="page-heading">
+                        <div>
+                            <span class="eyebrow">GESTIÓN EMPRESARIAL</span>
+                            <h2 id="moduleTitle"></h2>
+                            <p id="moduleDescription"></p>
+                        </div>
+                    </div>
+
+                    <article class="panel module-panel">
+
+                        <div class="empty-state">
+                            <div class="empty-icon" data-icon="settings"></div>
+                            <h3>Módulo en desarrollo</h3>
+                            <span>
+                                Este espacio será habilitado en la siguiente etapa.
+                            </span>
+
+                            <button id="backDashboard" class="primary-button">
+                                Volver al dashboard
+                            </button>
+                        </div>
+
+                    </article>
+
+                </section>
+
+                <footer class="main-footer">
+                    <span>© 2026 CRM EMPRESARIAL</span>
+                    <span>Departamento de Sistemas</span>
+                </footer>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <script src="/js/dashboard.js" defer></script>
+
+</body>
+</html>
