@@ -10,11 +10,15 @@ const PgSession = require("connect-pg-simple")(session);
 const pool = require("./db/pool");
 const authRoutes = require("./routes/auth");
 const seguridadRoutes = require("./routes/seguridad");
+const rolesRoutes = require("./routes/roles");
+const empresasRoutes = require("./routes/empresas");
+const crearProteccionCSRF = require("./middleware/csrf");
 
 const app = express();
 
 const PORT = process.env.PORT || 3002;
 const HOST = process.env.HOST || "127.0.0.1";
+const APP_ORIGIN = process.env.APP_ORIGIN;
 
 const SESSION_SECRET = process.env.SESSION_SECRET;
 const SESSION_MAX_AGE = Number(
@@ -35,7 +39,29 @@ if (!Number.isSafeInteger(SESSION_MAX_AGE) ||
     console.error("SESSION_MAX_AGE no valido.");
     process.exit(1);
 }
+// VALIDAR ORIGEN AUTORIZADO
 
+try {
+
+    const origen = new URL(APP_ORIGIN);
+
+    if (
+        !["http:", "https:"].includes(origen.protocol) ||
+        origen.origin !== APP_ORIGIN ||
+        (
+            process.env.NODE_ENV === "production" &&
+            origen.protocol !== "https:"
+        )
+    ) {
+        throw new Error("Origen no valido.");
+    }
+
+} catch (error) {
+
+    console.error("APP_ORIGIN no configurado o no valido.");
+    process.exit(1);
+
+}
 // ==========================================
 // SEGURIDAD
 // ==========================================
@@ -43,6 +69,7 @@ if (!Number.isSafeInteger(SESSION_MAX_AGE) ||
 app.disable("x-powered-by");
 
 app.use(helmet());
+app.use("/api", crearProteccionCSRF(APP_ORIGIN));
 
 app.use(express.json({ limit: "1mb" }));
 app.use(express.urlencoded({ extended: true }));
@@ -89,6 +116,8 @@ app.use("/api/auth", (req, res, next) => {
 // ==========================================
 
 app.use("/api/seguridad", seguridadRoutes);
+app.use("/api/roles", rolesRoutes);
+app.use("/api/empresas", empresasRoutes);
 // ==========================================
 // PROTEGER PÁGINAS PRIVADAS
 // ==========================================

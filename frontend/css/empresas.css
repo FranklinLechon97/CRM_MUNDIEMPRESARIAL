@@ -1,0 +1,1629 @@
+
+/* =====================================================
+   CRM MUNDIEMPRESARIAL
+   MÓDULO DE GESTIÓN DE EMPRESAS
+   ===================================================== */
+
+.emp-module {
+
+    --emp-primary: #2563eb;
+    --emp-primary-hover: #1d4ed8;
+    --emp-text: #0f172a;
+    --emp-muted: #64748b;
+    --emp-border: #e2e8f0;
+    --emp-success: #16a34a;
+    --emp-danger: #dc2626;
+    --emp-background: #f8fafc;
+
+    width: 100%;
+    min-width: 0;
+    color: var(--emp-text);
+    font-family: inherit;
+
+}
+
+.emp-module *,
+.emp-module *::before,
+.emp-module *::after {
+
+    box-sizing: border-box;
+
+}
+
+.emp-module [hidden] {
+
+    display: none !important;
+
+}
+
+/* =====================================================
+   1. ENCABEZADO PRINCIPAL
+   ===================================================== */
+
+.emp-header {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 26px;
+
+}
+
+.emp-header-content {
+
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+}
+
+.emp-eyebrow {
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--emp-primary);
+    text-transform: uppercase;
+
+}
+
+.emp-header h2 {
+
+    margin: 0;
+    font-size: 27px;
+    font-weight: 750;
+    letter-spacing: -0.8px;
+    color: var(--emp-text);
+
+}
+
+.emp-header p {
+
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--emp-muted);
+
+}
+
+/* =====================================================
+   2. BOTONES GENERALES
+   ===================================================== */
+
+.emp-btn {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 42px;
+    padding: 10px 17px;
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+
+}
+
+.emp-btn svg {
+
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+
+}
+
+.emp-btn:hover:not(:disabled) {
+
+    transform: translateY(-1px);
+
+}
+
+.emp-btn:disabled {
+
+    opacity: 0.5;
+    cursor: not-allowed;
+
+}
+
+.emp-btn-primary {
+
+    color: #ffffff;
+    background: var(--emp-primary);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.16);
+
+}
+
+.emp-btn-primary:hover:not(:disabled) {
+
+    background: var(--emp-primary-hover);
+
+}
+
+.emp-btn-secondary {
+
+    background: #ffffff;
+    border-color: var(--emp-border);
+    color: #475569;
+
+}
+
+.emp-btn-secondary:hover:not(:disabled) {
+
+    background: #f1f5f9;
+
+}
+
+.emp-btn-danger {
+
+    color: #ffffff;
+    background: var(--emp-danger);
+
+}
+
+.emp-btn-danger:hover:not(:disabled) {
+
+    background: #b91c1c;
+
+}
+
+.emp-btn-success {
+
+    color: #ffffff;
+    background: var(--emp-success);
+
+}
+
+.emp-btn-success:hover:not(:disabled) {
+
+    background: #15803d;
+
+}
+
+/* =====================================================
+   3. TARJETAS DE INDICADORES
+   ===================================================== */
+
+.emp-stats {
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+
+}
+
+.emp-stat {
+
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    gap: 17px;
+
+    min-height: 125px;
+    padding: 23px;
+
+    background: #ffffff;
+    border: 1px solid var(--emp-border);
+    border-radius: 14px;
+
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+
+}
+
+.emp-stat:hover {
+
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(15, 23, 42, 0.07);
+
+}
+
+.emp-stat-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 53px;
+    height: 53px;
+    flex-shrink: 0;
+
+    border-radius: 13px;
+
+}
+
+.emp-stat-icon svg {
+
+    width: 25px;
+    height: 25px;
+
+}
+
+.emp-stat-total .emp-stat-icon {
+
+    background: #eff6ff;
+    color: #2563eb;
+
+}
+
+.emp-stat-active .emp-stat-icon {
+
+    background: #ecfdf5;
+    color: #16a34a;
+
+}
+
+.emp-stat-inactive .emp-stat-icon {
+
+    background: #fef2f2;
+    color: #dc2626;
+
+}
+
+.emp-stat-content {
+
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+}
+
+.emp-stat-label {
+
+    color: var(--emp-muted);
+    font-size: 12px;
+    font-weight: 500;
+
+}
+
+.emp-stat-value {
+
+    color: var(--emp-text);
+    font-size: 30px;
+    font-weight: 750;
+    line-height: 1;
+    letter-spacing: -1px;
+
+}
+
+.emp-stat-detail {
+
+    font-size: 11px;
+    color: #94a3b8;
+
+}
+
+/* =====================================================
+   4. CONTENEDOR PRINCIPAL
+   ===================================================== */
+
+.emp-panel {
+
+    width: 100%;
+    min-width: 0;
+
+    background: #ffffff;
+    border: 1px solid var(--emp-border);
+    border-radius: 14px;
+
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+
+}
+
+.emp-panel-header {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 15px;
+    padding: 22px;
+
+    border-bottom: 1px solid var(--emp-border);
+
+}
+
+.emp-panel-title h3 {
+
+    margin: 0 0 6px;
+    font-size: 16px;
+    font-weight: 700;
+
+}
+
+.emp-panel-title p {
+
+    margin: 0;
+    font-size: 12px;
+    color: var(--emp-muted);
+
+}
+
+/* =====================================================
+   5. BUSCADOR Y FILTROS
+   ===================================================== */
+
+.emp-toolbar {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 12px;
+    padding: 18px 22px;
+
+}
+
+.emp-search {
+
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    flex: 1;
+    min-width: 180px;
+    max-width: 380px;
+
+}
+
+.emp-search svg {
+
+    position: absolute;
+    left: 13px;
+
+    width: 17px;
+    height: 17px;
+
+    color: #94a3b8;
+    pointer-events: none;
+
+}
+
+.emp-search input {
+
+    width: 100%;
+    height: 42px;
+
+    padding: 10px 13px 10px 40px;
+
+    border: 1px solid var(--emp-border);
+    border-radius: 9px;
+
+    background: #ffffff;
+    color: var(--emp-text);
+
+    font-family: inherit;
+    font-size: 13px;
+
+    outline: none;
+
+}
+
+.emp-search input::placeholder {
+
+    color: #94a3b8;
+
+}
+
+.emp-search input:focus {
+
+    border-color: var(--emp-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+
+}
+
+.emp-filters {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+}
+
+.emp-select {
+
+    min-height: 42px;
+    padding: 10px 14px;
+
+    background: #ffffff;
+    border: 1px solid var(--emp-border);
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 13px;
+    color: #475569;
+
+    outline: none;
+    cursor: pointer;
+
+}
+
+.emp-select:focus {
+
+    border-color: var(--emp-primary);
+
+}
+
+/* =====================================================
+   6. TABLA DE EMPRESAS
+   ===================================================== */
+
+.emp-table-wrap {
+
+    width: 100%;
+    overflow-x: auto;
+
+}
+
+.emp-table {
+
+    width: 100%;
+    min-width: 760px;
+
+    border-collapse: collapse;
+    text-align: left;
+
+}
+
+.emp-table thead {
+
+    background: #f8fafc;
+
+}
+
+.emp-table th {
+
+    padding: 15px 20px;
+
+    border-top: 1px solid #f1f5f9;
+    border-bottom: 1px solid var(--emp-border);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: var(--emp-muted);
+
+    white-space: nowrap;
+
+}
+
+.emp-table td {
+
+    padding: 18px 20px;
+
+    border-bottom: 1px solid #f1f5f9;
+
+    font-size: 13px;
+    color: #334155;
+    vertical-align: middle;
+
+}
+
+.emp-table tbody tr:last-child td {
+
+    border-bottom: none;
+
+}
+
+.emp-table tbody tr:hover {
+
+    background: #f8fafc;
+
+}
+
+/* =====================================================
+   7. IDENTIDAD VISUAL DE CADA EMPRESA
+   ===================================================== */
+
+.emp-company {
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+}
+
+.emp-company-logo {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+
+    border-radius: 11px;
+
+    background: var(--emp-company-bg, #eff6ff);
+    color: var(--emp-company-color, #2563eb);
+
+    font-size: 15px;
+    font-weight: 750;
+
+    overflow: hidden;
+
+}
+
+.emp-company-logo svg {
+
+    width: 22px;
+    height: 22px;
+
+}
+
+.emp-company-logo img {
+
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+
+}
+
+.emp-company-info {
+
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    min-width: 0;
+
+}
+
+.emp-company-name {
+
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--emp-text);
+
+}
+
+.emp-company-description {
+
+    max-width: 250px;
+
+    font-size: 11px;
+    color: var(--emp-muted);
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+}
+
+.emp-code {
+
+    display: inline-flex;
+
+    padding: 5px 8px;
+
+    background: #f1f5f9;
+    border-radius: 5px;
+
+    font-family: monospace;
+    font-size: 11px;
+    color: #475569;
+
+}
+
+.emp-color {
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 11px;
+    color: var(--emp-muted);
+
+}
+
+.emp-color-dot {
+
+    width: 16px;
+    height: 16px;
+
+    border-radius: 5px;
+    border: 1px solid rgba(15, 23, 42, 0.1);
+
+    background: var(--emp-company-color, #2563eb);
+
+}
+
+/* =====================================================
+   8. ESTADO DE LA EMPRESA
+   ===================================================== */
+
+.emp-status {
+
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 6px 11px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+}
+
+.emp-status::before {
+
+    content: "";
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+    background: currentColor;
+
+}
+
+.emp-status-active {
+
+    color: #15803d;
+    background: #dcfce7;
+
+}
+
+.emp-status-inactive {
+
+    color: #b91c1c;
+    background: #fee2e2;
+
+}
+
+/* =====================================================
+   9. BOTONES DE ACCIONES
+   ===================================================== */
+
+.emp-actions {
+
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+}
+
+.emp-action {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    background: #ffffff;
+    border: 1px solid var(--emp-border);
+    border-radius: 8px;
+
+    color: #64748b;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+
+}
+
+.emp-action svg {
+
+    width: 16px;
+    height: 16px;
+
+}
+
+.emp-action-view:hover {
+
+    color: #475569;
+    background: #f1f5f9;
+
+}
+
+.emp-action-edit:hover {
+
+    color: #2563eb;
+    background: #eff6ff;
+    border-color: #bfdbfe;
+
+}
+
+.emp-action-disable:hover {
+
+    color: #dc2626;
+    background: #fef2f2;
+    border-color: #fecaca;
+
+}
+
+.emp-action-enable:hover {
+
+    color: #16a34a;
+    background: #ecfdf5;
+    border-color: #bbf7d0;
+
+}
+
+.emp-action:disabled {
+
+    opacity: 0.4;
+    cursor: not-allowed;
+
+}
+
+/* =====================================================
+   10. PIE DE TABLA
+   ===================================================== */
+
+.emp-panel-footer {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 12px;
+    padding: 17px 22px;
+
+    border-top: 1px solid var(--emp-border);
+
+    font-size: 12px;
+    color: var(--emp-muted);
+
+}
+
+/* =====================================================
+   11. MODAL
+   ===================================================== */
+
+.emp-modal-overlay {
+
+    position: fixed;
+    inset: 0;
+    z-index: 1500;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(15, 23, 42, 0.58);
+    backdrop-filter: blur(3px);
+
+    animation: emp-fade-in 0.18s ease;
+
+}
+
+.emp-modal {
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    max-width: 620px;
+    max-height: calc(100dvh - 40px);
+
+    background: #ffffff;
+    border-radius: 17px;
+
+    overflow: hidden;
+
+    box-shadow: 0 24px 80px rgba(15, 23, 42, 0.25);
+
+    animation: emp-modal-in 0.22s ease;
+
+}
+
+.emp-modal-small {
+
+    max-width: 450px;
+
+}
+
+.emp-modal-header {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+    padding: 23px 25px;
+
+    border-bottom: 1px solid var(--emp-border);
+
+}
+
+.emp-modal-header h3 {
+
+    margin: 0 0 5px;
+
+    font-size: 19px;
+    font-weight: 700;
+
+}
+
+.emp-modal-header p {
+
+    margin: 0;
+    font-size: 12px;
+    color: var(--emp-muted);
+
+}
+
+.emp-modal-close {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 33px;
+    height: 33px;
+    flex-shrink: 0;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #f1f5f9;
+    color: #64748b;
+
+    cursor: pointer;
+
+}
+
+.emp-modal-close svg {
+
+    width: 18px;
+    height: 18px;
+
+}
+
+.emp-modal-close:hover {
+
+    background: #fee2e2;
+    color: #dc2626;
+
+}
+
+.emp-modal form {
+
+    display: flex;
+    flex-direction: column;
+
+    min-height: 0;
+
+}
+
+.emp-modal-body {
+
+    padding: 25px;
+    overflow-y: auto;
+
+}
+
+.emp-modal-footer {
+
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+
+    gap: 10px;
+    padding: 18px 25px;
+
+    border-top: 1px solid var(--emp-border);
+    background: #f8fafc;
+
+}
+
+/* =====================================================
+   12. FORMULARIO DE EMPRESAS
+   ===================================================== */
+
+.emp-form-grid {
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+
+}
+
+.emp-field {
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    min-width: 0;
+
+}
+
+.emp-field-full {
+
+    grid-column: 1 / -1;
+
+}
+
+.emp-field label {
+
+    font-size: 12px;
+    font-weight: 650;
+    color: #334155;
+
+}
+
+.emp-required {
+
+    color: #dc2626;
+
+}
+
+.emp-field input,
+.emp-field textarea,
+.emp-field select {
+
+    width: 100%;
+    min-height: 43px;
+
+    padding: 11px 13px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+
+    background: #ffffff;
+    color: var(--emp-text);
+
+    font-family: inherit;
+    font-size: 13px;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+
+}
+
+.emp-field textarea {
+
+    min-height: 95px;
+    resize: vertical;
+
+}
+
+.emp-field input:focus,
+.emp-field textarea:focus,
+.emp-field select:focus {
+
+    border-color: var(--emp-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+
+}
+
+.emp-field input:read-only,
+.emp-field input:disabled {
+
+    background: #f1f5f9;
+    color: #64748b;
+
+}
+
+.emp-field small {
+
+    color: var(--emp-muted);
+    font-size: 11px;
+    line-height: 1.5;
+
+}
+
+.emp-color-picker {
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+}
+
+.emp-color-picker input[type="color"] {
+
+    width: 48px;
+    height: 43px;
+    flex-shrink: 0;
+
+    padding: 4px;
+    cursor: pointer;
+
+}
+
+.emp-color-picker input[type="text"] {
+
+    flex: 1;
+    min-width: 0;
+
+}
+
+/* =====================================================
+   13. VISTA PREVIA DE EMPRESA
+   ===================================================== */
+
+.emp-preview {
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    margin-top: 22px;
+    padding: 17px;
+
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 11px;
+
+}
+
+.emp-preview-logo {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+
+    border-radius: 12px;
+
+    background: var(--emp-company-color, #2563eb);
+    color: #ffffff;
+
+    font-size: 19px;
+    font-weight: 700;
+
+}
+
+.emp-preview-info {
+
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+}
+
+.emp-preview-info strong {
+
+    font-size: 14px;
+
+}
+
+.emp-preview-info small {
+
+    color: var(--emp-muted);
+    font-size: 11px;
+
+}
+
+/* =====================================================
+   14. CONFIRMACIÓN DE CAMBIO DE ESTADO
+   ===================================================== */
+
+.emp-confirm {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 15px;
+
+    text-align: center;
+
+}
+
+.emp-confirm-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 65px;
+    height: 65px;
+
+    border-radius: 50%;
+
+    color: #dc2626;
+    background: #fee2e2;
+
+}
+
+.emp-confirm-icon svg {
+
+    width: 30px;
+    height: 30px;
+
+}
+
+.emp-confirm-icon.is-success {
+
+    color: #16a34a;
+    background: #dcfce7;
+
+}
+
+.emp-confirm h3 {
+
+    margin: 0;
+    font-size: 18px;
+
+}
+
+.emp-confirm p {
+
+    margin: 0;
+
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--emp-muted);
+
+}
+
+/* =====================================================
+   15. MENSAJES DE ERROR Y ALERTAS
+   ===================================================== */
+
+.emp-alert {
+
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    padding: 13px 15px;
+    margin-bottom: 16px;
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    font-size: 12px;
+    line-height: 1.6;
+
+}
+
+.emp-alert-error {
+
+    color: #b91c1c;
+    background: #fef2f2;
+    border-color: #fecaca;
+
+}
+
+.emp-alert-success {
+
+    color: #15803d;
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+
+}
+
+.emp-alert-info {
+
+    color: #1d4ed8;
+    background: #eff6ff;
+    border-color: #bfdbfe;
+
+}
+
+/* =====================================================
+   16. NOTIFICACIONES FLOTANTES
+   ===================================================== */
+
+.emp-toast-container {
+
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 2000;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    width: 350px;
+    max-width: calc(100vw - 48px);
+
+}
+
+.emp-toast {
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 16px;
+
+    background: #ffffff;
+    border: 1px solid var(--emp-border);
+    border-left: 4px solid #2563eb;
+    border-radius: 10px;
+
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.13);
+
+    animation: emp-toast-in 0.25s ease;
+
+}
+
+.emp-toast-success {
+
+    border-left-color: #16a34a;
+
+}
+
+.emp-toast-error {
+
+    border-left-color: #dc2626;
+
+}
+
+.emp-toast-content {
+
+    flex: 1;
+
+}
+
+.emp-toast-content strong {
+
+    display: block;
+    margin-bottom: 5px;
+
+    font-size: 13px;
+    color: var(--emp-text);
+
+}
+
+.emp-toast-content p {
+
+    margin: 0;
+
+    font-size: 12px;
+    color: var(--emp-muted);
+
+}
+
+/* =====================================================
+   17. ESTADOS VACÍOS Y CARGA
+   ===================================================== */
+
+.emp-empty,
+.emp-loading {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 220px;
+
+    gap: 12px;
+    padding: 35px;
+
+    text-align: center;
+
+}
+
+.emp-empty svg {
+
+    width: 42px;
+    height: 42px;
+
+    color: #94a3b8;
+
+}
+
+.emp-empty h3 {
+
+    margin: 0;
+
+    font-size: 15px;
+    color: #475569;
+
+}
+
+.emp-empty p,
+.emp-loading p {
+
+    margin: 0;
+
+    font-size: 12px;
+    color: var(--emp-muted);
+
+}
+
+.emp-spinner {
+
+    width: 30px;
+    height: 30px;
+
+    border: 3px solid #dbeafe;
+    border-top-color: #2563eb;
+    border-radius: 50%;
+
+    animation: emp-spin 0.7s linear infinite;
+
+}
+
+/* =====================================================
+   18. ACCESIBILIDAD
+   ===================================================== */
+
+.emp-module button:focus-visible,
+.emp-module input:focus-visible,
+.emp-module select:focus-visible,
+.emp-module textarea:focus-visible {
+
+    outline: 2px solid #2563eb;
+    outline-offset: 3px;
+
+}
+
+/* =====================================================
+   19. ANIMACIONES
+   ===================================================== */
+
+@keyframes emp-spin {
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+@keyframes emp-fade-in {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+@keyframes emp-modal-in {
+
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+@keyframes emp-toast-in {
+
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+}
+
+/* =====================================================
+   20. DISEÑO RESPONSIVO
+   ===================================================== */
+
+@media (max-width: 1100px) {
+
+    .emp-stats {
+
+        gap: 12px;
+
+    }
+
+    .emp-stat {
+
+        padding: 18px;
+        gap: 12px;
+
+    }
+
+    .emp-stat-icon {
+
+        width: 44px;
+        height: 44px;
+
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .emp-header {
+
+        align-items: flex-start;
+
+    }
+
+    .emp-header h2 {
+
+        font-size: 23px;
+
+    }
+
+    .emp-stats {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .emp-stat {
+
+        min-height: 95px;
+
+    }
+
+    .emp-toolbar {
+
+        flex-direction: column;
+        align-items: stretch;
+
+    }
+
+    .emp-search {
+
+        max-width: none;
+
+    }
+
+    .emp-filters {
+
+        width: 100%;
+
+    }
+
+    .emp-filters .emp-select {
+
+        flex: 1;
+
+    }
+
+    .emp-form-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .emp-modal-overlay {
+
+        padding: 12px;
+
+    }
+
+    .emp-modal {
+
+        max-height: calc(100dvh - 24px);
+
+    }
+
+    .emp-modal-body {
+
+        padding: 20px;
+
+    }
+
+    .emp-modal-header,
+    .emp-modal-footer {
+
+        padding: 18px 20px;
+
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .emp-header .emp-btn-primary {
+
+        width: 100%;
+
+    }
+
+    .emp-panel-header,
+    .emp-toolbar,
+    .emp-panel-footer {
+
+        padding: 15px;
+
+    }
+
+    .emp-modal-footer .emp-btn {
+
+        flex: 1;
+
+    }
+
+    .emp-toast-container {
+
+        top: 12px;
+        right: 12px;
+        max-width: calc(100vw - 24px);
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .emp-module *,
+    .emp-module *::before,
+    .emp-module *::after {
+
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+
+    }
+
+}
+
+/* =====================================================
+   21. INTEGRACIÓN CON EL DASHBOARD
+   ===================================================== */
+
+#empresasView {
+
+    width: 100%;
+    min-width: 0;
+
+}
+
+#empresasView[hidden] {
+
+    display: none !important;
+
+}
+
+#empresasContainer {
+
+    width: 100%;
+    min-width: 0;
+
+}
+
+/* =====================================================
+   FIN DEL MÓDULO DE ESTILOS
+   ===================================================== */

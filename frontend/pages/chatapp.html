@@ -1,0 +1,2298 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CHATAPP | CRM MUNDIEMPRESARIAL</title>
+
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/chatapp.css">
+
+</head>
+
+<body>
+
+    <main class="chat-page" id="chatPage">
+
+        <!-- =========================================
+             1. ENCABEZADO PRINCIPAL
+        ========================================== -->
+
+        <header class="chat-header">
+
+            <div class="chat-header-info">
+
+                <a href="/pages/dashboard.html"
+                   target="_top"
+                   class="chat-back">
+
+                    <span data-icon="arrow-left"></span>
+                    Volver al Dashboard
+
+                </a>
+
+                <span class="chat-eyebrow">
+                    COMUNICACIÓN EMPRESARIAL
+                </span>
+
+                <h1>CHATAPP</h1>
+
+                <p>
+                    Central de atención, comunicación y gestión
+                    comercial de clientes.
+                </p>
+
+            </div>
+
+            <div class="chat-header-actions">
+
+                <button type="button"
+                        id="btnRespuestasRapidas"
+                        class="chat-btn chat-btn-secondary"
+                        disabled>
+
+                    <span data-icon="zap"></span>
+                    Respuestas rápidas
+
+                </button>
+
+                <button type="button"
+                        id="btnNuevaConversacion"
+                        class="chat-btn chat-btn-primary"
+                        data-permiso="chatapp.acceder"
+                        disabled>
+
+                    <span data-icon="message-plus"></span>
+                    Nueva conversación
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- =========================================
+             2. ENTORNO MULTIEMPRESA
+        ========================================== -->
+
+        <section class="chat-company-banner">
+
+            <div class="chat-company-icon">
+
+                <span data-icon="building"></span>
+
+            </div>
+
+            <div class="chat-company-info">
+
+                <span>ENTORNO EMPRESARIAL</span>
+
+                <strong id="chatEmpresaActual">
+
+                    Empresa pendiente de selección
+
+                </strong>
+
+                <small>
+
+                    Las conversaciones pertenecen exclusivamente
+                    a la empresa seleccionada.
+
+                </small>
+
+            </div>
+
+            <div class="chat-channel-status">
+
+                <span class="chat-status-dot"></span>
+
+                <div>
+
+                    <strong id="chatEstadoConexion">
+                        Sin conexión
+                    </strong>
+
+                    <small id="chatNombreCanal">
+                        Canal pendiente de configuración
+                    </small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             3. INDICADORES DE ATENCIÓN
+        ========================================== -->
+
+        <section class="chat-stats">
+
+            <article class="chat-stat-card">
+
+                <div class="chat-stat-icon chat-blue">
+
+                    <span data-icon="messages"></span>
+
+                </div>
+
+                <div class="chat-stat-info">
+
+                    <span>Total conversaciones</span>
+
+                    <strong id="chatTotalConversaciones">—</strong>
+
+                    <small>Conversaciones registradas</small>
+
+                </div>
+
+            </article>
+
+            <article class="chat-stat-card">
+
+                <div class="chat-stat-icon chat-orange">
+
+                    <span data-icon="inbox"></span>
+
+                </div>
+
+                <div class="chat-stat-info">
+
+                    <span>Sin asignar</span>
+
+                    <strong id="chatTotalSinAsignar">—</strong>
+
+                    <small>Pendientes de asignación</small>
+
+                </div>
+
+            </article>
+
+            <article class="chat-stat-card">
+
+                <div class="chat-stat-icon chat-purple">
+
+                    <span data-icon="headphones"></span>
+
+                </div>
+
+                <div class="chat-stat-info">
+
+                    <span>En atención</span>
+
+                    <strong id="chatTotalEnAtencion">—</strong>
+
+                    <small>Conversaciones activas</small>
+
+                </div>
+
+            </article>
+
+            <article class="chat-stat-card">
+
+                <div class="chat-stat-icon chat-green">
+
+                    <span data-icon="check-circle"></span>
+
+                </div>
+
+                <div class="chat-stat-info">
+
+                    <span>Finalizadas</span>
+
+                    <strong id="chatTotalFinalizadas">—</strong>
+
+                    <small>Atenciones completadas</small>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- =========================================
+             4. ESPACIO PRINCIPAL DE CHATAPP
+        ========================================== -->
+
+        <section class="chat-workspace">
+
+
+            <!-- =====================================
+                 PANEL IZQUIERDO
+                 BANDEJA DE CONVERSACIONES
+            ====================================== -->
+
+            <aside class="chat-inbox">
+
+                <header class="chat-inbox-header">
+
+                    <div>
+
+                        <h2>Conversaciones</h2>
+
+                        <p>Gestiona tu bandeja de atención.</p>
+
+                    </div>
+
+                    <button type="button"
+                            id="btnActualizarChat"
+                            class="chat-icon-btn"
+                            title="Actualizar conversaciones"
+                            aria-label="Actualizar conversaciones"
+                            disabled>
+
+                        <span data-icon="refresh"></span>
+
+                    </button>
+
+                </header>
+
+
+                <!-- BUSCADOR -->
+
+                <div class="chat-inbox-search">
+
+                    <span data-icon="search"></span>
+
+                    <input type="search"
+                           id="buscarConversacion"
+                           aria-label="Buscar conversación"
+                           placeholder="Buscar nombre o teléfono...">
+
+                </div>
+
+
+                <!-- FILTROS DE BANDEJA -->
+
+                <nav class="chat-inbox-tabs"
+                     aria-label="Bandejas de conversaciones">
+
+                    <button type="button"
+                            class="chat-tab active"
+                            data-bandeja="todas"
+                            aria-pressed="true">
+
+                        Todas
+
+                        <span id="chatContadorTodas">—</span>
+
+                    </button>
+
+                    <button type="button"
+                            class="chat-tab"
+                            data-bandeja="mias"
+                            aria-pressed="false">
+
+                        Mías
+
+                        <span id="chatContadorMias">—</span>
+
+                    </button>
+
+                    <button type="button"
+                            class="chat-tab"
+                            data-bandeja="sin_asignar"
+                            aria-pressed="false">
+
+                        Sin asignar
+
+                        <span id="chatContadorSinAsignar">—</span>
+
+                    </button>
+
+                    <button type="button"
+                            class="chat-tab"
+                            data-bandeja="finalizadas"
+                            aria-pressed="false">
+
+                        Finalizadas
+
+                        <span id="chatContadorFinalizadas">—</span>
+
+                    </button>
+
+                </nav>
+
+
+                <!-- FILTROS ADICIONALES -->
+
+                <div class="chat-inbox-filters">
+
+                    <select id="filtroCanalChat"
+                            aria-label="Filtrar canal">
+
+                        <option value="">Todos los canales</option>
+                        <option value="whatsapp">WhatsApp</option>
+                        <option value="messenger">Messenger</option>
+                        <option value="instagram">Instagram</option>
+                        <option value="web">Chat web</option>
+
+                    </select>
+
+                    <select id="filtroAsesorChat"
+                            aria-label="Filtrar asesor">
+
+                        <option value="">Todos los asesores</option>
+
+                    </select>
+
+                    <label class="chat-filter-check">
+
+                        <input type="checkbox"
+                               id="filtroNoLeidos">
+
+                        Solo mensajes sin leer
+
+                    </label>
+
+                </div>
+
+
+                <!-- LISTADO DE CONVERSACIONES -->
+
+                <div class="chat-conversation-list"
+                     id="listaConversaciones">
+
+                    <div class="chat-empty">
+
+                        <div class="chat-empty-icon">
+
+                            <span data-icon="messages"></span>
+
+                        </div>
+
+                        <h3 id="chatTituloBandejaVacia">
+
+                            No hay conversaciones cargadas
+
+                        </h3>
+
+                        <p id="chatDescripcionBandejaVacia">
+
+                            Las conversaciones de la empresa
+                            seleccionada aparecerán aquí.
+
+                        </p>
+
+                        <span class="chat-development">
+
+                            Datos pendientes de conexión
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <footer class="chat-inbox-footer">
+
+                    <span id="chatResultadoBandeja">
+
+                        Bandeja de atención comercial
+
+                    </span>
+
+                </footer>
+
+            </aside>
+
+
+            <!-- =====================================
+                 PANEL CENTRAL
+                 CONVERSACIÓN ACTIVA
+            ====================================== -->
+
+            <section class="chat-conversation">
+
+
+                <!-- ENCABEZADO DEL CONTACTO -->
+
+                <header class="chat-conversation-header">
+
+                    <div class="chat-contact-avatar">
+
+                        <span data-icon="user"></span>
+
+                    </div>
+
+                    <div class="chat-contact-info">
+
+                        <strong id="chatContactoNombre">
+
+                            Selecciona una conversación
+
+                        </strong>
+
+                        <span id="chatContactoTelefono">
+
+                            Ningún contacto seleccionado
+
+                        </span>
+
+                        <small id="chatContactoCanal">
+
+                            Canal de comunicación: —
+
+                        </small>
+
+                    </div>
+
+                    <div class="chat-conversation-actions">
+
+                        <button type="button"
+                                id="btnBuscarMensaje"
+                                class="chat-icon-btn"
+                                title="Buscar mensajes"
+                                aria-label="Buscar mensajes"
+                                disabled>
+
+                            <span data-icon="search"></span>
+
+                        </button>
+
+                        <button type="button"
+                                id="btnHistorialChat"
+                                class="chat-icon-btn"
+                                title="Historial de conversaciones"
+                                aria-label="Historial de conversaciones"
+                                disabled>
+
+                            <span data-icon="history"></span>
+
+                        </button>
+
+                        <button type="button"
+                                id="btnInformacionContacto"
+                                class="chat-icon-btn"
+                                title="Información del contacto"
+                                aria-label="Información del contacto"
+                                disabled>
+
+                            <span data-icon="info"></span>
+
+                        </button>
+
+                    </div>
+
+                </header>
+
+
+                <!-- BÚSQUEDA DE MENSAJES -->
+
+                <div class="chat-message-search"
+                     id="chatBuscadorMensajes"
+                     hidden>
+
+                    <span data-icon="search"></span>
+
+                    <input type="search"
+                           id="buscarMensajeChat"
+                           aria-label="Buscar dentro de la conversación"
+                           placeholder="Buscar dentro de la conversación...">
+
+                    <button type="button"
+                            id="cerrarBuscadorMensajes"
+                            class="chat-icon-btn"
+                            aria-label="Cerrar buscador">
+
+                        <span data-icon="close"></span>
+
+                    </button>
+
+                </div>
+
+
+                <!-- ÁREA DE MENSAJES -->
+
+                <div class="chat-message-area"
+                     id="chatAreaMensajes"
+                     role="log"
+                     aria-label="Mensajes de la conversación"
+                     aria-live="polite">
+
+                    <div class="chat-conversation-empty">
+
+                        <div class="chat-welcome-icon">
+
+                            <span data-icon="messages"></span>
+
+                        </div>
+
+                        <h2>Bienvenido a CHATAPP</h2>
+
+                        <p>
+
+                            Selecciona una conversación para iniciar
+                            la atención comercial de tus clientes.
+
+                        </p>
+
+                        <div class="chat-security-note">
+
+                            <span data-icon="shield"></span>
+
+                            Entorno de atención multiempresa
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- INFORMACIÓN DE ARCHIVO ADJUNTO -->
+
+                <div class="chat-attachment-preview"
+                     id="chatVistaAdjunto"
+                     hidden>
+
+                    <span data-icon="file"></span>
+
+                    <div>
+
+                        <strong id="chatNombreAdjunto">—</strong>
+
+                        <small id="chatTamanoAdjunto">—</small>
+
+                    </div>
+
+                    <button type="button"
+                            id="btnQuitarAdjunto"
+                            class="chat-icon-btn"
+                            aria-label="Quitar archivo adjunto">
+
+                        <span data-icon="close"></span>
+
+                    </button>
+
+                </div>
+
+
+                <!-- REDACTAR MENSAJES -->
+
+                <footer class="chat-composer">
+
+                    <div class="chat-composer-tabs">
+
+                        <button type="button"
+                                class="chat-composer-tab active"
+                                data-tipo-mensaje="mensaje"
+                                aria-pressed="true"
+                                disabled>
+
+                            <span data-icon="message"></span>
+
+                            Mensaje
+
+                        </button>
+
+                        <button type="button"
+                                class="chat-composer-tab"
+                                data-tipo-mensaje="nota"
+                                aria-pressed="false"
+                                disabled>
+
+                            <span data-icon="file-text"></span>
+
+                            Nota interna
+
+                        </button>
+
+                    </div>
+
+                    <div class="chat-composer-body">
+
+                        <button type="button"
+                                id="btnAdjuntarArchivo"
+                                class="chat-icon-btn"
+                                title="Adjuntar archivo"
+                                aria-label="Adjuntar archivo"
+                                disabled>
+
+                            <span data-icon="paperclip"></span>
+
+                        </button>
+
+                        <input type="file"
+                               id="chatArchivoAdjunto"
+                               accept="image/jpeg,image/png,image/webp,application/pdf,.docx,.xlsx"
+                               hidden
+                               disabled>
+
+                        <button type="button"
+                                id="btnEmojisChat"
+                                class="chat-icon-btn"
+                                title="Emojis"
+                                aria-label="Emojis"
+                                disabled>
+
+                            <span data-icon="smile"></span>
+
+                        </button>
+
+                        <button type="button"
+                                id="btnInsertarRespuesta"
+                                class="chat-icon-btn"
+                                title="Insertar respuesta rápida"
+                                aria-label="Insertar respuesta rápida"
+                                disabled>
+
+                            <span data-icon="zap"></span>
+
+                        </button>
+
+                        <textarea id="chatTextoMensaje"
+                                  rows="2"
+                                  maxlength="4000"
+                                  aria-label="Escribir mensaje"
+                                  placeholder="Selecciona una conversación para escribir..."
+                                  disabled></textarea>
+
+                        <button type="button"
+                                id="btnEnviarMensaje"
+                                class="chat-send-btn"
+                                title="Enviar mensaje"
+                                aria-label="Enviar mensaje"
+                                disabled>
+
+                            <span data-icon="send"></span>
+
+                        </button>
+
+                    </div>
+
+                    <div class="chat-composer-footer">
+
+                        <span id="chatAyudaMensaje">
+
+                            Selecciona una conversación para continuar.
+
+                        </span>
+
+                        <small id="chatContadorMensaje">
+
+                            0 / 4000
+
+                        </small>
+
+                    </div>
+
+                </footer>
+
+            </section>
+
+
+            <!-- =====================================
+                 PANEL DERECHO
+                 INFORMACIÓN COMERCIAL
+            ====================================== -->
+
+            <aside class="chat-contact-panel"
+                   id="chatPanelContacto">
+
+                <header class="chat-panel-header">
+
+                    <h2>Información del contacto</h2>
+
+                    <button type="button"
+                            id="btnCerrarPanelContacto"
+                            class="chat-icon-btn"
+                            aria-label="Cerrar información del contacto">
+
+                        <span data-icon="close"></span>
+
+                    </button>
+
+                </header>
+
+
+                <!-- PERFIL DEL CLIENTE -->
+
+                <div class="chat-profile">
+
+                    <div class="chat-profile-avatar">
+
+                        <span data-icon="user"></span>
+
+                    </div>
+
+                    <h3 id="chatPerfilNombre">
+
+                        Contacto no seleccionado
+
+                    </h3>
+
+                    <p id="chatPerfilTelefono">—</p>
+
+                    <span id="chatPerfilTipo"
+                          class="chat-badge chat-badge-neutral">
+
+                        Sin información
+
+                    </span>
+
+                </div>
+
+
+                <!-- DATOS COMERCIALES -->
+
+                <section class="chat-panel-section">
+
+                    <h3>
+
+                        <span data-icon="user"></span>
+
+                        Datos comerciales
+
+                    </h3>
+
+                    <div class="chat-data-row">
+
+                        <span>Empresa</span>
+
+                        <strong id="chatPerfilEmpresa">—</strong>
+
+                    </div>
+
+                    <div class="chat-data-row">
+
+                        <span>Identificación</span>
+
+                        <strong id="chatPerfilIdentificacion">—</strong>
+
+                    </div>
+
+                    <div class="chat-data-row">
+
+                        <span>Correo electrónico</span>
+
+                        <strong id="chatPerfilCorreo">—</strong>
+
+                    </div>
+
+                    <div class="chat-data-row">
+
+                        <span>Asesor responsable</span>
+
+                        <strong id="chatPerfilAsesor">—</strong>
+
+                    </div>
+
+                    <div class="chat-data-row">
+
+                        <span>Estado de conversación</span>
+
+                        <strong id="chatPerfilEstado">—</strong>
+
+                    </div>
+
+                    <div class="chat-data-row">
+
+                        <span>Última interacción</span>
+
+                        <strong id="chatPerfilUltimaInteraccion">—</strong>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ETIQUETAS COMERCIALES -->
+
+                <section class="chat-panel-section">
+
+                    <div class="chat-section-heading">
+
+                        <h3>
+
+                            <span data-icon="tag"></span>
+
+                            Etiquetas
+
+                        </h3>
+
+                        <button type="button"
+                                id="btnAgregarEtiqueta"
+                                class="chat-icon-btn"
+                                aria-label="Agregar etiqueta"
+                                disabled>
+
+                            <span data-icon="plus"></span>
+
+                        </button>
+
+                    </div>
+
+                    <div class="chat-tags"
+                         id="chatEtiquetasContacto">
+
+                        <small>Sin etiquetas asignadas.</small>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ACCIONES COMERCIALES -->
+
+                <section class="chat-panel-section">
+
+                    <h3>
+
+                        <span data-icon="briefcase"></span>
+
+                        Gestión comercial
+
+                    </h3>
+
+                    <div class="chat-action-list">
+
+                        <button type="button"
+                                id="btnRegistrarClienteChat"
+                                class="chat-action-btn"
+                                disabled>
+
+                            <span data-icon="user-plus"></span>
+
+                            Registrar cliente
+
+                        </button>
+
+                        <button type="button"
+                                id="btnVerFichaClienteChat"
+                                class="chat-action-btn"
+                                disabled>
+
+                            <span data-icon="file-text"></span>
+
+                            Ver ficha del cliente
+
+                        </button>
+
+                        <button type="button"
+                                id="btnSeguimientoChat"
+                                class="chat-action-btn"
+                                disabled>
+
+                            <span data-icon="clipboard-list"></span>
+
+                            Nuevo seguimiento
+
+                        </button>
+
+                        <button type="button"
+                                id="btnProgramarActividadChat"
+                                class="chat-action-btn"
+                                disabled>
+
+                            <span data-icon="calendar"></span>
+
+                            Programar actividad
+
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ADMINISTRACIÓN DE CONVERSACIÓN -->
+
+                <section class="chat-panel-section">
+
+                    <h3>
+
+                        <span data-icon="headphones"></span>
+
+                        Gestión de conversación
+
+                    </h3>
+
+                    <div class="chat-action-list">
+
+                        <button type="button"
+                                id="btnAsignarConversacion"
+                                class="chat-action-btn"
+                                disabled>
+
+                            <span data-icon="user-check"></span>
+
+                            Asignar asesor
+
+                        </button>
+
+                        <button type="button"
+                                id="btnTransferirConversacion"
+                                class="chat-action-btn"
+                                disabled>
+
+                            <span data-icon="shuffle"></span>
+
+                            Transferir conversación
+
+                        </button>
+
+                        <button type="button"
+                                id="btnFinalizarConversacion"
+                                class="chat-action-btn chat-action-success"
+                                disabled>
+
+                            <span data-icon="check-circle"></span>
+
+                            Finalizar conversación
+
+                        </button>
+
+                        <button type="button"
+                                id="btnReabrirConversacion"
+                                class="chat-action-btn"
+                                disabled>
+
+                            <span data-icon="refresh"></span>
+
+                            Reabrir conversación
+
+                        </button>
+
+                    </div>
+
+                </section>
+
+            </aside>
+
+        </section>
+
+    </main>
+
+
+    <!-- =============================================
+         5. MODAL NUEVA CONVERSACIÓN
+    ============================================== -->
+
+    <div class="chat-modal-overlay"
+         id="modalNuevaConversacion"
+         hidden>
+
+        <section class="chat-modal"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-labelledby="tituloNuevaConversacion">
+
+            <header class="chat-modal-header">
+
+                <div>
+
+                    <h2 id="tituloNuevaConversacion">
+
+                        Nueva conversación
+
+                    </h2>
+
+                    <p>Inicia una nueva atención comercial.</p>
+
+                </div>
+
+                <button type="button"
+                        id="cerrarNuevaConversacion"
+                        class="chat-close"
+                        aria-label="Cerrar">
+
+                    <span data-icon="close"></span>
+
+                </button>
+
+            </header>
+
+            <form id="formNuevaConversacion" method="post">
+
+                <div class="chat-modal-body">
+
+                    <div class="chat-field">
+
+                        <label for="nuevaConversacionEmpresa">
+
+                            Empresa
+
+                        </label>
+
+                        <input type="text"
+                               id="nuevaConversacionEmpresa"
+                               readonly>
+
+                    </div>
+
+                    <div class="chat-field">
+
+                        <label for="nuevaConversacionCanal">
+
+                            Canal de comunicación *
+
+                        </label>
+
+                        <select id="nuevaConversacionCanal"
+                                name="canal"
+                                required>
+
+                            <option value="">Seleccionar canal</option>
+                            <option value="whatsapp">WhatsApp</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="chat-field">
+
+                        <label for="nuevaConversacionNombre">
+
+                            Nombre del contacto *
+
+                        </label>
+
+                        <input type="text"
+                               id="nuevaConversacionNombre"
+                               name="nombre"
+                               maxlength="150"
+                               placeholder="Nombres y apellidos"
+                               required>
+
+                    </div>
+
+                    <div class="chat-field">
+
+                        <label for="nuevaConversacionTelefono">
+
+                            Número de teléfono *
+
+                        </label>
+
+                        <input type="tel"
+                               id="nuevaConversacionTelefono"
+                               name="telefono"
+                               maxlength="20"
+                               placeholder="+593..."
+                               required>
+
+                    </div>
+
+                    <div class="chat-field">
+
+                        <label for="nuevaConversacionMensaje">
+
+                            Mensaje inicial
+
+                        </label>
+
+                        <textarea id="nuevaConversacionMensaje"
+                                  name="mensaje"
+                                  rows="4"
+                                  maxlength="1000"
+                                  placeholder="Escribe el mensaje inicial..."></textarea>
+
+                    </div>
+
+                    <div class="chat-info-banner">
+
+                        <span data-icon="info"></span>
+
+                        <p>
+
+                            El envío de mensajes dependerá de la
+                            configuración del canal y de las reglas
+                            del proveedor de mensajería.
+
+                        </p>
+
+                    </div>
+
+                    <div id="errorNuevaConversacion"
+                         class="chat-error"
+                         role="alert"
+                         hidden></div>
+
+                </div>
+
+                <footer class="chat-modal-footer">
+
+                    <button type="button"
+                            id="cancelarNuevaConversacion"
+                            class="chat-btn chat-btn-secondary">
+
+                        Cancelar
+
+                    </button>
+
+                    <button type="submit"
+                            id="guardarNuevaConversacion"
+                            class="chat-btn chat-btn-primary"
+                            disabled>
+
+                        <span data-icon="send"></span>
+
+                        Iniciar conversación
+
+                    </button>
+
+                </footer>
+
+            </form>
+
+        </section>
+
+    </div>
+
+
+    <!-- =============================================
+         6. ASIGNAR / TRANSFERIR CONVERSACIÓN
+    ============================================== -->
+
+    <div class="chat-modal-overlay"
+         id="modalAsignacionChat"
+         hidden>
+
+        <section class="chat-modal"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-labelledby="tituloAsignacionChat">
+
+            <header class="chat-modal-header">
+
+                <div>
+
+                    <h2 id="tituloAsignacionChat">
+
+                        Asignar conversación
+
+                    </h2>
+
+                    <p>
+
+                        Selecciona al asesor responsable
+                        de la atención comercial.
+
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        id="cerrarAsignacionChat"
+                        class="chat-close"
+                        aria-label="Cerrar">
+
+                    <span data-icon="close"></span>
+
+                </button>
+
+            </header>
+
+            <form id="formAsignacionChat" method="post">
+
+                <div class="chat-modal-body">
+
+                    <div class="chat-contact-summary">
+
+                        <div class="chat-summary-row">
+
+                            <span>Contacto</span>
+
+                            <strong id="asignacionChatContacto">—</strong>
+
+                        </div>
+
+                        <div class="chat-summary-row">
+
+                            <span>Empresa</span>
+
+                            <strong id="asignacionChatEmpresa">—</strong>
+
+                        </div>
+
+                        <div class="chat-summary-row">
+
+                            <span>Asesor actual</span>
+
+                            <strong id="asignacionChatAsesorActual">—</strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="chat-field">
+
+                        <label for="asignacionChatNuevoAsesor">
+
+                            Asesor responsable *
+
+                        </label>
+
+                        <select id="asignacionChatNuevoAsesor"
+                                name="asesor_id"
+                                required
+                                disabled>
+
+                            <option value="">
+
+                                Seleccionar asesor disponible
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="chat-field">
+
+                        <label for="asignacionChatMotivo">
+
+                            Motivo u observaciones *
+
+                        </label>
+
+                        <textarea id="asignacionChatMotivo"
+                                  name="motivo"
+                                  rows="4"
+                                  maxlength="500"
+                                  minlength="5"
+                                  required
+                                  placeholder="Describe el motivo de la asignación o transferencia..."></textarea>
+
+                    </div>
+
+                    <div class="chat-info-banner">
+
+                        <span data-icon="shield"></span>
+
+                        <p>
+
+                            Solo podrán seleccionarse asesores
+                            autorizados para la misma empresa.
+
+                        </p>
+
+                    </div>
+
+                    <div id="errorAsignacionChat"
+                         class="chat-error"
+                         role="alert"
+                         hidden></div>
+
+                </div>
+
+                <footer class="chat-modal-footer">
+
+                    <button type="button"
+                            id="cancelarAsignacionChat"
+                            class="chat-btn chat-btn-secondary">
+
+                        Cancelar
+
+                    </button>
+
+                    <button type="submit"
+                            id="guardarAsignacionChat"
+                            class="chat-btn chat-btn-primary"
+                            disabled>
+
+                        Confirmar asignación
+
+                    </button>
+
+                </footer>
+
+            </form>
+
+        </section>
+
+    </div>
+
+
+    <!-- =============================================
+         7. FINALIZAR / REABRIR CONVERSACIÓN
+    ============================================== -->
+
+    <div class="chat-modal-overlay"
+         id="modalEstadoChat"
+         hidden>
+
+        <section class="chat-modal"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-labelledby="tituloEstadoChat">
+
+            <header class="chat-modal-header">
+
+                <div>
+
+                    <h2 id="tituloEstadoChat">
+
+                        Finalizar conversación
+
+                    </h2>
+
+                    <p id="descripcionEstadoChat">
+
+                        Registra el resultado de la atención comercial.
+
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        id="cerrarEstadoChat"
+                        class="chat-close"
+                        aria-label="Cerrar">
+
+                    <span data-icon="close"></span>
+
+                </button>
+
+            </header>
+
+            <form id="formEstadoChat" method="post">
+
+                <div class="chat-modal-body">
+
+                    <div class="chat-state-icon">
+
+                        <span data-icon="check-circle"></span>
+
+                    </div>
+
+                    <div class="chat-contact-summary">
+
+                        <div class="chat-summary-row">
+
+                            <span>Contacto</span>
+
+                            <strong id="estadoChatContacto">—</strong>
+
+                        </div>
+
+                        <div class="chat-summary-row">
+
+                            <span>Asesor responsable</span>
+
+                            <strong id="estadoChatAsesor">—</strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="chat-field"
+                         id="campoResultadoEstadoChat">
+
+                        <label for="resultadoEstadoChat">
+
+                            Resultado de atención *
+
+                        </label>
+
+                        <select id="resultadoEstadoChat"
+                                name="resultado"
+                                required>
+
+                            <option value="">Seleccionar resultado</option>
+                            <option value="atendido">Cliente atendido</option>
+                            <option value="interesado">Cliente interesado</option>
+                            <option value="no_interesado">Cliente no interesado</option>
+                            <option value="documentacion">Documentación pendiente</option>
+                            <option value="seguimiento">Requiere seguimiento</option>
+                            <option value="sin_respuesta">Sin respuesta</option>
+                            <option value="otro">Otro</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="chat-field">
+
+                        <label for="observacionesEstadoChat">
+
+                            Observaciones *
+
+                        </label>
+
+                        <textarea id="observacionesEstadoChat"
+                                  name="observaciones"
+                                  rows="4"
+                                  maxlength="1000"
+                                  minlength="5"
+                                  required
+                                  placeholder="Describe el resultado o motivo de la operación..."></textarea>
+
+                    </div>
+
+                    <label class="chat-confirm-check">
+
+                        <input type="checkbox"
+                               id="confirmarEstadoChat"
+                               required>
+
+                        <span id="textoConfirmacionEstadoChat">
+
+                            Confirmo que deseo finalizar esta conversación.
+
+                        </span>
+
+                    </label>
+
+                    <div id="errorEstadoChat"
+                         class="chat-error"
+                         role="alert"
+                         hidden></div>
+
+                </div>
+
+                <footer class="chat-modal-footer">
+
+                    <button type="button"
+                            id="cancelarEstadoChat"
+                            class="chat-btn chat-btn-secondary">
+
+                        Cancelar
+
+                    </button>
+
+                    <button type="submit"
+                            id="guardarEstadoChat"
+                            class="chat-btn chat-btn-success"
+                            disabled>
+
+                        Finalizar conversación
+
+                    </button>
+
+                </footer>
+
+            </form>
+
+        </section>
+
+    </div>
+
+
+    <!-- =============================================
+         8. RESPUESTAS RÁPIDAS
+    ============================================== -->
+
+    <div class="chat-modal-overlay"
+         id="modalRespuestasRapidas"
+         hidden>
+
+        <section class="chat-modal chat-modal-wide"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-labelledby="tituloRespuestasRapidas">
+
+            <header class="chat-modal-header">
+
+                <div>
+
+                    <h2 id="tituloRespuestasRapidas">
+
+                        Respuestas rápidas
+
+                    </h2>
+
+                    <p>
+
+                        Mensajes prediseñados para agilizar
+                        la atención comercial.
+
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        id="cerrarRespuestasRapidas"
+                        class="chat-close"
+                        aria-label="Cerrar">
+
+                    <span data-icon="close"></span>
+
+                </button>
+
+            </header>
+
+            <div class="chat-modal-body">
+
+                <div class="chat-modal-toolbar">
+
+                    <div class="chat-inbox-search">
+
+                        <span data-icon="search"></span>
+
+                        <input type="search"
+                               id="buscarRespuestaRapida"
+                               aria-label="Buscar respuesta rápida"
+                               placeholder="Buscar respuesta rápida...">
+
+                    </div>
+
+                    <button type="button"
+                            id="btnCrearRespuestaRapida"
+                            class="chat-btn chat-btn-primary"
+                            disabled>
+
+                        <span data-icon="plus"></span>
+
+                        Nueva respuesta
+
+                    </button>
+
+                </div>
+
+                <div id="listaRespuestasRapidas"
+                     class="chat-quick-replies">
+
+                    <div class="chat-empty">
+
+                        <div class="chat-empty-icon">
+
+                            <span data-icon="zap"></span>
+
+                        </div>
+
+                        <h3>Respuestas de la empresa</h3>
+
+                        <p>
+
+                            Aquí se visualizarán las respuestas
+                            rápidas configuradas para esta empresa.
+
+                        </p>
+
+                        <span class="chat-development">
+
+                            Datos pendientes de conexión
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <footer class="chat-modal-footer">
+
+                <button type="button"
+                        id="btnCerrarRespuestasRapidas"
+                        class="chat-btn chat-btn-secondary">
+
+                    Cerrar
+
+                </button>
+
+            </footer>
+
+        </section>
+
+    </div>
+
+
+    <!-- =============================================
+         9. CREAR RESPUESTA RÁPIDA
+    ============================================== -->
+
+    <div class="chat-modal-overlay"
+         id="modalCrearRespuestaRapida"
+         hidden>
+
+        <section class="chat-modal"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-labelledby="tituloCrearRespuestaRapida">
+
+            <header class="chat-modal-header">
+
+                <div>
+
+                    <h2 id="tituloCrearRespuestaRapida">
+
+                        Nueva respuesta rápida
+
+                    </h2>
+
+                    <p>
+
+                        Configura un mensaje reutilizable
+                        para la atención comercial.
+
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        id="cerrarCrearRespuestaRapida"
+                        class="chat-close"
+                        aria-label="Cerrar">
+
+                    <span data-icon="close"></span>
+
+                </button>
+
+            </header>
+
+            <form id="formRespuestaRapida" method="post">
+
+                <div class="chat-modal-body">
+
+                    <div class="chat-field">
+
+                        <label for="respuestaRapidaNombre">
+
+                            Nombre de la respuesta *
+
+                        </label>
+
+                        <input type="text"
+                               id="respuestaRapidaNombre"
+                               name="nombre"
+                               maxlength="100"
+                               placeholder="Ejemplo: Bienvenida"
+                               required>
+
+                    </div>
+
+                    <div class="chat-field">
+
+                        <label for="respuestaRapidaAtajo">
+
+                            Atajo *
+
+                        </label>
+
+                        <input type="text"
+                               id="respuestaRapidaAtajo"
+                               name="atajo"
+                               maxlength="30"
+                               placeholder="/bienvenida"
+                               required>
+
+                    </div>
+
+                    <div class="chat-field">
+
+                        <label for="respuestaRapidaCategoria">
+
+                            Categoría
+
+                        </label>
+
+                        <select id="respuestaRapidaCategoria"
+                                name="categoria">
+
+                            <option value="general">General</option>
+                            <option value="bienvenida">Bienvenida</option>
+                            <option value="informacion">Información</option>
+                            <option value="requisitos">Requisitos</option>
+                            <option value="seguimiento">Seguimiento</option>
+                            <option value="despedida">Despedida</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="chat-field">
+
+                        <label for="respuestaRapidaMensaje">
+
+                            Contenido del mensaje *
+
+                        </label>
+
+                        <textarea id="respuestaRapidaMensaje"
+                                  name="mensaje"
+                                  rows="5"
+                                  maxlength="2000"
+                                  required
+                                  placeholder="Escribe el mensaje prediseñado..."></textarea>
+
+                    </div>
+
+                    <div id="errorRespuestaRapida"
+                         class="chat-error"
+                         role="alert"
+                         hidden></div>
+
+                </div>
+
+                <footer class="chat-modal-footer">
+
+                    <button type="button"
+                            id="cancelarRespuestaRapida"
+                            class="chat-btn chat-btn-secondary">
+
+                        Cancelar
+
+                    </button>
+
+                    <button type="submit"
+                            id="guardarRespuestaRapida"
+                            class="chat-btn chat-btn-primary"
+                            disabled>
+
+                        <span data-icon="save"></span>
+
+                        Guardar respuesta
+
+                    </button>
+
+                </footer>
+
+            </form>
+
+        </section>
+
+    </div>
+
+
+    <!-- =============================================
+         10. ETIQUETAS COMERCIALES
+    ============================================== -->
+
+    <div class="chat-modal-overlay"
+         id="modalEtiquetasChat"
+         hidden>
+
+        <section class="chat-modal"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-labelledby="tituloEtiquetasChat">
+
+            <header class="chat-modal-header">
+
+                <div>
+
+                    <h2 id="tituloEtiquetasChat">
+
+                        Etiquetas comerciales
+
+                    </h2>
+
+                    <p>Clasifica las conversaciones comerciales.</p>
+
+                </div>
+
+                <button type="button"
+                        id="cerrarEtiquetasChat"
+                        class="chat-close"
+                        aria-label="Cerrar">
+
+                    <span data-icon="close"></span>
+
+                </button>
+
+            </header>
+
+            <form id="formEtiquetasChat" method="post">
+
+                <div class="chat-modal-body">
+
+                    <div class="chat-field">
+
+                        <label for="seleccionarEtiquetaChat">
+
+                            Etiqueta disponible
+
+                        </label>
+
+                        <select id="seleccionarEtiquetaChat"
+                                name="etiqueta_id"
+                                disabled>
+
+                            <option value="">
+
+                                Seleccionar etiqueta
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="chat-info-banner">
+
+                        <span data-icon="tag"></span>
+
+                        <p>
+
+                            Las etiquetas permitirán identificar
+                            prospectos, clientes interesados,
+                            documentación pendiente y otras
+                            categorías comerciales.
+
+                        </p>
+
+                    </div>
+
+                    <div id="listaEtiquetasChat"
+                         class="chat-tags">
+
+                        <small>No hay etiquetas cargadas.</small>
+
+                    </div>
+
+                </div>
+
+                <footer class="chat-modal-footer">
+
+                    <button type="button"
+                            id="cancelarEtiquetasChat"
+                            class="chat-btn chat-btn-secondary">
+
+                        Cancelar
+
+                    </button>
+
+                    <button type="submit"
+                            id="guardarEtiquetasChat"
+                            class="chat-btn chat-btn-primary"
+                            disabled>
+
+                        Aplicar etiqueta
+
+                    </button>
+
+                </footer>
+
+            </form>
+
+        </section>
+
+    </div>
+
+
+    <!-- =============================================
+         11. REGISTRAR CLIENTE DESDE CHATAPP
+    ============================================== -->
+
+    <div class="chat-modal-overlay"
+         id="modalRegistrarClienteChat"
+         hidden>
+
+        <section class="chat-modal"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-labelledby="tituloRegistrarClienteChat">
+
+            <header class="chat-modal-header">
+
+                <div>
+
+                    <h2 id="tituloRegistrarClienteChat">
+
+                        Registrar cliente
+
+                    </h2>
+
+                    <p>
+
+                        Convierte un contacto de CHATAPP
+                        en un cliente del CRM.
+
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        id="cerrarRegistrarClienteChat"
+                        class="chat-close"
+                        aria-label="Cerrar">
+
+                    <span data-icon="close"></span>
+
+                </button>
+
+            </header>
+
+            <form id="formRegistrarClienteChat" method="post">
+
+                <div class="chat-modal-body">
+
+                    <div class="chat-form-grid">
+
+                        <div class="chat-field chat-full">
+
+                            <label for="registroChatEmpresa">
+
+                                Empresa
+
+                            </label>
+
+                            <input type="text"
+                                   id="registroChatEmpresa"
+                                   readonly>
+
+                        </div>
+
+                        <div class="chat-field">
+
+                            <label for="registroChatTipoPersona">
+
+                                Tipo de persona *
+
+                            </label>
+
+                            <select id="registroChatTipoPersona"
+                                    name="tipo_persona"
+                                    required>
+
+                                <option value="natural">Persona natural</option>
+                                <option value="juridica">Persona jurídica</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="chat-field">
+
+                            <label for="registroChatTipoIdentificacion">
+
+                                Tipo de identificación *
+
+                            </label>
+
+                            <select id="registroChatTipoIdentificacion"
+                                    name="tipo_identificacion"
+                                    required>
+
+                                <option value="cedula">Cédula</option>
+                                <option value="ruc">RUC</option>
+                                <option value="pasaporte">Pasaporte</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="chat-field">
+
+                            <label for="registroChatIdentificacion">
+
+                                Identificación *
+
+                            </label>
+
+                            <input type="text"
+                                   id="registroChatIdentificacion"
+                                   name="identificacion"
+                                   maxlength="20"
+                                   required>
+
+                        </div>
+
+                        <div class="chat-field">
+
+                            <label for="registroChatTelefono">
+
+                                Teléfono *
+
+                            </label>
+
+                            <input type="tel"
+                                   id="registroChatTelefono"
+                                   name="telefono"
+                                   maxlength="20"
+                                   required>
+
+                        </div>
+
+                        <div class="chat-field chat-full">
+
+                            <label for="registroChatNombre">
+
+                                Nombres completos o razón social *
+
+                            </label>
+
+                            <input type="text"
+                                   id="registroChatNombre"
+                                   name="nombre"
+                                   maxlength="150"
+                                   required>
+
+                        </div>
+
+                        <div class="chat-field chat-full">
+
+                            <label for="registroChatCorreo">
+
+                                Correo electrónico
+
+                            </label>
+
+                            <input type="email"
+                                   id="registroChatCorreo"
+                                   name="correo"
+                                   maxlength="150">
+
+                        </div>
+
+                        <div class="chat-field chat-full">
+
+                            <label for="registroChatAsesor">
+
+                                Asesor responsable
+
+                            </label>
+
+                            <input type="text"
+                                   id="registroChatAsesor"
+                                   readonly>
+
+                        </div>
+
+                        <div class="chat-field chat-full">
+
+                            <label for="registroChatObservaciones">
+
+                                Observaciones
+
+                            </label>
+
+                            <textarea id="registroChatObservaciones"
+                                      name="observaciones"
+                                      rows="4"
+                                      maxlength="1000"></textarea>
+
+                        </div>
+
+                    </div>
+
+                    <div class="chat-info-banner">
+
+                        <span data-icon="info"></span>
+
+                        <p>
+
+                            El origen del cliente será CHATAPP.
+                            En la etapa funcional se verificará
+                            si el cliente ya existe en la empresa.
+
+                        </p>
+
+                    </div>
+
+                    <div id="errorRegistrarClienteChat"
+                         class="chat-error"
+                         role="alert"
+                         hidden></div>
+
+                </div>
+
+                <footer class="chat-modal-footer">
+
+                    <button type="button"
+                            id="cancelarRegistrarClienteChat"
+                            class="chat-btn chat-btn-secondary">
+
+                        Cancelar
+
+                    </button>
+
+                    <button type="submit"
+                            id="guardarRegistrarClienteChat"
+                            class="chat-btn chat-btn-primary"
+                            disabled>
+
+                        <span data-icon="save"></span>
+
+                        Registrar cliente
+
+                    </button>
+
+                </footer>
+
+            </form>
+
+        </section>
+
+    </div>
+
+
+    <!-- =============================================
+         12. HISTORIAL DE CONVERSACIONES
+    ============================================== -->
+
+    <div class="chat-modal-overlay"
+         id="modalHistorialChat"
+         hidden>
+
+        <section class="chat-modal chat-modal-wide"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-labelledby="tituloHistorialChat">
+
+            <header class="chat-modal-header">
+
+                <div>
+
+                    <h2 id="tituloHistorialChat">
+
+                        Historial de conversaciones
+
+                    </h2>
+
+                    <p>
+
+                        Consulta las atenciones anteriores
+                        del contacto seleccionado.
+
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        id="cerrarHistorialChat"
+                        class="chat-close"
+                        aria-label="Cerrar">
+
+                    <span data-icon="close"></span>
+
+                </button>
+
+            </header>
+
+            <div class="chat-modal-body">
+
+                <div class="chat-contact-summary">
+
+                    <div class="chat-summary-row">
+
+                        <span>Contacto</span>
+
+                        <strong id="historialChatContacto">—</strong>
+
+                    </div>
+
+                    <div class="chat-summary-row">
+
+                        <span>Empresa</span>
+
+                        <strong id="historialChatEmpresa">—</strong>
+
+                    </div>
+
+                </div>
+
+                <div class="chat-form-grid">
+
+                    <div class="chat-field">
+
+                        <label for="historialChatDesde">
+
+                            Fecha desde
+
+                        </label>
+
+                        <input type="date" id="historialChatDesde">
+
+                    </div>
+
+                    <div class="chat-field">
+
+                        <label for="historialChatHasta">
+
+                            Fecha hasta
+
+                        </label>
+
+                        <input type="date" id="historialChatHasta">
+
+                    </div>
+
+                </div>
+
+                <div class="chat-modal-toolbar">
+
+                    <button type="button"
+                            id="btnConsultarHistorialChat"
+                            class="chat-btn chat-btn-primary"
+                            disabled>
+
+                        <span data-icon="search"></span>
+
+                        Consultar historial
+
+                    </button>
+
+                </div>
+
+                <div class="chat-history-list"
+                     id="listaHistorialChat">
+
+                    <div class="chat-empty">
+
+                        <div class="chat-empty-icon">
+
+                            <span data-icon="history"></span>
+
+                        </div>
+
+                        <h3>Historial de atención</h3>
+
+                        <p>
+
+                            Las conversaciones anteriores
+                            aparecerán aquí.
+
+                        </p>
+
+                        <span class="chat-development">
+
+                            Datos pendientes de conexión
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <footer class="chat-modal-footer">
+
+                <button type="button"
+                        id="btnCerrarHistorialChat"
+                        class="chat-btn chat-btn-secondary">
+
+                    Cerrar historial
+
+                </button>
+
+            </footer>
+
+        </section>
+
+    </div>
+
+
+    <!-- =============================================
+         13. NOTIFICACIONES
+    ============================================== -->
+
+    <div id="notificacionesChat"
+         class="chat-toast-container"
+         aria-live="polite"></div>
+
+
+    <!-- =============================================
+         14. JAVASCRIPT
+    ============================================== -->
+
+    <script src="/js/accesos.js" defer></script>
+
+    <script src="/js/chatapp.js" defer></script>
+
+</body>
+
+</html>

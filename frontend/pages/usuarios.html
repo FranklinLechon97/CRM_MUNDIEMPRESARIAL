@@ -1,0 +1,544 @@
+                                                                                                                                                                                                                                                      <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Usuarios | CRM EMPRESARIAL</title>
+
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/usuarios.css">
+</head>
+
+<body>
+
+    <main class="usr-page">
+
+        <!-- ENCABEZADO -->
+
+        <header class="usr-header">
+
+            <div class="usr-header-content">
+
+                <a href="/pages/dashboard.html" class="usr-back" target="_top">
+                    ← Volver al Dashboard
+                </a>
+
+                <span class="usr-eyebrow">
+                    ADMINISTRACIÓN DEL SISTEMA
+                </span>
+
+                <h1>Gestión de usuarios</h1>
+
+                <p>
+                    Administra los usuarios, roles y accesos
+                    de las empresas del grupo empresarial.
+                </p>
+
+            </div>
+
+            <button
+                type="button"
+                class="usr-btn usr-btn-primary"
+                id="btnNuevoUsuario"
+                data-permiso="usuarios.crear"
+                disabled
+            >
+                + Nuevo usuario
+            </button>
+
+        </header>
+
+        <!-- INDICADORES -->
+
+        <section class="usr-stats">
+
+            <article class="usr-stat usr-stat-blue">
+
+                <div class="usr-stat-icon" data-icon="users"></div>
+
+                <div>
+                    <span>Total usuarios</span>
+                    <strong id="totalUsuarios">—</strong>
+                    <small>Usuarios registrados</small>
+                </div>
+
+            </article>
+
+            <article class="usr-stat usr-stat-green">
+
+                <div class="usr-stat-icon" data-icon="user-check"></div>
+
+                <div>
+                    <span>Usuarios activos</span>
+                    <strong id="usuariosActivos">—</strong>
+                    <small>Acceso habilitado</small>
+                </div>
+
+            </article>
+
+            <article class="usr-stat usr-stat-red">
+
+                <div class="usr-stat-icon" data-icon="user-x"></div>
+
+                <div>
+                    <span>Usuarios inactivos</span>
+                    <strong id="usuariosInactivos">—</strong>
+                    <small>Acceso restringido</small>
+                </div>
+
+            </article>
+
+            <article class="usr-stat usr-stat-purple">
+
+                <div class="usr-stat-icon" data-icon="contact"></div>
+
+                <div>
+                    <span>Asesores activos</span>
+                    <strong id="asesoresActivos">—</strong>
+                    <small>Equipo comercial</small>
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- PANEL PRINCIPAL -->
+
+        <section class="usr-panel">
+
+            <div class="usr-panel-header">
+
+                <div>
+                    <h2>Usuarios registrados</h2>
+                    <p>
+                        Consulta y administra los accesos al sistema.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    class="usr-btn usr-btn-secondary"
+                    id="btnActualizarUsuarios"
+                    disabled
+                >
+                    Actualizar
+                </button>
+
+            </div>
+
+            <!-- FILTROS -->
+
+            <div class="usr-toolbar">
+
+                <div class="usr-search">
+
+                    <span data-icon="search"></span>
+
+                    <input
+                        type="search"
+                        id="buscarUsuario"
+                        placeholder="Buscar nombre o correo..."
+                        aria-label="Buscar usuario"
+                    >
+
+                </div>
+
+                <select id="filtroRol" aria-label="Filtrar por rol">
+
+                    <option value="">Todos los roles</option>
+                    <option value="administrador">Administrador</option>
+                    <option value="supervisor">Supervisor</option>
+                    <option value="asesor">Asesor</option>
+
+                </select>
+
+                <select id="filtroEmpresa" aria-label="Filtrar por empresa">
+
+                    <option value="">Todas las empresas</option>
+                    <option value="mundicredit">MundiCredit</option>
+                    <option value="mundisalud">MundiSalud</option>
+                    <option value="mundicars">MundiCars</option>
+                    <option value="mundilegal">MundiLegal</option>
+
+                </select>
+
+                <select id="filtroEstado" aria-label="Filtrar por estado">
+
+                    <option value="">Todos los estados</option>
+                    <option value="activo">Activos</option>
+                    <option value="inactivo">Inactivos</option>
+
+                </select>
+
+            </div>
+
+            <!-- TABLA DE USUARIOS -->
+
+            <div class="usr-table-wrap">
+
+                <table class="usr-table">
+
+                    <thead>
+                        <tr>
+                            <th>Usuario</th>
+                            <th>Correo electrónico</th>
+                            <th>Rol</th>
+                            <th>Empresas autorizadas</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaUsuarios">
+
+                        <tr>
+                            <td colspan="6">
+
+                                <div class="usr-empty">
+
+                                    <div
+                                        class="usr-empty-icon"
+                                        data-icon="users"
+                                    ></div>
+
+                                    <h3>Gestión de usuarios</h3>
+
+                                    <p>
+                                        Los usuarios registrados se mostrarán
+                                        al conectar el módulo con el servidor.
+                                    </p>
+
+                                </div>
+
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <footer class="usr-panel-footer">
+
+                <span id="resultadoUsuarios">
+                    Pendiente de conexión
+                </span>
+
+                <div class="usr-pagination">
+
+                    <button type="button" disabled>Anterior</button>
+                    <button type="button" class="usr-page-active" disabled>
+                        1
+                    </button>
+                    <button type="button" disabled>Siguiente</button>
+
+                </div>
+
+            </footer>
+
+        </section>
+
+        <!-- PIE DE PÁGINA -->
+
+        <footer class="usr-footer">
+
+            <span>© 2026 CRM EMPRESARIAL</span>
+            <span>Departamento de Sistemas</span>
+
+        </footer>
+
+    </main>
+
+    <!-- MODAL NUEVO / EDITAR USUARIO -->
+
+    <div class="usr-modal-overlay" id="modalUsuario" hidden>
+
+        <section
+            class="usr-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="tituloModalUsuario"
+        >
+
+            <header class="usr-modal-header">
+
+                <div>
+
+                    <h2 id="tituloModalUsuario">Nuevo usuario</h2>
+
+                    <p>
+                        Configura la información y el acceso empresarial.
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="usr-modal-close"
+                    id="cerrarModalUsuario"
+                    aria-label="Cerrar"
+                >
+                    ×
+                </button>
+
+            </header>
+
+            <form id="formUsuario">
+
+                <div class="usr-modal-body">
+
+                    <h3>Información personal</h3>
+
+                    <div class="usr-form-grid">
+
+                        <div class="usr-field usr-field-full">
+
+                            <label for="nombreUsuario">
+                                Nombres y apellidos *
+                            </label>
+
+                            <input
+                                type="text"
+                                id="nombreUsuario"
+                                name="nombre"
+                                maxlength="150"
+                                placeholder="Ingrese los nombres completos"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="usr-field usr-field-full">
+
+                            <label for="correoUsuario">
+                                Correo electrónico *
+                            </label>
+
+                            <input
+                                type="email"
+                                id="correoUsuario"
+                                name="correo"
+                                maxlength="150"
+                                placeholder="usuario@empresa.com"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="usr-field">
+
+                            <label for="passwordUsuario">
+                                Contraseña *
+                            </label>
+
+                            <input
+                                type="password"
+                                id="passwordUsuario"
+                                name="password"
+                                autocomplete="new-password"
+                                minlength="8"
+                                placeholder="Mínimo 8 caracteres"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="usr-field">
+
+                            <label for="confirmarPassword">
+                                Confirmar contraseña *
+                            </label>
+
+                            <input
+                                type="password"
+                                id="confirmarPassword"
+                                autocomplete="new-password"
+                                minlength="8"
+                                placeholder="Repita la contraseña"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+                    <!-- ROL GENERAL -->
+
+                    <div class="usr-form-section">
+
+                        <h3>Rol y acceso al sistema</h3>
+
+                        <div class="usr-field">
+
+                            <label for="rolUsuario">
+                                Rol del usuario *
+                            </label>
+
+                            <select id="rolUsuario" name="rol" required>
+
+                                <option value="">Seleccione un rol</option>
+                                <option value="administrador">Administrador</option>
+                                <option value="supervisor">Supervisor</option>
+                                <option value="asesor">Asesor</option>
+
+                            </select>
+
+                            <small>
+                                El usuario heredará los permisos generales
+                                correspondientes al rol seleccionado.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <!-- EMPRESAS AUTORIZADAS -->
+
+                    <div class="usr-form-section">
+
+                        <h3>Empresas autorizadas</h3>
+
+                        <p>
+                            Seleccione las empresas en las que podrá trabajar
+                            el usuario.
+                        </p>
+
+                        <div class="usr-companies" id="empresasUsuario">
+
+                            <label class="usr-company usr-company-credit">
+
+                                <input
+                                    type="checkbox"
+                                    name="empresas"
+                                    value="mundicredit"
+                                >
+
+                                <div>
+                                    <strong>MundiCredit</strong>
+                                    <small>Servicios financieros</small>
+                                </div>
+
+                            </label>
+
+                            <label class="usr-company usr-company-health">
+
+                                <input
+                                    type="checkbox"
+                                    name="empresas"
+                                    value="mundisalud"
+                                >
+
+                                <div>
+                                    <strong>MundiSalud</strong>
+                                    <small>Servicios médicos</small>
+                                </div>
+
+                            </label>
+
+                            <label class="usr-company usr-company-cars">
+
+                                <input
+                                    type="checkbox"
+                                    name="empresas"
+                                    value="mundicars"
+                                >
+
+                                <div>
+                                    <strong>MundiCars</strong>
+                                    <small>Servicios automotrices</small>
+                                </div>
+
+                            </label>
+
+                            <label class="usr-company usr-company-legal">
+
+                                <input
+                                    type="checkbox"
+                                    name="empresas"
+                                    value="mundilegal"
+                                >
+
+                                <div>
+                                    <strong>MundiLegal</strong>
+                                    <small>Servicios legales</small>
+                                </div>
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                    <!-- ESTADO DEL USUARIO -->
+
+                    <div class="usr-form-section">
+
+                        <h3>Estado del usuario</h3>
+
+                        <label class="usr-switch-label">
+
+                            <input
+                                type="checkbox"
+                                id="estadoUsuario"
+                                name="activo"
+                                checked
+                            >
+
+                            <div>
+                                <strong>Usuario activo</strong>
+                                <small>
+                                    Permitir el acceso al CRM empresarial.
+                                </small>
+                            </div>
+
+                        </label>
+
+                    </div>
+
+                    <div id="errorUsuario" class="usr-alert" hidden></div>
+
+                </div>
+
+                <footer class="usr-modal-footer">
+
+                    <button
+                        type="button"
+                        class="usr-btn usr-btn-secondary"
+                        id="cancelarUsuario"
+                    >
+                        Cancelar
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="usr-btn usr-btn-primary"
+                        id="guardarUsuario"
+                        disabled
+                    >
+                        Guardar usuario
+                    </button>
+
+                </footer>
+
+            </form>
+
+        </section>
+
+    </div>
+
+    <!-- NOTIFICACIONES -->
+
+    <div
+        id="notificacionesUsuarios"
+        class="usr-toast-container"
+        aria-live="polite"
+    ></div>
+
+    <script src="/js/accesos.js" defer></script>
+    <script src="/js/usuarios.js" defer></script>
+
+</body>
+</html>
+                                                                                                      

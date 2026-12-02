@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard | CRM EMPRESARIAL</title>
     <link rel="stylesheet" href="/css/dashboard.css">
+<link rel="stylesheet" href="/css/permisos.css">
+<link rel="stylesheet" href="/css/empresas.css">
 </head>
 <body>
 
@@ -111,6 +113,35 @@
                     <span class="menu-icon" data-icon="chart"></span>
                     Reportes
                 </button>
+                <!-- ROLES Y PERMISOS -->
+
+<button
+    type="button"
+    class="menu-item"
+    data-module="Roles y Permisos"
+    id="menuRolesPermisos"
+    hidden
+    disabled
+>
+    <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+    >
+        <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+        <path d="m9 12 2 2 4-4"/>
+    </svg>
+
+    <span>Roles y Permisos</span>
+
+</button>
 
                 <button class="menu-item" data-module="Configuración">
                     <span class="menu-icon" data-icon="settings"></span>
@@ -279,6 +310,109 @@
                     </div>
 
                 </section>
+                <!-- =========================================
+     MÓDULO DE ROLES Y PERMISOS
+     ========================================= -->
+
+<!-- MÓDULO DE ROLES Y PERMISOS -->
+
+<section id="rolesPermisosView" hidden>
+
+    <div id="rolesPermisosContainer"></div>
+
+</section>
+
+
+<!-- MÓDULO DE GESTIÓN DE EMPRESAS -->
+
+<section id="empresasView" hidden>
+
+    <div id="empresasContainer"></div>
+
+</section>
+<!-- MÓDULO DE USUARIOS -->
+
+<section id="usuariosView" hidden>
+
+    <iframe
+        id="usuariosFrame"
+        title="Gestión de usuarios"
+        data-src="/pages/usuarios.html"
+    ></iframe>
+
+</section>
+<!-- MÓDULO DE ASESORES -->
+
+<section id="asesoresView" hidden>
+
+    <iframe
+        id="asesoresFrame"
+        title="Gestión de asesores"
+        data-src="/pages/asesores.html"
+    ></iframe>
+
+</section>
+<!-- =============================================
+     MÓDULO DE GESTIÓN DE CLIENTES
+============================================== -->
+
+<section id="clientesView" hidden>
+
+    <iframe
+        id="clientesFrame"
+        title="Gestión de clientes"
+        data-src="/pages/clientes.html"
+    ></iframe>
+
+</section>
+<!-- =============================================
+     MÓDULO ACTIVAR / INACTIVAR CLIENTES
+============================================== -->
+
+<section id="activacionClientesView" hidden>
+
+    <iframe
+        id="activacionClientesFrame"
+        title="Activar / Inactivar clientes"
+        data-src="/pages/activacion-clientes.html"
+    ></iframe>
+
+</section>
+<!-- MÓDULO DE ASIGNACIONES -->
+
+<section id="asignacionesView" hidden>
+
+    <iframe
+        id="asignacionesFrame"
+        title="Asignaciones de clientes"
+        data-src="/pages/asignaciones.html">
+    </iframe>
+
+</section>
+<!-- MÓDULO DE SEGUIMIENTOS -->
+
+<section id="seguimientosView" hidden>
+
+    <iframe
+        id="seguimientosFrame"
+        title="Seguimientos comerciales"
+        data-src="/pages/seguimientos.html">
+    </iframe>
+
+</section>
+<!-- MÓDULO CHATAPP MULTIEMPRESA -->
+
+<section id="chatappView" hidden>
+
+    <iframe
+        id="chatappFrame"
+        title="CHATAPP Multiempresa"
+        data-src="/pages/chatapp.html">
+    </iframe>
+
+</section>
+
+<!-- VISTA DE MÓDULOS -->
 
                 <!-- VISTA DE MÓDULOS -->
 
@@ -321,7 +455,14 @@
 
     </div>
 
-    <script src="/js/dashboard.js" defer></script>
+    <script src="/js/accesos.js" defer></script>
+
+<script src="/js/permisos.js" defer></script>
+
+<script src="/js/empresas.js" defer></script>
+
+<script src="/js/dashboard.js" defer></script>
+
 
 </body>
 </html>

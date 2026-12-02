@@ -1,0 +1,1072 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Activar / Inactivar Clientes | CRM Empresarial</title>
+
+    <link rel="stylesheet" href="/css/dashboard.css">
+
+    <link rel="stylesheet" href="/css/activacion-clientes.css">
+
+</head>
+
+<body>
+
+    <main class="act-page">
+
+        <!-- =========================================
+             1. ENCABEZADO PRINCIPAL
+        ========================================== -->
+
+        <header class="act-header">
+
+            <div class="act-header-info">
+
+                <a href="/pages/dashboard.html"
+                   target="_top"
+                   class="act-back">
+
+                    <span data-icon="arrow-left"></span>
+
+                    Volver al Dashboard
+
+                </a>
+
+                <span class="act-eyebrow">
+
+                    GESTIÓN COMERCIAL
+
+                </span>
+
+                <h1>Activar / Inactivar clientes</h1>
+
+                <p>
+
+                    Administra el estado y la disponibilidad
+                    comercial de los clientes registrados.
+
+                </p>
+
+            </div>
+
+            <button
+                type="button"
+                id="btnHistorialEstados"
+                class="act-btn act-btn-secondary"
+                disabled>
+
+                <span data-icon="history"></span>
+
+                Historial de cambios
+
+            </button>
+
+        </header>
+
+
+        <!-- =========================================
+             2. ENTORNO EMPRESARIAL
+        ========================================== -->
+
+        <section class="act-company-banner">
+
+            <div class="act-company-icon">
+
+                <span data-icon="building"></span>
+
+            </div>
+
+            <div class="act-company-info">
+
+                <span>ENTORNO EMPRESARIAL</span>
+
+                <strong id="empresaActivacionActual">
+
+                    Empresa pendiente de selección
+
+                </strong>
+
+                <small>
+
+                    Los cambios se aplicarán únicamente
+                    dentro de la empresa autorizada.
+
+                </small>
+
+            </div>
+
+            <div class="act-company-status">
+
+                <span data-icon="shield"></span>
+
+                Entorno multiempresa
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             3. INDICADORES
+        ========================================== -->
+
+        <section class="act-stats">
+
+            <!-- TOTAL CLIENTES -->
+
+            <article class="act-stat-card">
+
+                <div class="act-stat-icon act-blue">
+
+                    <span data-icon="users"></span>
+
+                </div>
+
+                <div class="act-stat-info">
+
+                    <span>Total clientes</span>
+
+                    <strong id="actTotalClientes">—</strong>
+
+                    <small>Clientes registrados</small>
+
+                </div>
+
+            </article>
+
+
+            <!-- CLIENTES ACTIVOS -->
+
+            <article class="act-stat-card">
+
+                <div class="act-stat-icon act-green">
+
+                    <span data-icon="user-check"></span>
+
+                </div>
+
+                <div class="act-stat-info">
+
+                    <span>Clientes activos</span>
+
+                    <strong id="actClientesActivos">—</strong>
+
+                    <small>Habilitados comercialmente</small>
+
+                </div>
+
+            </article>
+
+
+            <!-- CLIENTES INACTIVOS -->
+
+            <article class="act-stat-card">
+
+                <div class="act-stat-icon act-red">
+
+                    <span data-icon="user-x"></span>
+
+                </div>
+
+                <div class="act-stat-info">
+
+                    <span>Clientes inactivos</span>
+
+                    <strong id="actClientesInactivos">—</strong>
+
+                    <small>Deshabilitados comercialmente</small>
+
+                </div>
+
+            </article>
+
+
+            <!-- CAMBIOS DEL DÍA -->
+
+            <article class="act-stat-card">
+
+                <div class="act-stat-icon act-purple">
+
+                    <span data-icon="history"></span>
+
+                </div>
+
+                <div class="act-stat-info">
+
+                    <span>Cambios de estado hoy</span>
+
+                    <strong id="actCambiosHoy">—</strong>
+
+                    <small>Movimientos registrados</small>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- =========================================
+             4. PANEL INFORMATIVO
+        ========================================== -->
+
+        <section class="act-info-banner">
+
+            <div class="act-info-icon">
+
+                <span data-icon="info"></span>
+
+            </div>
+
+            <div>
+
+                <strong>Control seguro de clientes</strong>
+
+                <p>
+
+                    Inactivar un cliente no elimina su
+                    información, asignaciones ni historial
+                    de seguimientos. Podrá ser activado
+                    nuevamente cuando corresponda.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             5. PANEL PRINCIPAL
+        ========================================== -->
+
+        <section class="act-panel">
+
+            <header class="act-panel-header">
+
+                <div>
+
+                    <h2>Control de estados</h2>
+
+                    <p>
+
+                        Consulta y administra el estado
+                        de los clientes.
+
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="btnActualizarEstados"
+                    class="act-btn act-btn-secondary"
+                    disabled>
+
+                    <span data-icon="refresh"></span>
+
+                    Actualizar
+
+                </button>
+
+            </header>
+
+
+            <!-- =====================================
+                 6. PESTAÑAS DE ESTADO
+            ====================================== -->
+
+            <div
+                class="act-tabs"
+                role="group"
+                aria-label="Filtrar clientes por estado">
+
+                <button
+                    type="button"
+                    class="act-tab active"
+                    data-estado="todos"
+                    aria-pressed="true">
+
+                    <span data-icon="users"></span>
+
+                    Todos los clientes
+
+                    <span
+                        class="act-tab-count"
+                        id="contadorTodos">—</span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="act-tab"
+                    data-estado="activo"
+                    aria-pressed="false">
+
+                    <span data-icon="user-check"></span>
+
+                    Activos
+
+                    <span
+                        class="act-tab-count"
+                        id="contadorActivos">—</span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="act-tab"
+                    data-estado="inactivo"
+                    aria-pressed="false">
+
+                    <span data-icon="user-x"></span>
+
+                    Inactivos
+
+                    <span
+                        class="act-tab-count"
+                        id="contadorInactivos">—</span>
+
+                </button>
+
+            </div>
+
+
+            <!-- =====================================
+                 7. BUSCADOR Y FILTROS
+            ====================================== -->
+
+            <div class="act-toolbar">
+
+                <div class="act-search">
+
+                    <span data-icon="search"></span>
+
+                    <input
+                        type="search"
+                        id="buscarClienteEstado"
+                        placeholder="Buscar por identificación, nombre o teléfono..."
+                        aria-label="Buscar cliente">
+
+                </div>
+
+
+                <select
+                    id="filtroAsesorEstado"
+                    aria-label="Filtrar por asesor">
+
+                    <option value="">
+
+                        Todos los asesores
+
+                    </option>
+
+                    <option value="sin_asignar">
+
+                        Sin asesor asignado
+
+                    </option>
+
+                </select>
+
+
+                <select
+                    id="filtroTipoEstado"
+                    aria-label="Filtrar por tipo de cliente">
+
+                    <option value="">
+
+                        Todos los tipos
+
+                    </option>
+
+                    <option value="natural">
+
+                        Persona natural
+
+                    </option>
+
+                    <option value="juridica">
+
+                        Persona jurídica
+
+                    </option>
+
+                </select>
+
+
+                <button
+                    type="button"
+                    id="btnLimpiarEstados"
+                    class="act-btn act-btn-secondary">
+
+                    <span data-icon="filter-x"></span>
+
+                    Limpiar
+
+                </button>
+
+            </div>
+
+
+            <!-- =====================================
+                 8. TABLA DE CLIENTES
+            ====================================== -->
+
+            <div class="act-table-wrapper">
+
+                <table class="act-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Cliente</th>
+
+                            <th>Identificación</th>
+
+                            <th>Contacto</th>
+
+                            <th>Asesor asignado</th>
+
+                            <th>Estado actual</th>
+
+                            <th>Último cambio</th>
+
+                            <th>Acciones</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="tablaEstadosClientes">
+
+                        <tr>
+
+                            <td colspan="7">
+
+                                <div class="act-empty">
+
+                                    <div class="act-empty-icon">
+
+                                        <span data-icon="user-check"></span>
+
+                                    </div>
+
+                                    <h3 id="tituloEstadoVacio">
+
+                                        Control de clientes
+
+                                    </h3>
+
+                                    <p id="descripcionEstadoVacio">
+
+                                        Los clientes registrados
+                                        se visualizarán aquí.
+
+                                    </p>
+
+                                    <span class="act-development">
+
+                                        Datos pendientes de conexión
+
+                                    </span>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- =====================================
+                 9. PIE DE TABLA
+            ====================================== -->
+
+            <footer class="act-table-footer">
+
+                <span id="resultadoEstados">
+
+                    Diseño disponible · Datos pendientes
+
+                </span>
+
+                <div class="act-pagination">
+
+                    <button type="button" disabled>
+
+                        Anterior
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="act-page-active"
+                        disabled>
+
+                        1
+
+                    </button>
+
+                    <button type="button" disabled>
+
+                        Siguiente
+
+                    </button>
+
+                </div>
+
+            </footer>
+
+        </section>
+
+    </main>
+
+
+    <!-- =============================================
+         10. MODAL DE CAMBIO DE ESTADO
+    ============================================== -->
+
+    <div
+        id="modalCambioEstado"
+        class="act-modal-overlay"
+        hidden>
+
+        <section
+            class="act-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="tituloCambioEstado">
+
+            <header class="act-modal-header">
+
+                <div>
+
+                    <span class="act-eyebrow">
+
+                        CONTROL DE ESTADOS
+
+                    </span>
+
+                    <h2 id="tituloCambioEstado">
+
+                        Cambiar estado del cliente
+
+                    </h2>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="cerrarModalEstado"
+                    class="act-close"
+                    aria-label="Cerrar ventana">
+
+                    <span data-icon="close"></span>
+
+                </button>
+
+            </header>
+
+
+            <form id="formCambioEstado" method="post">
+
+                <div class="act-modal-body">
+
+                    <!-- ICONO DE CONFIRMACIÓN -->
+
+                    <div class="act-confirm-header">
+
+                        <div
+                            id="iconoCambioEstado"
+                            class="act-confirm-icon">
+
+                            <span data-icon="power"></span>
+
+                        </div>
+
+                        <h3 id="preguntaCambioEstado">
+
+                            ¿Confirmar cambio de estado?
+
+                        </h3>
+
+                        <p id="descripcionCambioEstado">
+
+                            Verifica la información antes
+                            de continuar.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- DATOS DEL CLIENTE -->
+
+                    <section class="act-client-summary">
+
+                        <div class="act-summary-row">
+
+                            <span>Cliente</span>
+
+                            <strong id="nombreClienteEstado">
+
+                                Cliente seleccionado
+
+                            </strong>
+
+                        </div>
+
+                        <div class="act-summary-row">
+
+                            <span>Identificación</span>
+
+                            <strong id="identificacionClienteEstado">
+
+                                —
+
+                            </strong>
+
+                        </div>
+
+                        <div class="act-summary-row">
+
+                            <span>Empresa</span>
+
+                            <strong id="empresaClienteEstado">
+
+                                —
+
+                            </strong>
+
+                        </div>
+
+                        <div class="act-summary-row">
+
+                            <span>Asesor asignado</span>
+
+                            <strong id="asesorClienteEstado">
+
+                                —
+
+                            </strong>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- TRANSICIÓN DE ESTADOS -->
+
+                    <section class="act-transition">
+
+                        <div class="act-transition-item">
+
+                            <span>Estado actual</span>
+
+                            <strong
+                                id="estadoAnteriorCliente"
+                                class="act-status">
+
+                                —
+
+                            </strong>
+
+                        </div>
+
+                        <div class="act-transition-arrow">
+
+                            <span data-icon="arrow-right"></span>
+
+                        </div>
+
+                        <div class="act-transition-item">
+
+                            <span>Nuevo estado</span>
+
+                            <strong
+                                id="estadoNuevoCliente"
+                                class="act-status">
+
+                                —
+
+                            </strong>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- MOTIVO DEL CAMBIO -->
+
+                    <div class="act-field">
+
+                        <label for="motivoCambioEstado">
+
+                            Motivo del cambio *
+
+                        </label>
+
+                        <textarea
+                            id="motivoCambioEstado"
+                            name="motivo"
+                            rows="4"
+                            minlength="5"
+                            maxlength="500"
+                            placeholder="Describe el motivo del cambio de estado..."
+                            required></textarea>
+
+                        <div class="act-field-footer">
+
+                            <small>
+
+                                El motivo se conservará
+                                en el historial.
+
+                            </small>
+
+                            <small id="contadorMotivoEstado">
+
+                                0 / 500
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CONFIRMACIÓN -->
+
+                    <label class="act-confirm-checkbox">
+
+                        <input
+                            type="checkbox"
+                            id="confirmarCambioEstado"
+                            required>
+
+                        <span>
+
+                            Confirmo que he revisado la
+                            información y deseo realizar
+                            el cambio de estado.
+
+                        </span>
+
+                    </label>
+
+
+                    <!-- ERRORES -->
+
+                    <div
+                        id="errorCambioEstado"
+                        class="act-error"
+                        role="alert"
+                        hidden>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BOTONES DE CONFIRMACIÓN -->
+
+                <footer class="act-modal-footer">
+
+                    <button
+                        type="button"
+                        id="cancelarCambioEstado"
+                        class="act-btn act-btn-secondary">
+
+                        Cancelar
+
+                    </button>
+
+                    <button
+                        type="submit"
+                        id="guardarCambioEstado"
+                        class="act-btn act-btn-primary"
+                        disabled>
+
+                        <span data-icon="check"></span>
+
+                        Confirmar cambio
+
+                    </button>
+
+                </footer>
+
+            </form>
+
+        </section>
+
+    </div>
+
+
+    <!-- =============================================
+         11. MODAL DE HISTORIAL
+    ============================================== -->
+
+    <div
+        id="modalHistorialEstados"
+        class="act-modal-overlay"
+        hidden>
+
+        <section
+            class="act-modal act-modal-history"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="tituloHistorialEstados">
+
+            <header class="act-modal-header">
+
+                <div>
+
+                    <span class="act-eyebrow">
+
+                        TRAZABILIDAD COMERCIAL
+
+                    </span>
+
+                    <h2 id="tituloHistorialEstados">
+
+                        Historial de cambios de estado
+
+                    </h2>
+
+                    <p>
+
+                        Consulta las activaciones e
+                        inactivaciones registradas.
+
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="cerrarHistorialEstados"
+                    class="act-close"
+                    aria-label="Cerrar historial">
+
+                    <span data-icon="close"></span>
+
+                </button>
+
+            </header>
+
+
+            <div class="act-modal-body">
+
+                <!-- FILTROS DEL HISTORIAL -->
+
+                <div class="act-history-filters">
+
+                    <div class="act-field">
+
+                        <label for="historialFechaDesde">
+
+                            Fecha desde
+
+                        </label>
+
+                        <input
+                            type="date"
+                            id="historialFechaDesde">
+
+                    </div>
+
+
+                    <div class="act-field">
+
+                        <label for="historialFechaHasta">
+
+                            Fecha hasta
+
+                        </label>
+
+                        <input
+                            type="date"
+                            id="historialFechaHasta">
+
+                    </div>
+
+
+                    <div class="act-field">
+
+                        <label for="historialTipoCambio">
+
+                            Tipo de movimiento
+
+                        </label>
+
+                        <select id="historialTipoCambio">
+
+                            <option value="">
+
+                                Todos los movimientos
+
+                            </option>
+
+                            <option value="activacion">
+
+                                Activaciones
+
+                            </option>
+
+                            <option value="inactivacion">
+
+                                Inactivaciones
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        id="btnConsultarHistorial"
+                        class="act-btn act-btn-primary"
+                        disabled>
+
+                        <span data-icon="search"></span>
+
+                        Consultar
+
+                    </button>
+
+                </div>
+
+
+                <!-- TABLA DEL HISTORIAL -->
+
+                <div class="act-table-wrapper">
+
+                    <table class="act-table act-history-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Fecha y hora</th>
+
+                                <th>Cliente</th>
+
+                                <th>Estado anterior</th>
+
+                                <th>Nuevo estado</th>
+
+                                <th>Motivo</th>
+
+                                <th>Usuario responsable</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="tablaHistorialEstados">
+
+                            <tr>
+
+                                <td colspan="6">
+
+                                    <div class="act-empty">
+
+                                        <div class="act-empty-icon">
+
+                                            <span data-icon="history"></span>
+
+                                        </div>
+
+                                        <h3>
+
+                                            Historial de movimientos
+
+                                        </h3>
+
+                                        <p>
+
+                                            Los cambios de estado
+                                            se visualizarán aquí.
+
+                                        </p>
+
+                                        <span class="act-development">
+
+                                            Datos pendientes de conexión
+
+                                        </span>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <footer class="act-modal-footer">
+
+                <button
+                    type="button"
+                    id="btnCerrarHistorial"
+                    class="act-btn act-btn-secondary">
+
+                    Cerrar historial
+
+                </button>
+
+            </footer>
+
+        </section>
+
+    </div>
+
+
+    <!-- =============================================
+         12. NOTIFICACIONES
+    ============================================== -->
+
+    <div
+        id="notificacionesEstados"
+        class="act-toast-container"
+        aria-live="polite">
+
+    </div>
+
+
+    <!-- =============================================
+         13. JAVASCRIPT
+    ============================================== -->
+
+    <script src="/js/accesos.js" defer></script>
+
+    <script src="/js/activacion-clientes.js" defer></script>
+
+</body>
+
+</html>

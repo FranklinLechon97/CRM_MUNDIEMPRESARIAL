@@ -1033,3 +1033,141 @@ body {
         transition: none !important;
     }
 }
+/* =====================================================
+   MÓDULO INTEGRADO DE USUARIOS
+   ===================================================== */
+
+#usuariosView {
+    width: 100%;
+    min-width: 0;
+}
+
+#usuariosView[hidden] {
+    display: none !important;
+}
+
+#usuariosFrame {
+    display: block;
+    width: 100%;
+    height: calc(100vh - 150px);
+    min-height: 550px;
+    border: none;
+    background: #f1f5f9;
+    border-radius: 14px;
+}
+/* =====================================================
+   MÓDULO INTEGRADO DE ASESORES
+   ===================================================== */
+
+#asesoresView {
+    width: 100%;
+    min-width: 0;
+}
+
+#asesoresView[hidden] {
+    display: none !important;
+}
+
+#asesoresFrame {
+    display: block;
+    width: 100%;
+    height: calc(100vh - 150px);
+    min-height: 550px;
+    border: none;
+    background: #f1f5f9;
+    border-radius: 14px;
+}
+/* =====================================================
+   MÓDULO INTEGRADO DE CLIENTES
+   ===================================================== */
+
+#clientesView {
+    width: 100%;
+    min-width: 0;
+}
+
+#clientesView[hidden] {
+    display: none !important;
+}
+
+#clientesFrame {
+    display: block;
+    width: 100%;
+    height: calc(100vh - 150px);
+    min-height: 550px;
+    border: none;
+    background: #f1f5f9;
+    border-radius: 14px;
+}
+/* =====================================================
+   MÓDULO INTEGRADO ACTIVAR / INACTIVAR CLIENTES
+   ===================================================== */
+
+#activacionClientesView {
+    width: 100%;
+    min-width: 0;
+}
+
+#activacionClientesView[hidden] {
+    display: none !important;
+}
+
+#activacionClientesFrame {
+    display: block;
+    width: 100%;
+    height: calc(100vh - 150px);
+    min-height: 550px;
+    border: none;
+    background: #f1f5f9;
+    border-radius: 14px;
+}
+/* =====================================================
+   MÓDULO DE ASIGNACIONES
+   ===================================================== */
+
+#asignacionesView {
+
+    width: 100%;
+    min-width: 0;
+
+}
+
+#asignacionesView[hidden] {
+
+    display: none !important;
+
+}
+
+#asignacionesFrame {
+
+    display: block;
+    width: 100%;
+    height: calc(100vh - 150px);
+    min-height: 550px;
+    border: none;
+    background: #f1f5f9;
+    border-radius: 14px;
+
+}
+/* =====================================================
+   MÓDULO DE SEGUIMIENTOS
+   ===================================================== */
+
+#seguimientosView {
+    width: 100%;
+    min-width: 0;
+}
+
+#seguimientosView[hidden] {
+    display: none !important;
+}
+
+#seguimientosFrame {
+    display: block;
+    width: 100%;
+    height: calc(100vh - 150px);
+    min-height: 550px;
+    border: none;
+    background: #f1f5f9;
+    border-radius: 14px;
+}

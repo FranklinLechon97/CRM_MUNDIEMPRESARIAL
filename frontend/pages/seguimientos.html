@@ -1,0 +1,1613 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Seguimientos | CRM MUNDIEMPRESARIAL</title>
+
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/seguimientos.css">
+</head>
+
+<body>
+
+    <main class="seg-page">
+
+        <!-- 1. ENCABEZADO -->
+
+        <header class="seg-header">
+
+            <div class="seg-header-info">
+
+                <a href="/pages/dashboard.html"
+                   target="_top"
+                   class="seg-back">
+
+                    <span data-icon="arrow-left"></span>
+                    Volver al Dashboard
+
+                </a>
+
+                <span class="seg-eyebrow">
+                    GESTIÓN COMERCIAL
+                </span>
+
+                <h1>Seguimientos de clientes</h1>
+
+                <p>
+                    Administra las gestiones comerciales,
+                    compromisos y próximas actividades de tus clientes.
+                </p>
+
+            </div>
+
+            <div class="seg-header-actions">
+
+                <button type="button"
+                        id="btnAgendaSeguimientos"
+                        class="seg-btn seg-btn-secondary"
+                        disabled>
+
+                    <span data-icon="calendar"></span>
+                    Agenda comercial
+
+                </button>
+
+                <button type="button"
+                        id="btnNuevoSeguimiento"
+                        class="seg-btn seg-btn-primary"
+                        data-permiso="seguimientos.gestionar"
+                        disabled>
+
+                    <span data-icon="plus"></span>
+                    Nuevo seguimiento
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- 2. ENTORNO EMPRESARIAL -->
+
+        <section class="seg-company-banner">
+
+            <div class="seg-company-icon">
+                <span data-icon="building"></span>
+            </div>
+
+            <div class="seg-company-info">
+
+                <span>ENTORNO EMPRESARIAL</span>
+
+                <strong id="empresaSeguimientoActual">
+                    Empresa pendiente de selección
+                </strong>
+
+                <small>
+                    Seguimientos correspondientes a la empresa seleccionada.
+                </small>
+
+            </div>
+
+            <div class="seg-company-status">
+
+                <span data-icon="shield"></span>
+                Entorno multiempresa
+
+            </div>
+
+        </section>
+
+
+        <!-- 3. INDICADORES -->
+
+        <section class="seg-stats">
+
+            <article class="seg-stat-card">
+
+                <div class="seg-stat-icon seg-blue">
+                    <span data-icon="clipboard-list"></span>
+                </div>
+
+                <div class="seg-stat-info">
+                    <span>Total seguimientos</span>
+                    <strong id="totalSeguimientos">—</strong>
+                    <small>Gestiones registradas</small>
+                </div>
+
+            </article>
+
+            <article class="seg-stat-card">
+
+                <div class="seg-stat-icon seg-orange">
+                    <span data-icon="clock"></span>
+                </div>
+
+                <div class="seg-stat-info">
+                    <span>Pendientes</span>
+                    <strong id="seguimientosPendientes">—</strong>
+                    <small>Actividades por realizar</small>
+                </div>
+
+            </article>
+
+            <article class="seg-stat-card">
+
+                <div class="seg-stat-icon seg-green">
+                    <span data-icon="check-circle"></span>
+                </div>
+
+                <div class="seg-stat-info">
+                    <span>Realizados</span>
+                    <strong id="seguimientosRealizados">—</strong>
+                    <small>Gestiones completadas</small>
+                </div>
+
+            </article>
+
+            <article class="seg-stat-card">
+
+                <div class="seg-stat-icon seg-red">
+                    <span data-icon="alert-circle"></span>
+                </div>
+
+                <div class="seg-stat-info">
+                    <span>Vencidos</span>
+                    <strong id="seguimientosVencidos">—</strong>
+                    <small>Actividades fuera de plazo</small>
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- 4. INFORMACIÓN COMERCIAL -->
+
+        <section class="seg-info-banner">
+
+            <div class="seg-info-icon">
+                <span data-icon="info"></span>
+            </div>
+
+            <div>
+
+                <strong>Control de la gestión comercial</strong>
+
+                <p>
+                    Registra cada interacción con tus clientes,
+                    conserva el historial comercial y programa
+                    las próximas actividades de seguimiento.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- 5. PANEL PRINCIPAL -->
+
+        <section class="seg-panel">
+
+            <div class="seg-panel-header">
+
+                <div>
+                    <h2>Gestiones comerciales</h2>
+                    <p>Consulta y administra el historial de seguimientos.</p>
+                </div>
+
+                <div class="seg-panel-actions">
+
+                    <button type="button"
+                            id="btnActualizarSeguimientos"
+                            class="seg-btn seg-btn-secondary"
+                            disabled>
+
+                        <span data-icon="refresh"></span>
+                        Actualizar
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- PESTAÑAS -->
+
+            <div class="seg-tabs">
+
+                <button type="button"
+                        class="seg-tab active"
+                        data-estado="todos"
+                        aria-pressed="true">
+
+                    <span data-icon="clipboard-list"></span>
+                    Todos
+
+                    <span id="contadorSeguimientosTodos"
+                          class="seg-tab-count">—</span>
+
+                </button>
+
+                <button type="button"
+                        class="seg-tab"
+                        data-estado="pendientes"
+                        aria-pressed="false">
+
+                    <span data-icon="clock"></span>
+                    Pendientes
+
+                    <span id="contadorSeguimientosPendientes"
+                          class="seg-tab-count">—</span>
+
+                </button>
+
+                <button type="button"
+                        class="seg-tab"
+                        data-estado="realizados"
+                        aria-pressed="false">
+
+                    <span data-icon="check-circle"></span>
+                    Realizados
+
+                    <span id="contadorSeguimientosRealizados"
+                          class="seg-tab-count">—</span>
+
+                </button>
+
+                <button type="button"
+                        class="seg-tab"
+                        data-estado="vencidos"
+                        aria-pressed="false">
+
+                    <span data-icon="alert-circle"></span>
+                    Vencidos
+
+                    <span id="contadorSeguimientosVencidos"
+                          class="seg-tab-count">—</span>
+
+                </button>
+
+            </div>
+
+
+            <!-- 6. BUSCADOR Y FILTROS -->
+
+            <div class="seg-toolbar">
+
+                <div class="seg-search">
+
+                    <span data-icon="search"></span>
+
+                    <input type="search"
+                           id="buscarSeguimiento"
+                           aria-label="Buscar seguimiento"
+                           placeholder="Buscar cliente, identificación o gestión...">
+
+                </div>
+
+                <select id="filtroAsesorSeguimiento"
+                        aria-label="Filtrar por asesor">
+
+                    <option value="">Todos los asesores</option>
+
+                </select>
+
+                <select id="filtroTipoSeguimiento"
+                        aria-label="Filtrar por tipo de gestión">
+
+                    <option value="">Todos los tipos</option>
+                    <option value="llamada">Llamada telefónica</option>
+                    <option value="whatsapp">WhatsApp</option>
+                    <option value="correo">Correo electrónico</option>
+                    <option value="visita">Visita presencial</option>
+                    <option value="videollamada">Videollamada</option>
+                    <option value="documentacion">Gestión documental</option>
+                    <option value="otro">Otro</option>
+
+                </select>
+
+                <button type="button"
+                        id="btnLimpiarSeguimientos"
+                        class="seg-btn seg-btn-secondary">
+
+                    <span data-icon="filter-x"></span>
+                    Limpiar
+
+                </button>
+
+            </div>
+
+            <div class="seg-date-filters">
+
+                <div class="seg-field">
+
+                    <label for="filtroFechaDesde">Fecha desde</label>
+                    <input type="date" id="filtroFechaDesde">
+
+                </div>
+
+                <div class="seg-field">
+
+                    <label for="filtroFechaHasta">Fecha hasta</label>
+                    <input type="date" id="filtroFechaHasta">
+
+                </div>
+
+                <div class="seg-field">
+
+                    <label for="filtroResultadoSeguimiento">
+                        Resultado de gestión
+                    </label>
+
+                    <select id="filtroResultadoSeguimiento">
+
+                        <option value="">Todos los resultados</option>
+                        <option value="contactado">Contactado</option>
+                        <option value="no_contesta">No contesta</option>
+                        <option value="interesado">Interesado</option>
+                        <option value="no_interesado">No interesado</option>
+                        <option value="documentacion_pendiente">Documentación pendiente</option>
+                        <option value="negociacion">En negociación</option>
+                        <option value="finalizado">Gestión finalizada</option>
+                        <option value="otro">Otro</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- 7. TABLA PRINCIPAL -->
+
+            <div class="seg-table-wrapper">
+
+                <table class="seg-table">
+
+                    <thead>
+
+                        <tr>
+                            <th scope="col">Cliente</th>
+                            <th scope="col">Tipo de gestión</th>
+                            <th scope="col">Resultado</th>
+                            <th scope="col">Asesor responsable</th>
+                            <th scope="col">Fecha de gestión</th>
+                            <th scope="col">Próxima actividad</th>
+                            <th scope="col">Estado</th>
+                            <th scope="col">Acciones</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="tablaSeguimientos">
+
+                        <tr>
+
+                            <td colspan="8">
+
+                                <div class="seg-empty">
+
+                                    <div class="seg-empty-icon">
+                                        <span data-icon="clipboard-list"></span>
+                                    </div>
+
+                                    <h3 id="tituloSeguimientosVacio">
+                                        Seguimientos comerciales
+                                    </h3>
+
+                                    <p id="descripcionSeguimientosVacio">
+                                        Las gestiones realizadas con los
+                                        clientes se visualizarán aquí.
+                                    </p>
+
+                                    <span class="seg-development">
+                                        Datos pendientes de conexión
+                                    </span>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="seg-table-footer">
+
+                <span id="resultadoSeguimientos">
+                    Datos pendientes de conexión
+                </span>
+
+                <div class="seg-pagination">
+
+                    <button type="button" disabled>Anterior</button>
+
+                    <button type="button"
+                            class="seg-page-active"
+                            disabled>1</button>
+
+                    <button type="button" disabled>Siguiente</button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =============================================
+         8. MODAL NUEVO SEGUIMIENTO
+    ============================================== -->
+
+    <div id="modalSeguimiento"
+         class="seg-modal-overlay"
+         hidden>
+
+        <section class="seg-modal"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-labelledby="tituloModalSeguimiento">
+
+            <header class="seg-modal-header">
+
+                <div>
+
+                    <h2 id="tituloModalSeguimiento">
+                        Nuevo seguimiento
+                    </h2>
+
+                    <p>
+                        Registra una gestión comercial realizada con el cliente.
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        id="cerrarModalSeguimiento"
+                        class="seg-close"
+                        aria-label="Cerrar formulario">
+
+                    <span data-icon="close"></span>
+
+                </button>
+
+            </header>
+
+            <form id="formSeguimiento" method="post">
+
+                <div class="seg-modal-body">
+
+
+                    <!-- INFORMACIÓN DEL CLIENTE -->
+
+                    <section class="seg-form-section">
+
+                        <h3>
+
+                            <span data-icon="user"></span>
+                            Información del cliente
+
+                        </h3>
+
+                        <div class="seg-form-grid">
+
+                            <div class="seg-field seg-full">
+
+                                <label for="empresaRegistroSeguimiento">
+                                    Empresa *
+                                </label>
+
+                                <select id="empresaRegistroSeguimiento"
+                                        name="empresa_id"
+                                        disabled>
+
+                                    <option value="">
+                                        Empresa pendiente de selección
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="seg-field seg-full">
+
+                                <label for="clienteSeguimiento">
+                                    Cliente *
+                                </label>
+
+                                <select id="clienteSeguimiento"
+                                        name="cliente_id"
+                                        required
+                                        disabled>
+
+                                    <option value="">
+                                        Seleccionar cliente
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                        <div class="seg-client-preview">
+
+                            <div class="seg-preview-icon">
+                                <span data-icon="user"></span>
+                            </div>
+
+                            <div class="seg-preview-info">
+
+                                <strong id="nombreClienteSeguimiento">
+                                    Ningún cliente seleccionado
+                                </strong>
+
+                                <small id="identificacionClienteSeguimiento">
+                                    Identificación: —
+                                </small>
+
+                                <small id="telefonoClienteSeguimiento">
+                                    Teléfono: —
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                        <div class="seg-field">
+
+                            <label for="asesorSeguimiento">
+                                Asesor responsable del cliente
+                            </label>
+
+                            <input type="text"
+                                   id="asesorSeguimiento"
+                                   placeholder="Asesor asignado"
+                                   readonly>
+
+                        </div>
+
+                        <div class="seg-field">
+
+                            <label for="usuarioRegistroSeguimiento">
+                                Registrado por
+                            </label>
+
+                            <input type="text"
+                                   id="usuarioRegistroSeguimiento"
+                                   placeholder="Usuario de la sesión actual"
+                                   readonly>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- INFORMACIÓN DE LA GESTIÓN -->
+
+                    <section class="seg-form-section">
+
+                        <h3>
+
+                            <span data-icon="clipboard-list"></span>
+                            Información de la gestión
+
+                        </h3>
+
+                        <div class="seg-form-grid">
+
+                            <div class="seg-field">
+
+                                <label for="tipoSeguimiento">
+                                    Tipo de gestión *
+                                </label>
+
+                                <select id="tipoSeguimiento"
+                                        name="tipo"
+                                        required>
+
+                                    <option value="">Seleccionar tipo</option>
+                                    <option value="llamada">Llamada telefónica</option>
+                                    <option value="whatsapp">WhatsApp</option>
+                                    <option value="correo">Correo electrónico</option>
+                                    <option value="visita">Visita presencial</option>
+                                    <option value="videollamada">Videollamada</option>
+                                    <option value="documentacion">Gestión documental</option>
+                                    <option value="otro">Otro</option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="seg-field">
+
+                                <label for="resultadoGestion">
+                                    Resultado de la gestión *
+                                </label>
+
+                                <select id="resultadoGestion"
+                                        name="resultado"
+                                        required>
+
+                                    <option value="">Seleccionar resultado</option>
+                                    <option value="contactado">Contactado</option>
+                                    <option value="no_contesta">No contesta</option>
+                                    <option value="interesado">Interesado</option>
+                                    <option value="no_interesado">No interesado</option>
+                                    <option value="documentacion_pendiente">Documentación pendiente</option>
+                                    <option value="negociacion">En negociación</option>
+                                    <option value="finalizado">Gestión finalizada</option>
+                                    <option value="otro">Otro</option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="seg-field">
+
+                                <label for="fechaGestion">
+                                    Fecha de gestión *
+                                </label>
+
+                                <input type="date"
+                                       id="fechaGestion"
+                                       name="fecha_gestion"
+                                       required>
+
+                            </div>
+
+                            <div class="seg-field">
+
+                                <label for="horaGestion">
+                                    Hora de gestión *
+                                </label>
+
+                                <input type="time"
+                                       id="horaGestion"
+                                       name="hora_gestion"
+                                       required>
+
+                            </div>
+
+                            <div class="seg-field seg-full">
+
+                                <label for="observacionSeguimiento">
+                                    Observaciones *
+                                </label>
+
+                                <textarea id="observacionSeguimiento"
+                                          name="observaciones"
+                                          rows="5"
+                                          minlength="5"
+                                          maxlength="2000"
+                                          placeholder="Describe la gestión realizada, los acuerdos y la información relevante..."
+                                          required></textarea>
+
+                                <div class="seg-field-footer">
+
+                                    <small>
+                                        Registra información relevante de la gestión.
+                                    </small>
+
+                                    <small id="contadorObservacionSeguimiento">
+                                        0 / 2000
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- 9. PRÓXIMA ACTIVIDAD -->
+
+                    <section class="seg-form-section">
+
+                        <h3>
+
+                            <span data-icon="calendar"></span>
+                            Programación de próxima actividad
+
+                        </h3>
+
+                        <label class="seg-toggle-option">
+
+                            <input type="checkbox"
+                                   id="programarProximoSeguimiento"
+                                   name="programar_proximo">
+
+                            <span class="seg-toggle-track"></span>
+
+                            <div>
+
+                                <strong>
+                                    Programar próximo seguimiento
+                                </strong>
+
+                                <small>
+                                    Agenda una nueva actividad comercial para el cliente.
+                                </small>
+
+                            </div>
+
+                        </label>
+
+                        <div id="seccionProximoSeguimiento"
+                             class="seg-next-section"
+                             hidden>
+
+                            <div class="seg-form-grid">
+
+                                <div class="seg-field">
+
+                                    <label for="fechaProximoSeguimiento">
+                                        Próxima fecha *
+                                    </label>
+
+                                    <input type="date"
+                                           id="fechaProximoSeguimiento"
+                                           name="proxima_fecha"
+                                           disabled>
+
+                                </div>
+
+                                <div class="seg-field">
+
+                                    <label for="horaProximoSeguimiento">
+                                        Hora programada *
+                                    </label>
+
+                                    <input type="time"
+                                           id="horaProximoSeguimiento"
+                                           name="proxima_hora"
+                                           disabled>
+
+                                </div>
+
+                                <div class="seg-field">
+
+                                    <label for="tipoProximoSeguimiento">
+                                        Próxima gestión *
+                                    </label>
+
+                                    <select id="tipoProximoSeguimiento"
+                                            name="proximo_tipo"
+                                            disabled>
+
+                                        <option value="">Seleccionar gestión</option>
+                                        <option value="llamada">Llamada telefónica</option>
+                                        <option value="whatsapp">WhatsApp</option>
+                                        <option value="correo">Correo electrónico</option>
+                                        <option value="visita">Visita presencial</option>
+                                        <option value="videollamada">Videollamada</option>
+                                        <option value="documentacion">Gestión documental</option>
+                                        <option value="otro">Otro</option>
+
+                                    </select>
+
+                                </div>
+
+                                <div class="seg-field">
+
+                                    <label for="prioridadSeguimiento">
+                                        Prioridad
+                                    </label>
+
+                                    <select id="prioridadSeguimiento"
+                                            name="prioridad"
+                                            disabled>
+
+                                        <option value="baja">Baja</option>
+                                        <option value="normal" selected>Normal</option>
+                                        <option value="alta">Alta</option>
+
+                                    </select>
+
+                                </div>
+
+                                <div class="seg-field seg-full">
+
+                                    <label for="actividadProximoSeguimiento">
+                                        Actividad programada *
+                                    </label>
+
+                                    <textarea id="actividadProximoSeguimiento"
+                                              name="proxima_actividad"
+                                              rows="3"
+                                              maxlength="500"
+                                              placeholder="Describe la próxima actividad..."
+                                              disabled></textarea>
+
+                                    <div class="seg-field-footer">
+
+                                        <small>Detalle de la próxima gestión.</small>
+
+                                        <small id="contadorProximaActividad">
+                                            0 / 500
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="seg-info-banner">
+
+                                <div class="seg-info-icon">
+                                    <span data-icon="calendar"></span>
+                                </div>
+
+                                <div>
+
+                                    <strong>Agenda comercial</strong>
+
+                                    <p>
+                                        En la etapa funcional, esta actividad
+                                        podrá visualizarse en el Calendario
+                                        y las tareas comerciales del asesor.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    <div id="errorSeguimiento"
+                         class="seg-error"
+                         role="alert"
+                         hidden></div>
+
+                </div>
+
+                <footer class="seg-modal-footer">
+
+                    <button type="button"
+                            id="cancelarSeguimiento"
+                            class="seg-btn seg-btn-secondary">
+
+                        Cancelar
+
+                    </button>
+
+                    <button type="submit"
+                            id="guardarSeguimiento"
+                            class="seg-btn seg-btn-primary"
+                            disabled>
+
+                        <span data-icon="save"></span>
+                        Guardar seguimiento
+
+                    </button>
+
+                </footer>
+
+            </form>
+
+        </section>
+
+    </div>
+
+
+    <!-- =============================================
+         10. DETALLE DEL SEGUIMIENTO
+    ============================================== -->
+
+    <div id="modalDetalleSeguimiento"
+         class="seg-modal-overlay"
+         hidden>
+
+        <section class="seg-modal"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-labelledby="tituloDetalleSeguimiento">
+
+            <header class="seg-modal-header">
+
+                <div>
+
+                    <h2 id="tituloDetalleSeguimiento">
+                        Detalle del seguimiento
+                    </h2>
+
+                    <p>Información de la gestión comercial.</p>
+
+                </div>
+
+                <button type="button"
+                        id="cerrarDetalleSeguimiento"
+                        class="seg-close"
+                        aria-label="Cerrar detalle">
+
+                    <span data-icon="close"></span>
+
+                </button>
+
+            </header>
+
+            <div class="seg-modal-body">
+
+                <div class="seg-detail-profile">
+
+                    <div class="seg-detail-avatar">
+                        <span data-icon="user"></span>
+                    </div>
+
+                    <div>
+
+                        <h3 id="detalleClienteNombre">—</h3>
+                        <p id="detalleClienteIdentificacion">—</p>
+                        <small id="detalleEmpresaSeguimiento">—</small>
+
+                    </div>
+
+                </div>
+
+                <div class="seg-detail-grid">
+
+                    <div class="seg-detail-item">
+
+                        <span>Tipo de gestión</span>
+                        <strong id="detalleTipoSeguimiento">—</strong>
+
+                    </div>
+
+                    <div class="seg-detail-item">
+
+                        <span>Resultado</span>
+                        <strong id="detalleResultadoSeguimiento">—</strong>
+
+                    </div>
+
+                    <div class="seg-detail-item">
+
+                        <span>Asesor responsable</span>
+                        <strong id="detalleAsesorSeguimiento">—</strong>
+
+                    </div>
+
+                    <div class="seg-detail-item">
+
+                        <span>Fecha y hora de gestión</span>
+                        <strong id="detalleFechaSeguimiento">—</strong>
+
+                    </div>
+
+                    <div class="seg-detail-item">
+
+                        <span>Registrado por</span>
+                        <strong id="detalleUsuarioSeguimiento">—</strong>
+
+                    </div>
+
+                    <div class="seg-detail-item">
+
+                        <span>Estado</span>
+                        <strong id="detalleEstadoSeguimiento">—</strong>
+
+                    </div>
+
+                </div>
+
+                <section class="seg-detail-section">
+
+                    <h3>
+
+                        <span data-icon="file-text"></span>
+                        Observaciones
+
+                    </h3>
+
+                    <div id="detalleObservacionesSeguimiento"
+                         class="seg-detail-description">
+
+                        Sin información disponible.
+
+                    </div>
+
+                </section>
+
+                <section class="seg-detail-section">
+
+                    <h3>
+
+                        <span data-icon="calendar"></span>
+                        Próxima actividad
+
+                    </h3>
+
+                    <div class="seg-next-card">
+
+                        <strong id="detalleProximaFecha">—</strong>
+
+                        <span id="detalleProximaActividad">
+                            Sin actividad programada.
+                        </span>
+
+                        <small id="detallePrioridadSeguimiento">—</small>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <footer class="seg-modal-footer">
+
+                <button type="button"
+                        id="btnCerrarDetalleSeguimiento"
+                        class="seg-btn seg-btn-secondary">
+
+                    Cerrar
+
+                </button>
+
+                <button type="button"
+                        id="btnHistorialDesdeDetalle"
+                        class="seg-btn seg-btn-secondary"
+                        disabled>
+
+                    <span data-icon="history"></span>
+                    Ver historial
+
+                </button>
+
+                <button type="button"
+                        id="btnEditarSeguimiento"
+                        class="seg-btn seg-btn-primary"
+                        disabled>
+
+                    <span data-icon="edit"></span>
+                    Editar seguimiento
+
+                </button>
+
+            </footer>
+
+        </section>
+
+    </div>
+
+
+    <!-- =============================================
+         11. HISTORIAL COMERCIAL
+    ============================================== -->
+
+    <div id="modalHistorialSeguimientos"
+         class="seg-modal-overlay"
+         hidden>
+
+        <section class="seg-modal seg-modal-wide"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-labelledby="tituloHistorialSeguimientos">
+
+            <header class="seg-modal-header">
+
+                <div>
+
+                    <h2 id="tituloHistorialSeguimientos">
+                        Historial comercial del cliente
+                    </h2>
+
+                    <p>
+                        Consulta las gestiones comerciales registradas anteriormente.
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        id="cerrarHistorialSeguimientos"
+                        class="seg-close"
+                        aria-label="Cerrar historial">
+
+                    <span data-icon="close"></span>
+
+                </button>
+
+            </header>
+
+            <div class="seg-modal-body">
+
+                <div class="seg-detail-profile">
+
+                    <div class="seg-detail-avatar">
+                        <span data-icon="user"></span>
+                    </div>
+
+                    <div>
+
+                        <h3 id="historialClienteNombre">
+                            Cliente pendiente de selección
+                        </h3>
+
+                        <p id="historialClienteIdentificacion">
+                            Identificación: —
+                        </p>
+
+                        <small id="historialEmpresaSeguimiento">
+                            Empresa: —
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <div class="seg-history-filters">
+
+                    <div class="seg-field">
+
+                        <label for="historialFechaDesde">
+                            Fecha desde
+                        </label>
+
+                        <input type="date" id="historialFechaDesde">
+
+                    </div>
+
+                    <div class="seg-field">
+
+                        <label for="historialFechaHasta">
+                            Fecha hasta
+                        </label>
+
+                        <input type="date" id="historialFechaHasta">
+
+                    </div>
+
+                    <button type="button"
+                            id="btnConsultarHistorialSeguimiento"
+                            class="seg-btn seg-btn-primary"
+                            disabled>
+
+                        <span data-icon="search"></span>
+                        Consultar
+
+                    </button>
+
+                </div>
+
+                <div id="lineaTiempoSeguimientos"
+                     class="seg-timeline">
+
+                    <div class="seg-empty">
+
+                        <div class="seg-empty-icon">
+                            <span data-icon="history"></span>
+                        </div>
+
+                        <h3>Historial de gestiones</h3>
+
+                        <p>
+                            Las interacciones comerciales del cliente
+                            aparecerán en orden cronológico.
+                        </p>
+
+                        <span class="seg-development">
+                            Datos pendientes de conexión
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <footer class="seg-modal-footer">
+
+                <button type="button"
+                        id="btnCerrarHistorialSeguimientos"
+                        class="seg-btn seg-btn-secondary">
+
+                    Cerrar historial
+
+                </button>
+
+            </footer>
+
+        </section>
+
+    </div>
+
+
+    <!-- =============================================
+         12. AGENDA COMERCIAL
+    ============================================== -->
+
+    <div id="modalAgendaSeguimientos"
+         class="seg-modal-overlay"
+         hidden>
+
+        <section class="seg-modal seg-modal-wide"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-labelledby="tituloAgendaSeguimientos">
+
+            <header class="seg-modal-header">
+
+                <div>
+
+                    <h2 id="tituloAgendaSeguimientos">
+                        Agenda comercial
+                    </h2>
+
+                    <p>
+                        Consulta las próximas actividades programadas con los clientes.
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        id="cerrarAgendaSeguimientos"
+                        class="seg-close"
+                        aria-label="Cerrar agenda">
+
+                    <span data-icon="close"></span>
+
+                </button>
+
+            </header>
+
+            <div class="seg-modal-body">
+
+                <div class="seg-agenda-stats">
+
+                    <article class="seg-agenda-card">
+
+                        <div class="seg-stat-icon seg-blue">
+                            <span data-icon="calendar"></span>
+                        </div>
+
+                        <div>
+
+                            <span>Actividades de hoy</span>
+                            <strong id="agendaActividadesHoy">—</strong>
+
+                        </div>
+
+                    </article>
+
+                    <article class="seg-agenda-card">
+
+                        <div class="seg-stat-icon seg-orange">
+                            <span data-icon="clock"></span>
+                        </div>
+
+                        <div>
+
+                            <span>Próximas actividades</span>
+                            <strong id="agendaActividadesProximas">—</strong>
+
+                        </div>
+
+                    </article>
+
+                    <article class="seg-agenda-card">
+
+                        <div class="seg-stat-icon seg-red">
+                            <span data-icon="alert-circle"></span>
+                        </div>
+
+                        <div>
+
+                            <span>Actividades vencidas</span>
+                            <strong id="agendaActividadesVencidas">—</strong>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <div class="seg-toolbar">
+
+                    <div class="seg-search">
+
+                        <span data-icon="search"></span>
+
+                        <input type="search"
+                               id="buscarActividadAgenda"
+                               aria-label="Buscar actividad"
+                               placeholder="Buscar cliente o actividad..."
+                               disabled>
+
+                    </div>
+
+                    <select id="filtroPeriodoAgenda"
+                            aria-label="Filtrar periodo">
+
+                        <option value="hoy">Hoy</option>
+                        <option value="manana">Mañana</option>
+                        <option value="semana">Próximos 7 días</option>
+                        <option value="vencidas">Vencidas</option>
+                        <option value="todas">Todas las pendientes</option>
+
+                    </select>
+
+                    <select id="filtroPrioridadAgenda"
+                            aria-label="Filtrar prioridad">
+
+                        <option value="">Todas las prioridades</option>
+                        <option value="alta">Alta</option>
+                        <option value="normal">Normal</option>
+                        <option value="baja">Baja</option>
+
+                    </select>
+
+                </div>
+
+                <div class="seg-table-wrapper">
+
+                    <table class="seg-table seg-agenda-table">
+
+                        <thead>
+
+                            <tr>
+                                <th scope="col">Cliente</th>
+                                <th scope="col">Actividad</th>
+                                <th scope="col">Asesor</th>
+                                <th scope="col">Fecha y hora</th>
+                                <th scope="col">Prioridad</th>
+                                <th scope="col">Estado</th>
+                                <th scope="col">Acciones</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="tablaAgendaSeguimientos">
+
+                            <tr>
+
+                                <td colspan="7">
+
+                                    <div class="seg-empty">
+
+                                        <div class="seg-empty-icon">
+                                            <span data-icon="calendar"></span>
+                                        </div>
+
+                                        <h3>Agenda de actividades</h3>
+
+                                        <p>
+                                            Los próximos seguimientos
+                                            programados se visualizarán aquí.
+                                        </p>
+
+                                        <span class="seg-development">
+                                            Datos pendientes de conexión
+                                        </span>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <footer class="seg-modal-footer">
+
+                <button type="button"
+                        id="btnCerrarAgendaSeguimientos"
+                        class="seg-btn seg-btn-secondary">
+
+                    Cerrar agenda
+
+                </button>
+
+            </footer>
+
+        </section>
+
+    </div>
+
+
+    <!-- =============================================
+         13. COMPLETAR ACTIVIDAD
+    ============================================== -->
+
+    <div id="modalCompletarSeguimiento"
+         class="seg-modal-overlay"
+         hidden>
+
+        <section class="seg-modal"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-labelledby="tituloCompletarSeguimiento">
+
+            <header class="seg-modal-header">
+
+                <div>
+
+                    <h2 id="tituloCompletarSeguimiento">
+                        Completar actividad
+                    </h2>
+
+                    <p>
+                        Registra el resultado de la actividad comercial programada.
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        id="cerrarCompletarSeguimiento"
+                        class="seg-close"
+                        aria-label="Cerrar formulario">
+
+                    <span data-icon="close"></span>
+
+                </button>
+
+            </header>
+
+            <form id="formCompletarSeguimiento" method="post">
+
+                <div class="seg-modal-body">
+
+                    <div class="seg-complete-icon">
+                        <span data-icon="check-circle"></span>
+                    </div>
+
+                    <div class="seg-client-summary">
+
+                        <div class="seg-summary-row">
+
+                            <span>Cliente</span>
+                            <strong id="completarClienteNombre">—</strong>
+
+                        </div>
+
+                        <div class="seg-summary-row">
+
+                            <span>Actividad programada</span>
+                            <strong id="completarActividadNombre">—</strong>
+
+                        </div>
+
+                        <div class="seg-summary-row">
+
+                            <span>Fecha programada</span>
+                            <strong id="completarActividadFecha">—</strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="seg-field">
+
+                        <label for="resultadoCompletarSeguimiento">
+                            Resultado de la gestión *
+                        </label>
+
+                        <select id="resultadoCompletarSeguimiento"
+                                name="resultado"
+                                required>
+
+                            <option value="">Seleccionar resultado</option>
+                            <option value="contactado">Contactado</option>
+                            <option value="no_contesta">No contesta</option>
+                            <option value="interesado">Interesado</option>
+                            <option value="no_interesado">No interesado</option>
+                            <option value="documentacion_pendiente">Documentación pendiente</option>
+                            <option value="negociacion">En negociación</option>
+                            <option value="finalizado">Gestión finalizada</option>
+                            <option value="otro">Otro</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="seg-field">
+
+                        <label for="observacionCompletarSeguimiento">
+                            Observaciones de la gestión *
+                        </label>
+
+                        <textarea id="observacionCompletarSeguimiento"
+                                  name="observaciones"
+                                  rows="4"
+                                  minlength="5"
+                                  maxlength="2000"
+                                  placeholder="Describe el resultado de la actividad realizada..."
+                                  required></textarea>
+
+                        <div class="seg-field-footer">
+
+                            <small>Información de la gestión realizada.</small>
+
+                            <small id="contadorCompletarSeguimiento">
+                                0 / 2000
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <label class="seg-confirm-checkbox">
+
+                        <input type="checkbox"
+                               id="confirmarCompletarSeguimiento"
+                               required>
+
+                        <span>
+                            Confirmo que la actividad comercial fue realizada.
+                        </span>
+
+                    </label>
+
+                    <div id="errorCompletarSeguimiento"
+                         class="seg-error"
+                         role="alert"
+                         hidden></div>
+
+                </div>
+
+                <footer class="seg-modal-footer">
+
+                    <button type="button"
+                            id="cancelarCompletarSeguimiento"
+                            class="seg-btn seg-btn-secondary">
+
+                        Cancelar
+
+                    </button>
+
+                    <button type="submit"
+                            id="guardarCompletarSeguimiento"
+                            class="seg-btn seg-btn-success"
+                            disabled>
+
+                        <span data-icon="check-circle"></span>
+                        Completar actividad
+
+                    </button>
+
+                </footer>
+
+            </form>
+
+        </section>
+
+    </div>
+
+
+    <!-- 14. NOTIFICACIONES -->
+
+    <div id="notificacionesSeguimientos"
+         class="seg-toast-container"
+         aria-live="polite"></div>
+
+
+    <!-- 15. JAVASCRIPT -->
+
+    <script src="/js/accesos.js" defer></script>
+    <script src="/js/seguimientos.js" defer></script>
+
+</body>
+
+</html>

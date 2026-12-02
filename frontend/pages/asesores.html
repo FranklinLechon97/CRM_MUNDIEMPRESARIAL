@@ -1,0 +1,764 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Gestión de Asesores | CRM Empresarial</title>
+
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/asesores.css">
+
+</head>
+
+<body>
+
+    <main class="ase-page">
+
+        <!-- =========================================
+             ENCABEZADO DEL MÓDULO
+        ========================================== -->
+
+        <header class="ase-header">
+
+            <div class="ase-header-info">
+
+                <a href="/pages/dashboard.html"
+                   target="_top"
+                   class="ase-back">
+
+                    <span data-icon="arrow-left"></span>
+
+                    Volver al Dashboard
+
+                </a>
+
+                <span class="ase-eyebrow">
+                    GESTIÓN COMERCIAL
+                </span>
+
+                <h1>Gestión de asesores</h1>
+
+                <p>
+                    Administra y supervisa el equipo comercial
+                    del grupo empresarial.
+                </p>
+
+            </div>
+
+            <button
+                type="button"
+                id="btnNuevoAsesor"
+                class="ase-btn ase-btn-primary"
+                data-permiso="asesores.crear"
+                disabled>
+
+                <span data-icon="plus"></span>
+
+                Nuevo asesor
+
+            </button>
+
+        </header>
+
+
+        <!-- =========================================
+             INDICADORES
+        ========================================== -->
+
+        <section class="ase-stats">
+
+            <article class="ase-stat-card">
+
+                <div class="ase-stat-icon ase-blue">
+                    <span data-icon="users"></span>
+                </div>
+
+                <div class="ase-stat-info">
+
+                    <span>Total asesores</span>
+
+                    <strong id="totalAsesores">—</strong>
+
+                    <small>Equipo comercial registrado</small>
+
+                </div>
+
+            </article>
+
+
+            <article class="ase-stat-card">
+
+                <div class="ase-stat-icon ase-green">
+                    <span data-icon="user-check"></span>
+                </div>
+
+                <div class="ase-stat-info">
+
+                    <span>Asesores activos</span>
+
+                    <strong id="asesoresActivos">—</strong>
+
+                    <small>Disponibles para gestión</small>
+
+                </div>
+
+            </article>
+
+
+            <article class="ase-stat-card">
+
+                <div class="ase-stat-icon ase-red">
+                    <span data-icon="user-x"></span>
+                </div>
+
+                <div class="ase-stat-info">
+
+                    <span>Asesores inactivos</span>
+
+                    <strong id="asesoresInactivos">—</strong>
+
+                    <small>Actualmente deshabilitados</small>
+
+                </div>
+
+            </article>
+
+
+            <article class="ase-stat-card">
+
+                <div class="ase-stat-icon ase-purple">
+                    <span data-icon="contact"></span>
+                </div>
+
+                <div class="ase-stat-info">
+
+                    <span>Clientes asignados</span>
+
+                    <strong id="clientesAsignados">—</strong>
+
+                    <small>Cartera comercial</small>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- =========================================
+             PANEL PRINCIPAL
+        ========================================== -->
+
+        <section class="ase-panel">
+
+            <div class="ase-panel-header">
+
+                <div>
+
+                    <h2>Equipo comercial</h2>
+
+                    <p>
+                        Consulta y administra los asesores
+                        de las empresas.
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="btnActualizarAsesores"
+                    class="ase-btn ase-btn-secondary"
+                    disabled>
+
+                    <span data-icon="refresh"></span>
+
+                    Actualizar
+
+                </button>
+
+            </div>
+
+
+            <!-- FILTROS -->
+
+            <div class="ase-toolbar">
+
+                <div class="ase-search">
+
+                    <span data-icon="search"></span>
+
+                    <input
+                        type="search"
+                        id="buscarAsesor"
+                        placeholder="Buscar por nombre o correo..."
+                        aria-label="Buscar asesor">
+
+                </div>
+
+
+                <select
+                    id="filtroEmpresaAsesor"
+                    aria-label="Filtrar por empresa">
+
+                    <option value="">
+                        Todas las empresas
+                    </option>
+
+                    <option value="mundicredit">
+                        MundiCredit
+                    </option>
+
+                    <option value="mundisalud">
+                        MundiSalud
+                    </option>
+
+                    <option value="mundicars">
+                        MundiCars
+                    </option>
+
+                    <option value="mundilegal">
+                        MundiLegal
+                    </option>
+
+                </select>
+
+
+                <select
+                    id="filtroEstadoAsesor"
+                    aria-label="Filtrar por estado">
+
+                    <option value="">
+                        Todos los estados
+                    </option>
+
+                    <option value="activo">
+                        Activos
+                    </option>
+
+                    <option value="inactivo">
+                        Inactivos
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- TABLA DE ASESORES -->
+
+            <div class="ase-table-wrapper">
+
+                <table class="ase-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Asesor</th>
+
+                            <th>Contacto</th>
+
+                            <th>Empresas autorizadas</th>
+
+                            <th>Clientes asignados</th>
+
+                            <th>Estado</th>
+
+                            <th>Fecha de registro</th>
+
+                            <th>Acciones</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="tablaAsesores">
+
+                        <tr>
+
+                            <td colspan="7">
+
+                                <div class="ase-empty">
+
+                                    <div class="ase-empty-icon">
+
+                                        <span data-icon="users"></span>
+
+                                    </div>
+
+                                    <h3>
+                                        Gestión de asesores
+                                    </h3>
+
+                                    <p>
+                                        Los asesores registrados
+                                        se visualizarán aquí.
+                                    </p>
+
+                                    <span class="ase-development">
+                                        Datos pendientes de conexión
+                                    </span>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- PIE DE TABLA -->
+
+            <footer class="ase-table-footer">
+
+                <span id="resultadoAsesores">
+
+                    Diseño disponible · Datos pendientes
+
+                </span>
+
+                <div class="ase-pagination">
+
+                    <button type="button" disabled>
+                        Anterior
+                    </button>
+
+                    <button
+                        type="button"
+                        class="ase-page-active"
+                        disabled>
+
+                        1
+
+                    </button>
+
+                    <button type="button" disabled>
+                        Siguiente
+                    </button>
+
+                </div>
+
+            </footer>
+
+        </section>
+
+    </main>
+
+
+    <!-- =============================================
+         MODAL DE REGISTRO Y EDICIÓN
+    ============================================== -->
+
+    <div
+        id="modalAsesor"
+        class="ase-modal-overlay"
+        hidden>
+
+        <section
+            class="ase-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="tituloModalAsesor">
+
+            <header class="ase-modal-header">
+
+                <div>
+
+                    <span class="ase-eyebrow">
+                        EQUIPO COMERCIAL
+                    </span>
+
+                    <h2 id="tituloModalAsesor">
+                        Nuevo asesor
+                    </h2>
+
+                    <p>
+                        Configura el perfil comercial del asesor.
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="cerrarModalAsesor"
+                    class="ase-close"
+                    aria-label="Cerrar formulario">
+
+                    <span data-icon="close"></span>
+
+                </button>
+
+            </header>
+
+
+            <form id="formAsesor" method="post">
+
+                <div class="ase-modal-body">
+
+
+                    <!-- INFORMACIÓN DEL USUARIO -->
+
+                    <section class="ase-form-section">
+
+                        <h3>
+
+                            <span data-icon="user"></span>
+
+                            Información del usuario
+
+                        </h3>
+
+                        <p>
+                            Selecciona un usuario existente para
+                            configurar su perfil comercial.
+                        </p>
+
+                        <div class="ase-form-grid">
+
+                            <div class="ase-field ase-full">
+
+                                <label for="usuarioAsesor">
+                                    Usuario asociado *
+                                </label>
+
+                                <select
+                                    id="usuarioAsesor"
+                                    name="usuario_id"
+                                    required>
+
+                                    <option value="">
+                                        Seleccionar usuario
+                                    </option>
+
+                                </select>
+
+                                <small>
+                                    Usuarios disponibles pendientes
+                                    de conexión.
+                                </small>
+
+                            </div>
+
+
+                            <div class="ase-field">
+
+                                <label for="nombreAsesor">
+                                    Nombres y apellidos
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="nombreAsesor"
+                                    placeholder="Nombre del usuario"
+                                    readonly>
+
+                            </div>
+
+
+                            <div class="ase-field">
+
+                                <label for="correoAsesor">
+                                    Correo electrónico
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="correoAsesor"
+                                    placeholder="Correo del usuario"
+                                    readonly>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- INFORMACIÓN COMERCIAL -->
+
+                    <section class="ase-form-section">
+
+                        <h3>
+
+                            <span data-icon="briefcase"></span>
+
+                            Información comercial
+
+                        </h3>
+
+                        <div class="ase-form-grid">
+
+                            <div class="ase-field">
+
+                                <label for="codigoAsesor">
+                                    Código de asesor
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="codigoAsesor"
+                                    name="codigo"
+                                    placeholder="Pendiente de asignación"
+                                    readonly>
+
+                            </div>
+
+
+                            <div class="ase-field">
+
+                                <label for="telefonoAsesor">
+                                    Teléfono
+                                </label>
+
+                                <input
+                                    type="tel"
+                                    id="telefonoAsesor"
+                                    name="telefono"
+                                    maxlength="20"
+                                    placeholder="0999999999">
+
+                            </div>
+
+
+                            <div class="ase-field ase-full">
+
+                                <label for="observacionAsesor">
+                                    Observaciones
+                                </label>
+
+                                <textarea
+                                    id="observacionAsesor"
+                                    name="observaciones"
+                                    rows="3"
+                                    maxlength="1000"
+                                    placeholder="Información adicional del asesor"></textarea>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- EMPRESAS AUTORIZADAS -->
+
+                    <section class="ase-form-section">
+
+                        <h3>
+
+                            <span data-icon="building"></span>
+
+                            Empresas autorizadas
+
+                        </h3>
+
+                        <p>
+                            Empresas a las que tiene acceso
+                            el usuario asociado.
+                        </p>
+
+                        <div
+                            class="ase-company-grid"
+                            id="empresasAsesor">
+
+                            <label class="ase-company-option">
+
+                                <input
+                                    type="checkbox"
+                                    value="mundicredit"
+                                    disabled>
+
+                                <span class="ase-company-symbol ase-blue">
+                                    MC
+                                </span>
+
+                                <span>
+
+                                    <strong>MundiCredit</strong>
+
+                                    <small>Servicios financieros</small>
+
+                                </span>
+
+                            </label>
+
+
+                            <label class="ase-company-option">
+
+                                <input
+                                    type="checkbox"
+                                    value="mundisalud"
+                                    disabled>
+
+                                <span class="ase-company-symbol ase-green">
+                                    MS
+                                </span>
+
+                                <span>
+
+                                    <strong>MundiSalud</strong>
+
+                                    <small>Servicios médicos</small>
+
+                                </span>
+
+                            </label>
+
+
+                            <label class="ase-company-option">
+
+                                <input
+                                    type="checkbox"
+                                    value="mundicars"
+                                    disabled>
+
+                                <span class="ase-company-symbol ase-orange">
+                                    MC
+                                </span>
+
+                                <span>
+
+                                    <strong>MundiCars</strong>
+
+                                    <small>Servicios automotrices</small>
+
+                                </span>
+
+                            </label>
+
+
+                            <label class="ase-company-option">
+
+                                <input
+                                    type="checkbox"
+                                    value="mundilegal"
+                                    disabled>
+
+                                <span class="ase-company-symbol ase-purple">
+                                    ML
+                                </span>
+
+                                <span>
+
+                                    <strong>MundiLegal</strong>
+
+                                    <small>Servicios legales</small>
+
+                                </span>
+
+                            </label>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- ESTADO DEL ASESOR -->
+
+                    <section class="ase-form-section">
+
+                        <div class="ase-status-control">
+
+                            <div>
+
+                                <strong>Asesor activo</strong>
+
+                                <p>
+                                    Habilitado para la gestión comercial.
+                                </p>
+
+                            </div>
+
+                            <label class="ase-switch">
+
+                                <input
+                                    type="checkbox"
+                                    id="estadoAsesor"
+                                    name="activo"
+                                    aria-label="Asesor activo"
+                                    checked>
+
+                                <span></span>
+
+                            </label>
+
+                        </div>
+
+                    </section>
+
+
+                    <div
+                        id="errorAsesor"
+                        class="ase-error"
+                        role="alert"
+                        hidden>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ACCIONES DEL FORMULARIO -->
+
+                <footer class="ase-modal-footer">
+
+                    <button
+                        type="button"
+                        id="cancelarAsesor"
+                        class="ase-btn ase-btn-secondary">
+
+                        Cancelar
+
+                    </button>
+
+                    <button
+                        type="submit"
+                        id="guardarAsesor"
+                        class="ase-btn ase-btn-primary"
+                        disabled>
+
+                        <span data-icon="save"></span>
+
+                        Guardar asesor
+
+                    </button>
+
+                </footer>
+
+            </form>
+
+        </section>
+
+    </div>
+
+
+    <!-- NOTIFICACIONES -->
+
+    <div
+        id="notificacionesAsesores"
+        class="ase-toast-container"
+        aria-live="polite">
+
+    </div>
+
+
+    <!-- ARCHIVOS JAVASCRIPT -->
+
+    <script src="/js/accesos.js" defer></script>
+
+    <script src="/js/asesores.js" defer></script>
+
+</body>
+
+</html>

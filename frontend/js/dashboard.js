@@ -1,4 +1,3 @@
-
 "use strict";
 
 // =====================================================
@@ -79,6 +78,67 @@ document.addEventListener("DOMContentLoaded", async () => {
     const dashboardView = document.getElementById("dashboardView");
     const moduleView = document.getElementById("moduleView");
 
+    const rolesPermisosView =
+    document.getElementById("rolesPermisosView");
+
+const rolesPermisosContainer =
+    document.getElementById("rolesPermisosContainer");
+
+    const empresasView =
+    document.getElementById("empresasView");
+
+const empresasContainer =
+    document.getElementById("empresasContainer");
+
+const usuariosView =
+    document.getElementById("usuariosView");
+
+const usuariosFrame =
+    document.getElementById("usuariosFrame");
+
+const asesoresView =
+    document.getElementById("asesoresView");
+
+const asesoresFrame =
+    document.getElementById("asesoresFrame");
+
+const clientesView =
+    document.getElementById("clientesView");
+
+const clientesFrame =
+    document.getElementById("clientesFrame");
+
+const activacionClientesView =
+    document.getElementById("activacionClientesView");
+
+const activacionClientesFrame =
+    document.getElementById("activacionClientesFrame");
+
+const asignacionesView =
+    document.getElementById("asignacionesView");
+
+const asignacionesFrame =
+    document.getElementById("asignacionesFrame");
+
+// MÓDULO SEGUIMIENTOS
+
+const seguimientosView =
+    document.getElementById("seguimientosView");
+
+const seguimientosFrame =
+    document.getElementById("seguimientosFrame");
+
+// MÓDULO CHATAPP
+
+const chatappView =
+    document.getElementById("chatappView");
+
+const chatappFrame =
+    document.getElementById("chatappFrame");
+
+const menuRolesPermisos =
+    document.getElementById("menuRolesPermisos");
+
     const menuItems = document.querySelectorAll(".menu-item");
     const logout = document.querySelector(".logout");
 
@@ -95,11 +155,26 @@ document.addEventListener("DOMContentLoaded", async () => {
     selector.replaceChildren();
     grid.replaceChildren();
 
-    dashboardView.hidden = true;
-    moduleView.hidden = true;
+    
+// OCULTAR TODAS LAS VISTAS
+
+dashboardView.hidden = true;
+moduleView.hidden = true;
+rolesPermisosView.hidden = true;
+empresasView.hidden = true;
+usuariosView.hidden = true;
+asesoresView.hidden = true;
+clientesView.hidden = true;
+activacionClientesView.hidden = true;
+asignacionesView.hidden = true;
+seguimientosView.hidden = true;
+chatappView.hidden = true;
+
+menuRolesPermisos.hidden = true;
 
     menuItems.forEach(boton => {
         boton.disabled = true;
+        boton.hidden = true;
     });
 
     // =================================================
@@ -163,11 +238,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     function puedeVerGeneral() {
-
-        return usuarioActual &&
-            ["administrador", "supervisor"]
-                .includes(usuarioActual.rol);
-
+        return window.ControlAccesos?.puedeVerGeneral() === true;
     }
 
     // =================================================
@@ -435,6 +506,10 @@ document.addEventListener("DOMContentLoaded", async () => {
                 ? "Ingresar →"
                 : "Ver clientes →";
 
+            boton.hidden = empresaActual === "general"
+                ? !window.ControlAccesos.puedeVerDashboardEmpresa()
+                : !window.ControlAccesos.puedeAccederModulo("Clientes");
+            boton.disabled = boton.hidden;
             grid.appendChild(tarjeta);
 
         });
@@ -466,6 +541,12 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
 
         selector.value = empresaActual;
+        const botonDashboard = Array.from(menuItems).find(b => b.dataset.module === "Dashboard");
+        if (botonDashboard) {
+            const autorizado = empresaActual === "general" ? puedeVerGeneral() : window.ControlAccesos.puedeVerDashboardEmpresa();
+            botonDashboard.hidden = !autorizado;
+            botonDashboard.disabled = !autorizado;
+        }
 
         mostrarTexto(
             "dashboardTitle",
@@ -503,7 +584,14 @@ document.addEventListener("DOMContentLoaded", async () => {
         );
 
         renderEmpresas();
-        abrirModulo("Dashboard");
+        if (window.ControlAccesos.puedeAccederModulo("Dashboard") &&
+            (empresaActual === "general" || window.ControlAccesos.puedeVerDashboardEmpresa())) {
+            abrirModulo("Dashboard");
+        } else if (window.ControlAccesos.puedeAccederModulo(moduloActual) && moduloActual !== "Dashboard") {
+            abrirModulo(moduloActual);
+        } else {
+            abrirPrimerModulo();
+        }
 
     }
 
@@ -535,55 +623,261 @@ document.addEventListener("DOMContentLoaded", async () => {
     // NAVEGACIÓN ENTRE MÓDULOS
     // =================================================
 
-    function abrirModulo(nombre) {
+    
+// =================================================
+// NAVEGACIÓN ENTRE MÓDULOS
+// =================================================
 
-        if (!usuarioActual) return;
+function abrirModulo(nombre) {
 
-        moduloActual = nombre;
+    if (!usuarioActual) return;
 
-        menuItems.forEach(boton => {
+    if (!window.ControlAccesos?.puedeAccederModulo(nombre)) return;
 
-            boton.classList.toggle(
-                "active",
-                boton.dataset.module === moduloActual
-            );
+    if (nombre === "Dashboard" &&
+        !(empresaActual === "general" ? puedeVerGeneral() : window.ControlAccesos.puedeVerDashboardEmpresa())) return;
 
-        });
+    // PROTEGER MÓDULO ADMINISTRATIVO
 
-        mostrarTexto("breadcrumb", `Inicio / ${nombre}`);
+    if (
+        nombre === "Roles y Permisos" &&
+        usuarioActual.rol !== "administrador"
+    ) {
 
-        if (nombre === "Dashboard") {
+        return;
 
-            dashboardView.hidden = false;
-            moduleView.hidden = true;
+    }
 
-        } else {
+    moduloActual = nombre;
 
-            dashboardView.hidden = true;
-            moduleView.hidden = false;
+    // ACTUALIZAR MENÚ LATERAL
 
-            mostrarTexto("moduleTitle", nombre);
+    menuItems.forEach(boton => {
 
-            const empresa = empresas.find(
-                e => e.codigo === empresaActual
-            );
+        boton.classList.toggle(
+            "active",
+            boton.dataset.module === moduloActual
+        );
 
-            let descripcion = empresa
-                ? `Espacio de trabajo de ${empresa.nombre}.`
-                : "Vista corporativa del módulo.";
+    });
 
-            if (nombre === "CHATAPP" && !empresa) {
+    // ACTUALIZAR RUTA DE NAVEGACIÓN
 
-                descripcion =
-                    "Selecciona una empresa para acceder a su espacio de conversaciones.";
+    mostrarTexto(
+        "breadcrumb",
+        `Inicio / ${nombre}`
+    );
 
-            }
+  // OCULTAR TODAS LAS VISTAS
 
-            mostrarTexto("moduleDescription", descripcion);
+dashboardView.hidden = true;
+moduleView.hidden = true;
+rolesPermisosView.hidden = true;
+empresasView.hidden = true;
+usuariosView.hidden = true;
+asesoresView.hidden = true;
+clientesView.hidden = true;
+activacionClientesView.hidden = true;
+asignacionesView.hidden = true;
+seguimientosView.hidden = true;
+
+
+    // =============================================
+    // DASHBOARD
+    // =============================================
+
+    if (nombre === "Dashboard") {
+
+        dashboardView.hidden = false;
+
+        return;
+
+    }
+
+    // =============================================
+    // ROLES Y PERMISOS
+    // =============================================
+
+    if (nombre === "Roles y Permisos") {
+
+        rolesPermisosView.hidden = false;
+
+        if (!window.ModuloPermisos) {
+
+            rolesPermisosContainer.textContent =
+                "No se pudo cargar el módulo de Roles y Permisos.";
+
+            return;
 
         }
 
+        window.ModuloPermisos.iniciar(
+            rolesPermisosContainer
+        );
+
+        return;
+
     }
+    // =============================================
+// MÓDULO DE GESTIÓN DE EMPRESAS
+// =============================================
+
+if (nombre === "Empresas") {
+
+    empresasView.hidden = false;
+
+    if (!window.ModuloEmpresas) {
+
+        empresasContainer.textContent =
+            "No se pudo cargar el módulo de Empresas.";
+
+        return;
+
+    }
+
+    window.ModuloEmpresas.iniciar(
+        empresasContainer
+    );
+
+    return;
+
+}
+    // =============================================
+    // MÓDULO DE GESTIÓN DE USUARIOS
+    // =============================================
+
+    if (nombre === "Usuarios") {
+
+        usuariosView.hidden = false;
+
+        if (!usuariosFrame.getAttribute("src")) {
+
+            usuariosFrame.src = usuariosFrame.dataset.src;
+
+        }
+
+        return;
+
+    }
+        // =============================================
+    // MÓDULO DE GESTIÓN DE ASESORES
+    // =============================================
+
+    if (nombre === "Asesores") {
+
+        asesoresView.hidden = false;
+
+        if (!asesoresFrame.getAttribute("src")) {
+
+            asesoresFrame.src = asesoresFrame.dataset.src;
+
+        }
+
+        return;
+
+    }
+        // =============================================
+    // MÓDULO DE GESTIÓN DE CLIENTES
+    // =============================================
+
+    if (nombre === "Clientes") {
+
+        clientesView.hidden = false;
+
+        if (!clientesFrame.getAttribute("src")) {
+
+            clientesFrame.src =
+                clientesFrame.dataset.src;
+
+        }
+
+        return;
+
+    }
+        // =============================================
+    // MÓDULO ACTIVAR / INACTIVAR CLIENTES
+    // =============================================
+
+    if (nombre === "Activar / Inactivar clientes") {
+
+        activacionClientesView.hidden = false;
+
+        if (!activacionClientesFrame.getAttribute("src")) {
+
+            activacionClientesFrame.src =
+                activacionClientesFrame.dataset.src;
+
+        }
+
+        return;
+
+    }
+    // =================================================
+// MÓDULO DE ASIGNACIONES
+// =================================================
+
+if (nombre === "Asignaciones") {
+
+    asignacionesView.hidden = false;
+
+    if (!asignacionesFrame.getAttribute("src")) {
+
+        asignacionesFrame.src =
+            asignacionesFrame.dataset.src;
+
+    }
+
+    return;
+
+}
+// =====================================================
+// MÓDULO DE SEGUIMIENTOS
+// =====================================================
+
+if (nombre === "Seguimientos") {
+
+    seguimientosView.hidden = false;
+
+    if (!seguimientosFrame.getAttribute("src")) {
+
+        seguimientosFrame.src =
+            seguimientosFrame.dataset.src;
+
+    }
+
+    return;
+
+}
+    // =============================================
+    // DEMÁS MÓDULOS DEL CRM
+    // =============================================
+
+    moduleView.hidden = false;
+
+    mostrarTexto("moduleTitle", nombre);
+
+    const empresa = empresas.find(
+        e => e.codigo === empresaActual
+    );
+
+    let descripcion = empresa
+        ? `Espacio de trabajo de ${empresa.nombre}.`
+        : "Vista corporativa del módulo.";
+
+    if (nombre === "CHATAPP" && !empresa) {
+
+        descripcion =
+            "Selecciona una empresa para acceder a su espacio de conversaciones.";
+
+    }
+
+    mostrarTexto(
+        "moduleDescription",
+        descripcion
+    );
+
+}
+
 
     menuItems.forEach(boton => {
 
@@ -693,20 +987,50 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (!sesionValida) return;
 
     cargarPerfil();
+
+    if (!window.ControlAccesos || !await window.ControlAccesos.cargar()) {
+        mostrarEstado("No se pudieron cargar los permisos. Actualiza la página.");
+        return;
+    }
+
+    window.ControlAccesos.aplicarMenu();
+    window.ControlAccesos.aplicarElementos();
     cargarSelector();
+    cambiarEmpresa(puedeVerGeneral() ? "general" : empresas[0].codigo);
 
-    menuItems.forEach(boton => {
-        boton.disabled = false;
-    });
+    function abrirPrimerModulo() {
 
-    if (puedeVerGeneral()) {
+    const primero = Array.from(menuItems).find(boton =>
 
-        cambiarEmpresa("general");
+        boton.dataset.module !== "Dashboard" &&
+
+        window.ControlAccesos.puedeAccederModulo(
+            boton.dataset.module
+        )
+
+    );
+
+    if (primero) {
+
+        abrirModulo(primero.dataset.module);
 
     } else {
 
-        cambiarEmpresa(empresas[0].codigo);
+        dashboardView.hidden = true;
+        moduleView.hidden = true;
+        rolesPermisosView.hidden = true;
+        empresasView.hidden = true;
+        usuariosView.hidden = true;
+        activacionClientesView.hidden = true;
+        asignacionesView.hidden = true;
+        seguimientosView.hidden = true;
+        
+
+        mostrarEstado(
+            "No tienes módulos autorizados para esta vista."
+        );
 
     }
 
-});
+}
+    });

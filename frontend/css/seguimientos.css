@@ -1,0 +1,2895 @@
+
+/* =====================================================
+   CRM MUNDIEMPRESARIAL
+   MÓDULO DE SEGUIMIENTOS COMERCIALES
+   DISEÑO CORPORATIVO
+   ===================================================== */
+
+
+/* =====================================================
+   1. VARIABLES GENERALES
+   ===================================================== */
+
+:root {
+
+    --seg-primary: #2563eb;
+    --seg-primary-dark: #1d4ed8;
+    --seg-background: #f1f5f9;
+    --seg-white: #ffffff;
+    --seg-text: #0f172a;
+    --seg-muted: #64748b;
+    --seg-border: #e2e8f0;
+
+    --seg-success: #16a34a;
+    --seg-danger: #dc2626;
+    --seg-warning: #ea580c;
+    --seg-purple: #9333ea;
+
+    --seg-radius: 14px;
+
+    --seg-shadow:
+        0 3px 12px rgba(15, 23, 42, 0.04);
+
+}
+
+
+/* =====================================================
+   2. CONFIGURACIÓN GENERAL
+   ===================================================== */
+
+* {
+
+    box-sizing: border-box;
+
+}
+
+body {
+
+    margin: 0;
+    background: var(--seg-background);
+    color: var(--seg-text);
+
+    font-family:
+        "Inter",
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    font-size: 14px;
+    line-height: 1.5;
+
+}
+
+.seg-page {
+
+    width: 100%;
+    max-width: 1800px;
+    min-width: 0;
+
+    margin: 0 auto;
+    padding: 26px;
+
+}
+
+.seg-page [hidden],
+.seg-page[hidden],
+.seg-modal-overlay[hidden],
+.seg-modal-overlay [hidden] {
+
+    display: none !important;
+
+}
+
+.seg-page svg,
+.seg-modal svg,
+.seg-toast-container svg {
+
+    display: block;
+
+    width: 19px;
+    height: 19px;
+
+    flex-shrink: 0;
+
+}
+
+.seg-page button,
+.seg-page input,
+.seg-page select,
+.seg-modal button,
+.seg-modal input,
+.seg-modal select,
+.seg-modal textarea {
+
+    font: inherit;
+
+}
+
+
+/* =====================================================
+   3. ENCABEZADO
+   ===================================================== */
+
+.seg-header {
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: flex-end;
+
+    flex-wrap: wrap;
+
+    gap: 20px;
+    margin-bottom: 25px;
+
+}
+
+.seg-header-info {
+
+    min-width: 0;
+
+}
+
+.seg-back {
+
+    display: inline-flex;
+
+    align-items: center;
+    gap: 7px;
+
+    margin-bottom: 20px;
+
+    color: var(--seg-muted);
+
+    font-size: 13px;
+    font-weight: 500;
+
+    text-decoration: none;
+
+    transition: color 0.2s;
+
+}
+
+.seg-back:hover {
+
+    color: var(--seg-primary);
+
+}
+
+.seg-back svg {
+
+    width: 15px;
+    height: 15px;
+
+}
+
+.seg-eyebrow {
+
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: var(--seg-primary);
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+
+}
+
+.seg-header h1 {
+
+    margin: 0 0 7px;
+
+    font-size: clamp(25px, 3vw, 32px);
+    font-weight: 800;
+
+    letter-spacing: -0.9px;
+    line-height: 1.2;
+
+}
+
+.seg-header p {
+
+    margin: 0;
+
+    color: var(--seg-muted);
+
+    font-size: 13px;
+
+}
+
+.seg-header-actions,
+.seg-panel-actions {
+
+    display: flex;
+
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+}
+
+
+/* =====================================================
+   4. BOTONES
+   ===================================================== */
+
+.seg-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 42px;
+
+    padding: 10px 16px;
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+
+    transition:
+        background 0.2s,
+        border-color 0.2s,
+        box-shadow 0.2s,
+        transform 0.2s;
+
+}
+
+.seg-btn svg {
+
+    width: 17px;
+    height: 17px;
+
+}
+
+.seg-btn-primary {
+
+    background: var(--seg-primary);
+    color: var(--seg-white);
+
+    box-shadow:
+        0 4px 10px rgba(37, 99, 235, 0.16);
+
+}
+
+.seg-btn-primary:hover:not(:disabled) {
+
+    background: var(--seg-primary-dark);
+
+    transform: translateY(-1px);
+
+}
+
+.seg-btn-secondary {
+
+    background: var(--seg-white);
+    color: #334155;
+
+    border-color: var(--seg-border);
+
+}
+
+.seg-btn-secondary:hover:not(:disabled) {
+
+    background: #f8fafc;
+    border-color: #94a3b8;
+
+}
+
+.seg-btn-success {
+
+    background: var(--seg-success);
+    color: var(--seg-white);
+
+}
+
+.seg-btn-success:hover:not(:disabled) {
+
+    background: #15803d;
+
+}
+
+.seg-btn:disabled {
+
+    opacity: 0.45;
+
+    cursor: not-allowed;
+
+    box-shadow: none;
+    transform: none;
+
+}
+
+
+/* =====================================================
+   5. ENTORNO EMPRESARIAL
+   ===================================================== */
+
+.seg-company-banner {
+
+    display: flex;
+
+    align-items: center;
+    gap: 17px;
+
+    padding: 21px;
+
+    margin-bottom: 24px;
+
+    border: 1px solid #dbeafe;
+    border-left: 4px solid var(--seg-primary);
+
+    border-radius: var(--seg-radius);
+
+    background:
+        linear-gradient(
+            110deg,
+            #ffffff,
+            #eff6ff
+        );
+
+}
+
+.seg-company-icon {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 53px;
+    height: 53px;
+
+    flex-shrink: 0;
+
+    background: #dbeafe;
+    color: var(--seg-primary);
+
+    border-radius: 12px;
+
+}
+
+.seg-company-icon svg {
+
+    width: 26px;
+    height: 26px;
+
+}
+
+.seg-company-info {
+
+    display: flex;
+
+    flex: 1;
+    flex-direction: column;
+
+    gap: 3px;
+
+    min-width: 0;
+
+}
+
+.seg-company-info > span {
+
+    color: var(--seg-primary);
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 1.2px;
+
+}
+
+.seg-company-info strong {
+
+    font-size: 17px;
+    font-weight: 750;
+
+    overflow-wrap: anywhere;
+
+}
+
+.seg-company-info small {
+
+    color: var(--seg-muted);
+    font-size: 12px;
+
+}
+
+.seg-company-status {
+
+    display: inline-flex;
+
+    align-items: center;
+    gap: 6px;
+
+    padding: 7px 12px;
+
+    border: 1px solid #dbeafe;
+    border-radius: 30px;
+
+    background: var(--seg-white);
+    color: #1d4ed8;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+}
+
+.seg-company-status svg {
+
+    width: 15px;
+    height: 15px;
+
+}
+
+
+/* =====================================================
+   6. TARJETAS DE INDICADORES
+   ===================================================== */
+
+.seg-stats {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 18px;
+
+    margin-bottom: 24px;
+
+}
+
+.seg-stat-card {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 15px;
+
+    min-width: 0;
+    min-height: 125px;
+
+    padding: 20px;
+
+    background: var(--seg-white);
+
+    border: 1px solid var(--seg-border);
+    border-radius: var(--seg-radius);
+
+    box-shadow: var(--seg-shadow);
+
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s;
+
+}
+
+.seg-stat-card:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 6px 18px rgba(15, 23, 42, 0.07);
+
+}
+
+.seg-stat-icon {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 47px;
+    height: 47px;
+
+    flex-shrink: 0;
+
+    border-radius: 12px;
+
+}
+
+.seg-stat-icon svg {
+
+    width: 23px;
+    height: 23px;
+
+}
+
+.seg-blue {
+
+    color: #2563eb;
+    background: #eff6ff;
+
+}
+
+.seg-green {
+
+    color: #16a34a;
+    background: #ecfdf5;
+
+}
+
+.seg-orange {
+
+    color: #ea580c;
+    background: #fff7ed;
+
+}
+
+.seg-red {
+
+    color: #dc2626;
+    background: #fef2f2;
+
+}
+
+.seg-purple {
+
+    color: #9333ea;
+    background: #faf5ff;
+
+}
+
+.seg-stat-info {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+
+    min-width: 0;
+
+}
+
+.seg-stat-info > span {
+
+    color: #475569;
+
+    font-size: 12px;
+    font-weight: 600;
+
+}
+
+.seg-stat-info strong {
+
+    font-size: 30px;
+    font-weight: 800;
+
+    line-height: 1.2;
+
+    font-variant-numeric: tabular-nums;
+
+}
+
+.seg-stat-info small {
+
+    color: var(--seg-muted);
+
+    font-size: 11px;
+
+}
+
+
+/* =====================================================
+   7. INFORMACIÓN COMERCIAL
+   ===================================================== */
+
+.seg-info-banner {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 12px;
+
+    padding: 15px 18px;
+
+    margin-bottom: 24px;
+
+    border: 1px solid #dbeafe;
+    border-radius: 11px;
+
+    background: #eff6ff;
+
+}
+
+.seg-info-icon {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 35px;
+    height: 35px;
+
+    flex-shrink: 0;
+
+    background: #dbeafe;
+    color: var(--seg-primary);
+
+    border-radius: 9px;
+
+}
+
+.seg-info-banner strong {
+
+    color: #1e40af;
+
+    font-size: 13px;
+    font-weight: 700;
+
+}
+
+.seg-info-banner p {
+
+    margin: 4px 0 0;
+
+    color: #475569;
+
+    font-size: 12px;
+    line-height: 1.6;
+
+}
+
+
+/* =====================================================
+   8. PANEL PRINCIPAL
+   ===================================================== */
+
+.seg-panel {
+
+    min-width: 0;
+
+    background: var(--seg-white);
+
+    border: 1px solid var(--seg-border);
+    border-radius: var(--seg-radius);
+
+    box-shadow: var(--seg-shadow);
+
+    overflow: hidden;
+
+}
+
+.seg-panel-header {
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    padding: 22px;
+
+}
+
+.seg-panel-header h2 {
+
+    margin: 0 0 4px;
+
+    font-size: 17px;
+    font-weight: 750;
+
+}
+
+.seg-panel-header p {
+
+    margin: 0;
+
+    color: var(--seg-muted);
+
+    font-size: 12px;
+
+}
+
+
+/* =====================================================
+   9. PESTAÑAS
+   ===================================================== */
+
+.seg-tabs {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 0 22px;
+
+    border-bottom: 1px solid var(--seg-border);
+
+    overflow-x: auto;
+
+}
+
+.seg-tab {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    padding: 14px 13px;
+
+    background: transparent;
+
+    color: var(--seg-muted);
+
+    border: none;
+    border-bottom: 3px solid transparent;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition: all 0.2s;
+
+}
+
+.seg-tab svg {
+
+    width: 16px;
+    height: 16px;
+
+}
+
+.seg-tab:hover:not(:disabled) {
+
+    color: var(--seg-primary);
+
+    background: #f8fafc;
+
+}
+
+.seg-tab.active {
+
+    color: var(--seg-primary);
+
+    border-bottom-color: var(--seg-primary);
+
+}
+
+.seg-tab-count {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 24px;
+
+    padding: 2px 7px;
+
+    background: #f1f5f9;
+
+    color: var(--seg-muted);
+
+    border-radius: 20px;
+
+    font-size: 10px;
+    font-weight: 700;
+
+}
+
+.seg-tab.active .seg-tab-count {
+
+    background: #dbeafe;
+
+    color: #1d4ed8;
+
+}
+
+.seg-tab:disabled {
+
+    opacity: 0.5;
+    cursor: not-allowed;
+
+}
+
+
+/* =====================================================
+   10. BUSCADOR Y FILTROS
+   ===================================================== */
+
+.seg-toolbar {
+
+    display: flex;
+
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    padding: 18px 22px;
+
+}
+
+.seg-search {
+
+    display: flex;
+
+    align-items: center;
+
+    flex: 1 1 260px;
+
+    min-width: 0;
+
+    gap: 10px;
+
+    min-height: 42px;
+
+    padding: 0 12px;
+
+    border: 1px solid var(--seg-border);
+    border-radius: 9px;
+
+    background: var(--seg-white);
+
+    color: #94a3b8;
+
+    transition: border-color 0.2s;
+
+}
+
+.seg-search:focus-within {
+
+    border-color: var(--seg-primary);
+
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.08);
+
+}
+
+.seg-search svg {
+
+    width: 17px;
+    height: 17px;
+
+}
+
+.seg-search input {
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 10px 0;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    color: var(--seg-text);
+
+    font-size: 13px;
+
+}
+
+.seg-search input::placeholder {
+
+    color: #94a3b8;
+
+}
+
+.seg-toolbar select {
+
+    min-height: 42px;
+    max-width: 100%;
+
+    padding: 9px 12px;
+
+    border: 1px solid var(--seg-border);
+    border-radius: 9px;
+
+    background: var(--seg-white);
+
+    color: #334155;
+
+    font-size: 12px;
+
+}
+
+.seg-date-filters {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 14px;
+
+    padding: 0 22px 20px;
+
+}
+
+
+/* =====================================================
+   11. TABLA DE SEGUIMIENTOS
+   ===================================================== */
+
+.seg-table-wrapper {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+}
+
+.seg-table {
+
+    width: 100%;
+
+    min-width: 1100px;
+
+    border-collapse: collapse;
+
+    text-align: left;
+
+}
+
+.seg-table thead {
+
+    background: #f8fafc;
+
+}
+
+.seg-table th {
+
+    padding: 15px 17px;
+
+    color: #475569;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.4px;
+
+    white-space: nowrap;
+
+    border-top: 1px solid var(--seg-border);
+    border-bottom: 1px solid var(--seg-border);
+
+}
+
+.seg-table td {
+
+    padding: 17px;
+
+    color: #334155;
+
+    font-size: 13px;
+
+    vertical-align: middle;
+
+    border-bottom: 1px solid #f1f5f9;
+
+}
+
+.seg-table tbody tr:hover {
+
+    background: #f8fafc;
+
+}
+
+
+/* =====================================================
+   12. ESTADOS Y PRIORIDADES
+   ===================================================== */
+
+.seg-badge {
+
+    display: inline-flex;
+
+    align-items: center;
+    gap: 6px;
+
+    padding: 5px 10px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    white-space: nowrap;
+
+}
+
+.seg-badge-pendiente {
+
+    background: #fff7ed;
+    color: #c2410c;
+
+}
+
+.seg-badge-realizado {
+
+    background: #dcfce7;
+    color: #15803d;
+
+}
+
+.seg-badge-vencido {
+
+    background: #fee2e2;
+    color: #b91c1c;
+
+}
+
+.seg-badge-neutral {
+
+    background: #f1f5f9;
+    color: #475569;
+
+}
+
+.seg-priority-alta {
+
+    color: #dc2626;
+    font-weight: 700;
+
+}
+
+.seg-priority-normal {
+
+    color: #2563eb;
+    font-weight: 600;
+
+}
+
+.seg-priority-baja {
+
+    color: #64748b;
+
+}
+
+
+/* =====================================================
+   13. ESTADO VACÍO
+   ===================================================== */
+
+.seg-empty {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 285px;
+
+    padding: 40px 20px;
+
+    text-align: center;
+
+}
+
+.seg-empty-icon {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 68px;
+    height: 68px;
+
+    margin-bottom: 17px;
+
+    border: 1px solid #dbeafe;
+    border-radius: 17px;
+
+    background: #eff6ff;
+    color: var(--seg-primary);
+
+}
+
+.seg-empty-icon svg {
+
+    width: 32px;
+    height: 32px;
+
+}
+
+.seg-empty h3 {
+
+    margin: 0 0 8px;
+
+    color: var(--seg-text);
+
+    font-size: 16px;
+    font-weight: 750;
+
+}
+
+.seg-empty p {
+
+    max-width: 450px;
+
+    margin: 0 0 14px;
+
+    color: var(--seg-muted);
+
+    font-size: 12px;
+    line-height: 1.7;
+
+}
+
+.seg-development {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    padding: 6px 12px;
+
+    border-radius: 20px;
+
+    background: #f1f5f9;
+    color: var(--seg-muted);
+
+    font-size: 10px;
+    font-weight: 600;
+
+}
+
+
+/* =====================================================
+   14. PIE DE TABLA Y PAGINACIÓN
+   ===================================================== */
+
+.seg-table-footer {
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    padding: 17px 22px;
+
+    border-top: 1px solid var(--seg-border);
+
+}
+
+.seg-table-footer > span {
+
+    color: var(--seg-muted);
+
+    font-size: 12px;
+
+}
+
+.seg-pagination {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+}
+
+.seg-pagination button {
+
+    min-width: 34px;
+    min-height: 34px;
+
+    padding: 6px 11px;
+
+    border: 1px solid var(--seg-border);
+    border-radius: 7px;
+
+    background: var(--seg-white);
+
+    color: #475569;
+
+    font-size: 12px;
+
+}
+
+.seg-pagination button:disabled {
+
+    opacity: 0.5;
+    cursor: not-allowed;
+
+}
+
+.seg-pagination .seg-page-active {
+
+    background: var(--seg-primary);
+
+    color: var(--seg-white);
+
+    border-color: var(--seg-primary);
+
+    opacity: 1;
+
+}
+
+
+/* =====================================================
+   15. VENTANAS MODALES
+   ===================================================== */
+
+.seg-modal-overlay {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 3000;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+
+    background: rgba(15, 23, 42, 0.55);
+
+    backdrop-filter: blur(4px);
+
+    overflow-y: auto;
+
+    animation: segFadeIn 0.2s ease;
+
+}
+
+.seg-modal {
+
+    display: flex;
+
+    flex-direction: column;
+
+    width: 100%;
+    max-width: 780px;
+
+    max-height: calc(100vh - 48px);
+
+    background: var(--seg-white);
+
+    border-radius: 17px;
+
+    box-shadow:
+        0 25px 70px rgba(15, 23, 42, 0.25);
+
+    overflow: hidden;
+
+    animation: segModalIn 0.25s ease;
+
+}
+
+.seg-modal-wide {
+
+    max-width: 1200px;
+
+}
+
+.seg-modal > form {
+
+    display: flex;
+
+    flex-direction: column;
+
+    flex: 1;
+
+    min-height: 0;
+
+    overflow: hidden;
+
+}
+
+.seg-modal-header {
+
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: space-between;
+
+    flex-shrink: 0;
+
+    gap: 16px;
+
+    padding: 24px;
+
+    border-bottom: 1px solid var(--seg-border);
+
+}
+
+.seg-modal-header h2 {
+
+    margin: 0 0 5px;
+
+    color: var(--seg-text);
+
+    font-size: 21px;
+    font-weight: 800;
+
+}
+
+.seg-modal-header p {
+
+    margin: 0;
+
+    color: var(--seg-muted);
+
+    font-size: 13px;
+
+}
+
+.seg-close {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 34px;
+    height: 34px;
+
+    flex-shrink: 0;
+
+    border: none;
+    border-radius: 9px;
+
+    background: #f1f5f9;
+    color: #64748b;
+
+    cursor: pointer;
+
+}
+
+.seg-close:hover {
+
+    background: #fee2e2;
+    color: var(--seg-danger);
+
+}
+
+.seg-modal-body {
+
+    flex: 1;
+
+    min-height: 0;
+
+    padding: 24px;
+
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+
+}
+
+.seg-modal-footer {
+
+    display: flex;
+
+    justify-content: flex-end;
+    align-items: center;
+
+    flex-wrap: wrap;
+    flex-shrink: 0;
+
+    gap: 10px;
+
+    padding: 18px 24px;
+
+    border-top: 1px solid var(--seg-border);
+
+    background: #f8fafc;
+
+}
+
+
+/* =====================================================
+   16. SECCIONES DEL FORMULARIO
+   ===================================================== */
+
+.seg-form-section {
+
+    margin-bottom: 24px;
+
+    padding-bottom: 24px;
+
+    border-bottom: 1px solid var(--seg-border);
+
+}
+
+.seg-form-section:last-of-type {
+
+    margin-bottom: 0;
+    padding-bottom: 0;
+
+    border-bottom: none;
+
+}
+
+.seg-form-section h3,
+.seg-detail-section h3 {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    margin: 0 0 19px;
+
+    color: #334155;
+
+    font-size: 14px;
+    font-weight: 750;
+
+}
+
+.seg-form-section h3 svg,
+.seg-detail-section h3 svg {
+
+    color: var(--seg-primary);
+
+    width: 19px;
+    height: 19px;
+
+}
+
+.seg-form-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 17px;
+
+}
+
+.seg-full {
+
+    grid-column: 1 / -1;
+
+}
+
+
+/* =====================================================
+   17. CAMPOS DEL FORMULARIO
+   ===================================================== */
+
+.seg-field {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+
+    min-width: 0;
+
+}
+
+.seg-form-section > .seg-field,
+.seg-modal-body > .seg-field {
+
+    margin-bottom: 17px;
+
+}
+
+.seg-field label {
+
+    color: #334155;
+
+    font-size: 12px;
+    font-weight: 650;
+
+}
+
+.seg-field input,
+.seg-field select,
+.seg-field textarea {
+
+    width: 100%;
+    min-width: 0;
+
+    min-height: 43px;
+
+    padding: 10px 12px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+
+    background: var(--seg-white);
+
+    color: var(--seg-text);
+
+    font-size: 13px;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s;
+
+}
+
+.seg-field textarea {
+
+    resize: vertical;
+
+    min-height: 90px;
+
+    line-height: 1.6;
+
+}
+
+.seg-field input:focus,
+.seg-field select:focus,
+.seg-field textarea:focus,
+.seg-toolbar select:focus {
+
+    border-color: var(--seg-primary);
+
+    outline: none;
+
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.1);
+
+}
+
+.seg-field input::placeholder,
+.seg-field textarea::placeholder {
+
+    color: #94a3b8;
+
+}
+
+.seg-field input:disabled,
+.seg-field select:disabled,
+.seg-field textarea:disabled,
+.seg-field input[readonly] {
+
+    background: #f1f5f9;
+
+    color: var(--seg-muted);
+
+}
+
+.seg-field :disabled {
+
+    cursor: not-allowed;
+
+}
+
+.seg-field-footer {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+}
+
+.seg-field-footer small {
+
+    color: var(--seg-muted);
+
+    font-size: 11px;
+
+}
+
+.seg-field-footer small:last-child {
+
+    white-space: nowrap;
+
+}
+
+
+/* =====================================================
+   18. VISTA PREVIA DEL CLIENTE
+   ===================================================== */
+
+.seg-client-preview {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    margin: 18px 0;
+
+    padding: 16px;
+
+    background: #f8fafc;
+
+    border: 1px solid var(--seg-border);
+    border-radius: 11px;
+
+}
+
+.seg-preview-icon {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 46px;
+    height: 46px;
+
+    flex-shrink: 0;
+
+    border-radius: 12px;
+
+    background: #dbeafe;
+
+    color: var(--seg-primary);
+
+}
+
+.seg-preview-icon svg {
+
+    width: 24px;
+    height: 24px;
+
+}
+
+.seg-preview-info {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+
+    min-width: 0;
+
+}
+
+.seg-preview-info strong {
+
+    font-size: 13px;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+
+}
+
+.seg-preview-info small {
+
+    color: var(--seg-muted);
+
+    font-size: 11px;
+
+}
+
+
+/* =====================================================
+   19. INTERRUPTOR PRÓXIMO SEGUIMIENTO
+   ===================================================== */
+
+.seg-toggle-option {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    padding: 16px;
+
+    background: #f8fafc;
+
+    border: 1px solid var(--seg-border);
+    border-radius: 11px;
+
+    cursor: pointer;
+
+}
+
+.seg-toggle-option > input {
+
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    opacity: 0;
+
+}
+
+.seg-toggle-track {
+
+    position: relative;
+
+    display: inline-block;
+
+    width: 44px;
+    height: 25px;
+
+    flex-shrink: 0;
+
+    border-radius: 20px;
+
+    background: #cbd5e1;
+
+    transition: background 0.2s;
+
+}
+
+.seg-toggle-track::after {
+
+    position: absolute;
+
+    content: "";
+
+    top: 3px;
+    left: 3px;
+
+    width: 19px;
+    height: 19px;
+
+    border-radius: 50%;
+
+    background: var(--seg-white);
+
+    box-shadow:
+        0 2px 4px rgba(15, 23, 42, 0.15);
+
+    transition: transform 0.2s;
+
+}
+
+.seg-toggle-option input:checked
++ .seg-toggle-track {
+
+    background: var(--seg-primary);
+
+}
+
+.seg-toggle-option input:checked
++ .seg-toggle-track::after {
+
+    transform: translateX(19px);
+
+}
+
+.seg-toggle-option input:focus-visible
++ .seg-toggle-track {
+
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+
+}
+
+.seg-toggle-option strong {
+
+    display: block;
+
+    font-size: 13px;
+    font-weight: 700;
+
+}
+
+.seg-toggle-option small {
+
+    display: block;
+
+    margin-top: 3px;
+
+    color: var(--seg-muted);
+
+    font-size: 11px;
+
+}
+
+.seg-next-section {
+
+    margin-top: 17px;
+
+    padding: 19px;
+
+    border: 1px solid #dbeafe;
+    border-radius: 12px;
+
+    background: #f8fafc;
+
+    animation: segFadeIn 0.2s ease;
+
+}
+
+.seg-next-section .seg-info-banner {
+
+    margin: 18px 0 0;
+
+}
+
+
+/* =====================================================
+   20. DETALLE DEL SEGUIMIENTO
+   ===================================================== */
+
+.seg-detail-profile {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 17px;
+
+    margin-bottom: 22px;
+
+    padding: 20px;
+
+    background:
+        linear-gradient(
+            110deg,
+            #f8fafc,
+            #eff6ff
+        );
+
+    border: 1px solid #dbeafe;
+    border-radius: 13px;
+
+}
+
+.seg-detail-avatar {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 65px;
+    height: 65px;
+
+    flex-shrink: 0;
+
+    background: #dbeafe;
+
+    color: var(--seg-primary);
+
+    border-radius: 16px;
+
+}
+
+.seg-detail-avatar svg {
+
+    width: 32px;
+    height: 32px;
+
+}
+
+.seg-detail-profile h3 {
+
+    margin: 0 0 5px;
+
+    font-size: 17px;
+    font-weight: 750;
+
+    overflow-wrap: anywhere;
+
+}
+
+.seg-detail-profile p {
+
+    margin: 0 0 3px;
+
+    color: #475569;
+
+    font-size: 12px;
+
+}
+
+.seg-detail-profile small {
+
+    color: var(--seg-muted);
+
+    font-size: 11px;
+
+}
+
+.seg-detail-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 13px;
+
+    margin-bottom: 24px;
+
+}
+
+.seg-detail-item {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+
+    padding: 16px;
+
+    border: 1px solid var(--seg-border);
+    border-radius: 10px;
+
+    background: var(--seg-white);
+
+}
+
+.seg-detail-item span {
+
+    color: var(--seg-muted);
+
+    font-size: 11px;
+    font-weight: 500;
+
+}
+
+.seg-detail-item strong {
+
+    color: var(--seg-text);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+
+}
+
+.seg-detail-section {
+
+    margin-bottom: 22px;
+
+}
+
+.seg-detail-description {
+
+    min-height: 90px;
+
+    padding: 17px;
+
+    border: 1px solid var(--seg-border);
+    border-radius: 10px;
+
+    background: #f8fafc;
+
+    color: #475569;
+
+    font-size: 13px;
+    line-height: 1.8;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
+}
+
+.seg-next-card {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+
+    padding: 18px;
+
+    background: #eff6ff;
+
+    border: 1px solid #dbeafe;
+    border-left: 4px solid var(--seg-primary);
+
+    border-radius: 10px;
+
+}
+
+.seg-next-card strong {
+
+    color: #1d4ed8;
+
+    font-size: 14px;
+
+}
+
+.seg-next-card span {
+
+    color: #334155;
+
+    font-size: 13px;
+
+    overflow-wrap: anywhere;
+
+}
+
+.seg-next-card small {
+
+    color: var(--seg-muted);
+
+    font-size: 11px;
+
+}
+
+
+/* =====================================================
+   21. HISTORIAL COMERCIAL
+   ===================================================== */
+
+.seg-history-filters {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr)
+        auto;
+
+    align-items: end;
+
+    gap: 14px;
+
+    margin-bottom: 22px;
+
+}
+
+.seg-timeline {
+
+    padding: 15px;
+
+    border: 1px solid var(--seg-border);
+    border-radius: 12px;
+
+    background: #f8fafc;
+
+}
+
+.seg-timeline-item {
+
+    position: relative;
+
+    margin-left: 14px;
+
+    padding: 0 0 25px 30px;
+
+    border-left: 2px solid #dbeafe;
+
+}
+
+.seg-timeline-item:last-child {
+
+    padding-bottom: 0;
+
+    border-left-color: transparent;
+
+}
+
+.seg-timeline-dot {
+
+    position: absolute;
+
+    top: 4px;
+    left: -8px;
+
+    width: 14px;
+    height: 14px;
+
+    background: var(--seg-primary);
+
+    border: 3px solid #dbeafe;
+    border-radius: 50%;
+
+}
+
+.seg-timeline-content {
+
+    padding: 17px;
+
+    background: var(--seg-white);
+
+    border: 1px solid var(--seg-border);
+    border-radius: 10px;
+
+}
+
+.seg-timeline-content h4 {
+
+    margin: 0 0 7px;
+
+    font-size: 14px;
+
+}
+
+.seg-timeline-content p {
+
+    margin: 8px 0 0;
+
+    color: #475569;
+
+    font-size: 13px;
+
+    overflow-wrap: anywhere;
+
+}
+
+.seg-timeline-date {
+
+    color: var(--seg-muted);
+
+    font-size: 11px;
+
+}
+
+
+/* =====================================================
+   22. AGENDA COMERCIAL
+   ===================================================== */
+
+.seg-agenda-stats {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 15px;
+
+    margin-bottom: 22px;
+
+}
+
+.seg-agenda-card {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    padding: 18px;
+
+    border: 1px solid var(--seg-border);
+    border-radius: 12px;
+
+    background: var(--seg-white);
+
+    box-shadow: var(--seg-shadow);
+
+}
+
+.seg-agenda-card > div:last-child {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+    min-width: 0;
+
+}
+
+.seg-agenda-card > div:last-child span {
+
+    color: var(--seg-muted);
+
+    font-size: 12px;
+
+}
+
+.seg-agenda-card strong {
+
+    color: var(--seg-text);
+
+    font-size: 27px;
+    font-weight: 800;
+
+    font-variant-numeric: tabular-nums;
+
+}
+
+.seg-modal-body > .seg-toolbar {
+
+    padding: 0 0 18px;
+
+}
+
+.seg-agenda-table {
+
+    min-width: 950px;
+
+}
+
+.seg-modal-body > .seg-table-wrapper {
+
+    border: 1px solid var(--seg-border);
+    border-radius: 11px;
+
+}
+
+
+/* =====================================================
+   23. COMPLETAR ACTIVIDAD
+   ===================================================== */
+
+.seg-complete-icon {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 78px;
+    height: 78px;
+
+    margin: 0 auto 22px;
+
+    background: #dcfce7;
+    color: var(--seg-success);
+
+    border-radius: 50%;
+
+}
+
+.seg-complete-icon svg {
+
+    width: 38px;
+    height: 38px;
+
+}
+
+.seg-client-summary {
+
+    margin-bottom: 23px;
+
+    padding: 5px 17px;
+
+    background: #f8fafc;
+
+    border: 1px solid var(--seg-border);
+    border-radius: 11px;
+
+}
+
+.seg-summary-row {
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: flex-start;
+
+    gap: 15px;
+
+    padding: 13px 0;
+
+    border-bottom: 1px solid var(--seg-border);
+
+}
+
+.seg-summary-row:last-child {
+
+    border-bottom: none;
+
+}
+
+.seg-summary-row span {
+
+    color: var(--seg-muted);
+
+    font-size: 12px;
+
+}
+
+.seg-summary-row strong {
+
+    max-width: 65%;
+
+    color: var(--seg-text);
+
+    font-size: 13px;
+
+    text-align: right;
+
+    overflow-wrap: anywhere;
+
+}
+
+.seg-confirm-checkbox {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 10px;
+
+    margin-top: 20px;
+
+    padding: 15px;
+
+    border: 1px solid var(--seg-border);
+    border-radius: 10px;
+
+    background: #f8fafc;
+
+    color: #334155;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+}
+
+.seg-confirm-checkbox input {
+
+    width: 17px;
+    height: 17px;
+
+    margin: 2px 0 0;
+
+    flex-shrink: 0;
+
+    accent-color: var(--seg-primary);
+
+}
+
+
+/* =====================================================
+   24. ERRORES DE FORMULARIOS
+   ===================================================== */
+
+.seg-error {
+
+    margin-top: 17px;
+
+    padding: 13px 15px;
+
+    border: 1px solid #fecaca;
+    border-radius: 9px;
+
+    background: #fef2f2;
+
+    color: #b91c1c;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* =====================================================
+   25. NOTIFICACIONES
+   ===================================================== */
+
+.seg-toast-container {
+
+    position: fixed;
+
+    right: 24px;
+    bottom: 24px;
+
+    z-index: 4000;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    width: min(370px, calc(100vw - 48px));
+
+    pointer-events: none;
+
+}
+
+.seg-toast {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 15px 18px;
+
+    background: #0f172a;
+
+    color: var(--seg-white);
+
+    border-radius: 11px;
+
+    border-left: 4px solid #60a5fa;
+
+    font-size: 13px;
+
+    box-shadow:
+        0 8px 25px rgba(15, 23, 42, 0.2);
+
+    overflow-wrap: anywhere;
+
+    animation: segToastIn 0.25s ease;
+
+}
+
+.seg-toast-success {
+
+    border-left-color: #22c55e;
+
+}
+
+.seg-toast-error {
+
+    border-left-color: #ef4444;
+
+}
+
+.seg-toast-warning {
+
+    border-left-color: #f59e0b;
+
+}
+
+.seg-toast-info {
+
+    border-left-color: #60a5fa;
+
+}
+
+
+/* =====================================================
+   26. ACCESIBILIDAD
+   ===================================================== */
+
+.seg-page button:focus-visible,
+.seg-page a:focus-visible,
+.seg-modal button:focus-visible,
+.seg-modal input[type="checkbox"]:focus-visible {
+
+    outline: 3px solid #93c5fd;
+
+    outline-offset: 3px;
+
+}
+
+.seg-modal-body::-webkit-scrollbar,
+.seg-table-wrapper::-webkit-scrollbar,
+.seg-tabs::-webkit-scrollbar {
+
+    width: 7px;
+    height: 7px;
+
+}
+
+.seg-modal-body::-webkit-scrollbar-thumb,
+.seg-table-wrapper::-webkit-scrollbar-thumb,
+.seg-tabs::-webkit-scrollbar-thumb {
+
+    background: #cbd5e1;
+
+    border-radius: 20px;
+
+}
+
+.seg-modal-body::-webkit-scrollbar-track,
+.seg-table-wrapper::-webkit-scrollbar-track,
+.seg-tabs::-webkit-scrollbar-track {
+
+    background: #f1f5f9;
+
+}
+
+
+/* =====================================================
+   27. ANIMACIONES
+   ===================================================== */
+
+@keyframes segFadeIn {
+
+    from {
+
+        opacity: 0;
+
+    }
+
+    to {
+
+        opacity: 1;
+
+    }
+
+}
+
+@keyframes segModalIn {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(15px) scale(0.98);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0) scale(1);
+
+    }
+
+}
+
+@keyframes segToastIn {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateX(20px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateX(0);
+
+    }
+
+}
+
+
+/* =====================================================
+   28. DISEÑO RESPONSIVO
+   ===================================================== */
+
+@media (max-width: 1250px) {
+
+    .seg-stats {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+    .seg-stat-card {
+
+        min-height: 115px;
+
+    }
+
+}
+
+@media (max-width: 900px) {
+
+    .seg-page {
+
+        padding: 20px;
+
+    }
+
+    .seg-header {
+
+        align-items: flex-start;
+
+    }
+
+    .seg-header-actions {
+
+        width: 100%;
+
+    }
+
+    .seg-company-status {
+
+        display: none;
+
+    }
+
+    .seg-date-filters {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+    .seg-date-filters .seg-field:last-child {
+
+        grid-column: 1 / -1;
+
+    }
+
+    .seg-agenda-stats {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .seg-page {
+
+        padding: 14px;
+
+    }
+
+    .seg-header {
+
+        gap: 16px;
+
+        margin-bottom: 18px;
+
+    }
+
+    .seg-header h1 {
+
+        font-size: 25px;
+
+    }
+
+    .seg-header-actions {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+    .seg-header-actions .seg-btn {
+
+        white-space: normal;
+
+        font-size: 11px;
+
+        padding: 10px 7px;
+
+    }
+
+    .seg-company-banner {
+
+        padding: 14px;
+
+        gap: 11px;
+
+    }
+
+    .seg-company-icon {
+
+        width: 43px;
+        height: 43px;
+
+    }
+
+    .seg-company-info strong {
+
+        font-size: 14px;
+
+    }
+
+    .seg-stats {
+
+        gap: 10px;
+
+    }
+
+    .seg-stat-card {
+
+        flex-direction: column;
+
+        gap: 10px;
+
+        padding: 14px;
+
+    }
+
+    .seg-stat-info strong {
+
+        font-size: 25px;
+
+    }
+
+    .seg-stat-icon {
+
+        width: 40px;
+        height: 40px;
+
+    }
+
+    .seg-panel-header {
+
+        padding: 17px;
+
+    }
+
+    .seg-tabs {
+
+        padding: 0 12px;
+
+    }
+
+    .seg-tab {
+
+        font-size: 12px;
+
+        padding: 12px 9px;
+
+    }
+
+    .seg-toolbar {
+
+        padding: 15px;
+
+    }
+
+    .seg-search {
+
+        flex-basis: 100%;
+
+    }
+
+    .seg-toolbar select {
+
+        flex: 1 1 100%;
+
+        width: 100%;
+
+    }
+
+    .seg-toolbar .seg-btn {
+
+        width: 100%;
+
+    }
+
+    .seg-date-filters {
+
+        grid-template-columns: 1fr;
+
+        padding: 0 15px 15px;
+
+    }
+
+    .seg-table-footer {
+
+        padding: 15px;
+
+    }
+
+    .seg-modal-overlay {
+
+        padding: 10px;
+
+    }
+
+    .seg-modal {
+
+        max-height: calc(100vh - 20px);
+
+        border-radius: 13px;
+
+    }
+
+    .seg-modal-header,
+    .seg-modal-body,
+    .seg-modal-footer {
+
+        padding: 17px;
+
+    }
+
+    .seg-modal-header h2 {
+
+        font-size: 19px;
+
+    }
+
+    .seg-form-grid,
+    .seg-detail-grid,
+    .seg-history-filters,
+    .seg-agenda-stats {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .seg-modal-footer .seg-btn {
+
+        flex: 1 1 auto;
+
+        white-space: normal;
+
+    }
+
+    .seg-next-section {
+
+        padding: 14px;
+
+    }
+
+    .seg-detail-profile {
+
+        padding: 15px;
+
+    }
+
+    .seg-detail-avatar {
+
+        width: 48px;
+        height: 48px;
+
+    }
+
+    .seg-toast-container {
+
+        right: 12px;
+        bottom: 12px;
+
+        width: calc(100vw - 24px);
+
+    }
+
+}
+
+@media (max-width: 360px) {
+
+    .seg-stats,
+    .seg-header-actions {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .seg-page *,
+    .seg-modal-overlay,
+    .seg-modal-overlay *,
+    .seg-toast {
+
+        animation: none !important;
+
+        transition: none !important;
+
+    }
+
+}

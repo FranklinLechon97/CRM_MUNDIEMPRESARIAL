@@ -1,0 +1,1850 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Asignaciones | CRM MUNDIEMPRESARIAL</title>
+
+    <link rel="stylesheet" href="/css/dashboard.css">
+
+    <link rel="stylesheet" href="/css/asignaciones.css">
+
+</head>
+
+<body>
+
+    <main class="asg-page">
+
+        <!-- =========================================
+             1. ENCABEZADO PRINCIPAL
+        ========================================== -->
+
+        <header class="asg-header">
+
+            <div class="asg-header-info">
+
+                <a href="/pages/dashboard.html"
+                   target="_top"
+                   class="asg-back">
+
+                    <span data-icon="arrow-left"></span>
+
+                    Volver al Dashboard
+
+                </a>
+
+                <span class="asg-eyebrow">
+
+                    GESTIÓN COMERCIAL
+
+                </span>
+
+                <h1>Asignaciones de clientes</h1>
+
+                <p>
+                    Distribuye y administra la cartera
+                    de clientes del equipo comercial.
+                </p>
+
+            </div>
+
+            <div class="asg-header-actions">
+
+                <button
+                    type="button"
+                    id="btnHistorialAsignaciones"
+                    class="asg-btn asg-btn-secondary"
+                    disabled>
+
+                    <span data-icon="history"></span>
+
+                    Historial
+
+                </button>
+
+                <button
+                    type="button"
+                    id="btnNuevaAsignacion"
+                    class="asg-btn asg-btn-primary"
+                    data-permiso="clientes.asignar"
+                    disabled>
+
+                    <span data-icon="plus"></span>
+
+                    Nueva asignación
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- =========================================
+             2. ENTORNO EMPRESARIAL
+        ========================================== -->
+
+        <section class="asg-company-banner">
+
+            <div class="asg-company-icon">
+
+                <span data-icon="building"></span>
+
+            </div>
+
+            <div class="asg-company-info">
+
+                <span>ENTORNO EMPRESARIAL</span>
+
+                <strong id="empresaAsignacionActual">
+
+                    Empresa pendiente de selección
+
+                </strong>
+
+                <small>
+
+                    Distribución de cartera comercial
+                    dentro de la empresa autorizada.
+
+                </small>
+
+            </div>
+
+            <div class="asg-company-status">
+
+                <span data-icon="shield"></span>
+
+                Entorno multiempresa
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             3. INDICADORES PRINCIPALES
+        ========================================== -->
+
+        <section class="asg-stats">
+
+            <article class="asg-stat-card">
+
+                <div class="asg-stat-icon asg-blue">
+
+                    <span data-icon="users"></span>
+
+                </div>
+
+                <div class="asg-stat-info">
+
+                    <span>Total clientes</span>
+
+                    <strong id="asgTotalClientes">—</strong>
+
+                    <small>Cartera comercial</small>
+
+                </div>
+
+            </article>
+
+
+            <article class="asg-stat-card">
+
+                <div class="asg-stat-icon asg-green">
+
+                    <span data-icon="user-check"></span>
+
+                </div>
+
+                <div class="asg-stat-info">
+
+                    <span>Clientes asignados</span>
+
+                    <strong id="asgClientesAsignados">—</strong>
+
+                    <small>Con asesor responsable</small>
+
+                </div>
+
+            </article>
+
+
+            <article class="asg-stat-card">
+
+                <div class="asg-stat-icon asg-orange">
+
+                    <span data-icon="user-plus"></span>
+
+                </div>
+
+                <div class="asg-stat-info">
+
+                    <span>Clientes sin asignar</span>
+
+                    <strong id="asgClientesPendientes">—</strong>
+
+                    <small>Pendientes de distribución</small>
+
+                </div>
+
+            </article>
+
+
+            <article class="asg-stat-card">
+
+                <div class="asg-stat-icon asg-purple">
+
+                    <span data-icon="contact"></span>
+
+                </div>
+
+                <div class="asg-stat-info">
+
+                    <span>Asesores disponibles</span>
+
+                    <strong id="asgAsesoresDisponibles">—</strong>
+
+                    <small>Equipo comercial habilitado</small>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- =========================================
+             4. PANEL INFORMATIVO
+        ========================================== -->
+
+        <section class="asg-info-banner">
+
+            <div class="asg-info-icon">
+
+                <span data-icon="info"></span>
+
+            </div>
+
+            <div>
+
+                <strong>Distribución comercial segura</strong>
+
+                <p>
+
+                    Las asignaciones y reasignaciones
+                    conservarán el historial comercial
+                    y los seguimientos de cada cliente.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             5. PANEL DE DISTRIBUCIÓN
+        ========================================== -->
+
+        <section class="asg-panel">
+
+            <header class="asg-panel-header">
+
+                <div>
+
+                    <h2>Distribución de cartera</h2>
+
+                    <p>
+
+                        Consulta y administra las
+                        asignaciones comerciales.
+
+                    </p>
+
+                </div>
+
+                <div class="asg-panel-actions">
+
+                    <button
+                        type="button"
+                        id="btnCargaComercial"
+                        class="asg-btn asg-btn-secondary"
+                        disabled>
+
+                        <span data-icon="chart"></span>
+
+                        Carga comercial
+
+                    </button>
+
+                    <button
+                        type="button"
+                        id="btnActualizarAsignaciones"
+                        class="asg-btn asg-btn-secondary"
+                        disabled>
+
+                        <span data-icon="refresh"></span>
+
+                        Actualizar
+
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- PESTAÑAS -->
+
+            <div
+                class="asg-tabs"
+                role="group"
+                aria-label="Filtrar asignaciones">
+
+                <button
+                    type="button"
+                    class="asg-tab active"
+                    data-filtro="todos"
+                    aria-pressed="true">
+
+                    <span data-icon="users"></span>
+
+                    Todos los clientes
+
+                    <span
+                        class="asg-tab-count"
+                        id="asgContadorTodos">—</span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="asg-tab"
+                    data-filtro="asignados"
+                    aria-pressed="false">
+
+                    <span data-icon="user-check"></span>
+
+                    Asignados
+
+                    <span
+                        class="asg-tab-count"
+                        id="asgContadorAsignados">—</span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="asg-tab"
+                    data-filtro="pendientes"
+                    aria-pressed="false">
+
+                    <span data-icon="user-plus"></span>
+
+                    Sin asignar
+
+                    <span
+                        class="asg-tab-count"
+                        id="asgContadorPendientes">—</span>
+
+                </button>
+
+            </div>
+
+
+            <!-- =====================================
+                 6. BUSCADOR Y FILTROS
+            ====================================== -->
+
+            <div class="asg-toolbar">
+
+                <div class="asg-search">
+
+                    <span data-icon="search"></span>
+
+                    <input
+                        type="search"
+                        id="buscarAsignacion"
+                        placeholder="Buscar por nombre o identificación..."
+                        aria-label="Buscar cliente">
+
+                </div>
+
+                <select
+                    id="filtroAsesorAsignacion"
+                    aria-label="Filtrar por asesor">
+
+                    <option value="">
+
+                        Todos los asesores
+
+                    </option>
+
+                    <option value="sin_asignar">
+
+                        Sin asesor asignado
+
+                    </option>
+
+                </select>
+
+                <select
+                    id="filtroEstadoAsignacion"
+                    aria-label="Filtrar por estado">
+
+                    <option value="">
+
+                        Todos los estados
+
+                    </option>
+
+                    <option value="activo">
+
+                        Activos
+
+                    </option>
+
+                    <option value="inactivo">
+
+                        Inactivos
+
+                    </option>
+
+                </select>
+
+                <button
+                    type="button"
+                    id="btnLimpiarAsignaciones"
+                    class="asg-btn asg-btn-secondary">
+
+                    <span data-icon="filter-x"></span>
+
+                    Limpiar
+
+                </button>
+
+            </div>
+
+
+            <!-- =====================================
+                 7. SELECCIÓN MASIVA
+            ====================================== -->
+
+            <div
+                id="barraSeleccionMasiva"
+                class="asg-selection-bar"
+                hidden>
+
+                <div class="asg-selection-info">
+
+                    <span data-icon="check-square"></span>
+
+                    <strong id="totalSeleccionados">
+
+                        0 clientes seleccionados
+
+                    </strong>
+
+                </div>
+
+                <div class="asg-selection-actions">
+
+                    <button
+                        type="button"
+                        id="btnCancelarSeleccion"
+                        class="asg-btn asg-btn-secondary">
+
+                        Cancelar selección
+
+                    </button>
+
+                    <button
+                        type="button"
+                        id="btnAsignarSeleccionados"
+                        class="asg-btn asg-btn-primary"
+                        disabled>
+
+                        <span data-icon="user-check"></span>
+
+                        Asignar seleccionados
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================
+                 8. TABLA DE ASIGNACIONES
+            ====================================== -->
+
+            <div class="asg-table-wrapper">
+
+                <table class="asg-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+
+                                <input
+                                    type="checkbox"
+                                    id="seleccionarTodosClientes"
+                                    aria-label="Seleccionar todos los clientes"
+                                    disabled>
+
+                            </th>
+
+                            <th>Cliente</th>
+
+                            <th>Identificación</th>
+
+                            <th>Contacto</th>
+
+                            <th>Asesor asignado</th>
+
+                            <th>Estado del cliente</th>
+
+                            <th>Fecha de asignación</th>
+
+                            <th>Acciones</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="tablaAsignaciones">
+
+                        <tr>
+
+                            <td colspan="8">
+
+                                <div class="asg-empty">
+
+                                    <div class="asg-empty-icon">
+
+                                        <span data-icon="arrow-left-right"></span>
+
+                                    </div>
+
+                                    <h3 id="tituloAsignacionesVacio">
+
+                                        Distribución de clientes
+
+                                    </h3>
+
+                                    <p id="descripcionAsignacionesVacio">
+
+                                        Los clientes y sus asignaciones
+                                        se visualizarán aquí.
+
+                                    </p>
+
+                                    <span class="asg-development">
+
+                                        Datos pendientes de conexión
+
+                                    </span>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- PIE DE TABLA -->
+
+            <footer class="asg-table-footer">
+
+                <span id="resultadoAsignaciones">
+
+                    Diseño disponible · Datos pendientes
+
+                </span>
+
+                <div class="asg-pagination">
+
+                    <button type="button" disabled>
+
+                        Anterior
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="asg-page-active"
+                        disabled>
+
+                        1
+
+                    </button>
+
+                    <button type="button" disabled>
+
+                        Siguiente
+
+                    </button>
+
+                </div>
+
+            </footer>
+
+        </section>
+
+    </main>
+
+
+    <!-- =============================================
+         9. MODAL NUEVA ASIGNACIÓN
+    ============================================== -->
+
+    <div
+        id="modalAsignacion"
+        class="asg-modal-overlay"
+        hidden>
+
+        <section
+            class="asg-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="tituloModalAsignacion">
+
+            <header class="asg-modal-header">
+
+                <div>
+
+                    <span class="asg-eyebrow">
+
+                        DISTRIBUCIÓN COMERCIAL
+
+                    </span>
+
+                    <h2 id="tituloModalAsignacion">
+
+                        Nueva asignación
+
+                    </h2>
+
+                    <p>
+
+                        Selecciona los clientes y
+                        el asesor responsable.
+
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="cerrarModalAsignacion"
+                    class="asg-close"
+                    aria-label="Cerrar ventana">
+
+                    <span data-icon="close"></span>
+
+                </button>
+
+            </header>
+
+
+            <form id="formAsignacion" method="post">
+
+                <div class="asg-modal-body">
+
+                    <!-- TIPO DE ASIGNACIÓN -->
+
+                    <section class="asg-form-section">
+
+                        <h3>
+
+                            <span data-icon="settings"></span>
+
+                            Tipo de asignación
+
+                        </h3>
+
+                        <div class="asg-type-options">
+
+                            <label class="asg-type-option">
+
+                                <input
+                                    type="radio"
+                                    name="tipoAsignacion"
+                                    value="individual"
+                                    checked>
+
+                                <div>
+
+                                    <strong>Individual</strong>
+
+                                    <small>
+
+                                        Asignar un cliente.
+
+                                    </small>
+
+                                </div>
+
+                            </label>
+
+                            <label class="asg-type-option">
+
+                                <input
+                                    type="radio"
+                                    name="tipoAsignacion"
+                                    value="masiva">
+
+                                <div>
+
+                                    <strong>Masiva</strong>
+
+                                    <small>
+
+                                        Asignar varios clientes.
+
+                                    </small>
+
+                                </div>
+
+                            </label>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- EMPRESA -->
+
+                    <section class="asg-form-section">
+
+                        <h3>
+
+                            <span data-icon="building"></span>
+
+                            Entorno empresarial
+
+                        </h3>
+
+                        <div class="asg-field">
+
+                            <label for="empresaNuevaAsignacion">
+
+                                Empresa *
+
+                            </label>
+
+                            <select
+                                id="empresaNuevaAsignacion"
+                                disabled>
+
+                                <option value="">
+
+                                    Empresa pendiente de selección
+
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- SELECCIÓN INDIVIDUAL -->
+
+                    <section
+                        id="seccionAsignacionIndividual"
+                        class="asg-form-section">
+
+                        <h3>
+
+                            <span data-icon="user"></span>
+
+                            Seleccionar cliente
+
+                        </h3>
+
+                        <div class="asg-field">
+
+                            <label for="clienteAsignacion">
+
+                                Cliente *
+
+                            </label>
+
+                            <select
+                                id="clienteAsignacion"
+                                disabled>
+
+                                <option value="">
+
+                                    Seleccionar cliente
+
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="asg-client-preview">
+
+                            <div class="asg-preview-icon">
+
+                                <span data-icon="user"></span>
+
+                            </div>
+
+                            <div>
+
+                                <strong id="nombreClienteAsignacion">
+
+                                    Ningún cliente seleccionado
+
+                                </strong>
+
+                                <small id="asesorActualCliente">
+
+                                    Asesor actual: —
+
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- SELECCIÓN MASIVA -->
+
+                    <section
+                        id="seccionAsignacionMasiva"
+                        class="asg-form-section"
+                        hidden>
+
+                        <h3>
+
+                            <span data-icon="users"></span>
+
+                            Seleccionar clientes
+
+                        </h3>
+
+                        <div class="asg-search">
+
+                            <span data-icon="search"></span>
+
+                            <input
+                                type="search"
+                                id="buscarClientesMasivos"
+                                placeholder="Buscar clientes..."
+                                aria-label="Buscar clientes para asignación masiva"
+                                disabled>
+
+                        </div>
+
+                        <div
+                            id="listaClientesMasivos"
+                            class="asg-client-list">
+
+                            <div class="asg-empty-small">
+
+                                <span data-icon="users"></span>
+
+                                <strong>
+
+                                    Clientes disponibles
+
+                                </strong>
+
+                                <small>
+
+                                    Datos pendientes de conexión.
+
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                        <div class="asg-selection-summary">
+
+                            <strong id="contadorClientesMasivos">
+
+                                0 clientes seleccionados
+
+                            </strong>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- ASESOR RESPONSABLE -->
+
+                    <section class="asg-form-section">
+
+                        <h3>
+
+                            <span data-icon="contact"></span>
+
+                            Asesor responsable
+
+                        </h3>
+
+                        <div class="asg-field">
+
+                            <label for="asesorNuevaAsignacion">
+
+                                Seleccionar asesor *
+
+                            </label>
+
+                            <select
+                                id="asesorNuevaAsignacion"
+                                disabled>
+
+                                <option value="">
+
+                                    Seleccionar asesor
+
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- CARGA DEL ASESOR -->
+
+                        <div class="asg-workload-preview">
+
+                            <header>
+
+                                <span data-icon="chart"></span>
+
+                                <strong>
+
+                                    Carga comercial del asesor
+
+                                </strong>
+
+                            </header>
+
+                            <div class="asg-workload-grid">
+
+                                <div>
+
+                                    <span>Total clientes</span>
+
+                                    <strong id="cargaTotalAsesor">
+
+                                        —
+
+                                    </strong>
+
+                                </div>
+
+                                <div>
+
+                                    <span>Activos</span>
+
+                                    <strong
+                                        id="cargaActivosAsesor"
+                                        class="asg-text-success">
+
+                                        —
+
+                                    </strong>
+
+                                </div>
+
+                                <div>
+
+                                    <span>Inactivos</span>
+
+                                    <strong
+                                        id="cargaInactivosAsesor"
+                                        class="asg-text-danger">
+
+                                        —
+
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- OBSERVACIONES -->
+
+                    <section class="asg-form-section">
+
+                        <h3>
+
+                            <span data-icon="file-text"></span>
+
+                            Información adicional
+
+                        </h3>
+
+                        <div class="asg-field">
+
+                            <label for="observacionAsignacion">
+
+                                Observaciones
+
+                            </label>
+
+                            <textarea
+                                id="observacionAsignacion"
+                                name="observacion"
+                                rows="4"
+                                maxlength="500"
+                                placeholder="Ingrese una observación sobre la asignación..."></textarea>
+
+                            <div class="asg-field-footer">
+
+                                <small>
+
+                                    La observación formará
+                                    parte del historial.
+
+                                </small>
+
+                                <small id="contadorObservacionAsignacion">
+
+                                    0 / 500
+
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- CONFIRMACIÓN -->
+
+                    <label class="asg-confirm-checkbox">
+
+                        <input
+                            type="checkbox"
+                            id="confirmarAsignacion"
+                            required>
+
+                        <span>
+
+                            Confirmo que he revisado
+                            los clientes y el asesor
+                            responsable de la asignación.
+
+                        </span>
+
+                    </label>
+
+                    <div
+                        id="errorAsignacion"
+                        class="asg-error"
+                        role="alert"
+                        hidden>
+
+                    </div>
+
+                </div>
+
+
+                <footer class="asg-modal-footer">
+
+                    <button
+                        type="button"
+                        id="cancelarAsignacion"
+                        class="asg-btn asg-btn-secondary">
+
+                        Cancelar
+
+                    </button>
+
+                    <button
+                        type="submit"
+                        id="guardarAsignacion"
+                        class="asg-btn asg-btn-primary"
+                        disabled>
+
+                        <span data-icon="user-check"></span>
+
+                        Confirmar asignación
+
+                    </button>
+
+                </footer>
+
+            </form>
+
+        </section>
+
+    </div>
+
+
+    <!-- =============================================
+         10. MODAL REASIGNACIÓN
+    ============================================== -->
+
+    <div
+        id="modalReasignacion"
+        class="asg-modal-overlay"
+        hidden>
+
+        <section
+            class="asg-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="tituloReasignacion">
+
+            <header class="asg-modal-header">
+
+                <div>
+
+                    <span class="asg-eyebrow">
+
+                        TRANSFERENCIA COMERCIAL
+
+                    </span>
+
+                    <h2 id="tituloReasignacion">
+
+                        Reasignar cliente
+
+                    </h2>
+
+                    <p>
+
+                        Transfiere la responsabilidad
+                        comercial a otro asesor.
+
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="cerrarModalReasignacion"
+                    class="asg-close"
+                    aria-label="Cerrar ventana">
+
+                    <span data-icon="close"></span>
+
+                </button>
+
+            </header>
+
+            <form id="formReasignacion" method="post">
+
+                <div class="asg-modal-body">
+
+                    <div class="asg-transfer-icon">
+
+                        <span data-icon="arrow-left-right"></span>
+
+                    </div>
+
+                    <div class="asg-client-summary">
+
+                        <div class="asg-summary-row">
+
+                            <span>Cliente</span>
+
+                            <strong id="clienteReasignacionNombre">
+
+                                —
+
+                            </strong>
+
+                        </div>
+
+                        <div class="asg-summary-row">
+
+                            <span>Identificación</span>
+
+                            <strong id="clienteReasignacionIdentificacion">
+
+                                —
+
+                            </strong>
+
+                        </div>
+
+                        <div class="asg-summary-row">
+
+                            <span>Empresa</span>
+
+                            <strong id="empresaReasignacion">
+
+                                —
+
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TRANSFERENCIA -->
+
+                    <div class="asg-transfer">
+
+                        <div class="asg-transfer-card">
+
+                            <span>Asesor actual</span>
+
+                            <div class="asg-transfer-avatar">
+
+                                <span data-icon="user"></span>
+
+                            </div>
+
+                            <strong id="asesorAnteriorReasignacion">
+
+                                —
+
+                            </strong>
+
+                        </div>
+
+                        <div class="asg-transfer-arrow">
+
+                            <span data-icon="arrow-right"></span>
+
+                        </div>
+
+                        <div class="asg-transfer-card">
+
+                            <span>Nuevo asesor</span>
+
+                            <div class="asg-transfer-avatar">
+
+                                <span data-icon="user-check"></span>
+
+                            </div>
+
+                            <strong id="asesorNuevoReasignacion">
+
+                                Por seleccionar
+
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="asg-field">
+
+                        <label for="nuevoAsesorReasignacion">
+
+                            Nuevo asesor responsable *
+
+                        </label>
+
+                        <select
+                            id="nuevoAsesorReasignacion"
+                            disabled>
+
+                            <option value="">
+
+                                Seleccionar asesor
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="asg-field">
+
+                        <label for="motivoReasignacion">
+
+                            Motivo de la reasignación *
+
+                        </label>
+
+                        <textarea
+                            id="motivoReasignacion"
+                            name="motivo"
+                            rows="4"
+                            minlength="5"
+                            maxlength="500"
+                            placeholder="Describe el motivo de la transferencia..."
+                            required></textarea>
+
+                        <div class="asg-field-footer">
+
+                            <small>
+
+                                El motivo quedará registrado
+                                en el historial.
+
+                            </small>
+
+                            <small id="contadorMotivoReasignacion">
+
+                                0 / 500
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="asg-info-banner">
+
+                        <div class="asg-info-icon">
+
+                            <span data-icon="info"></span>
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+
+                                Conservación del historial
+
+                            </strong>
+
+                            <p>
+
+                                Los seguimientos anteriores
+                                no serán eliminados ni
+                                modificados por la reasignación.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <label class="asg-confirm-checkbox">
+
+                        <input
+                            type="checkbox"
+                            id="confirmarReasignacion"
+                            required>
+
+                        <span>
+
+                            Confirmo la transferencia
+                            comercial del cliente.
+
+                        </span>
+
+                    </label>
+
+
+                    <div
+                        id="errorReasignacion"
+                        class="asg-error"
+                        role="alert"
+                        hidden>
+
+                    </div>
+
+                </div>
+
+                <footer class="asg-modal-footer">
+
+                    <button
+                        type="button"
+                        id="cancelarReasignacion"
+                        class="asg-btn asg-btn-secondary">
+
+                        Cancelar
+
+                    </button>
+
+                    <button
+                        type="submit"
+                        id="guardarReasignacion"
+                        class="asg-btn asg-btn-primary"
+                        disabled>
+
+                        <span data-icon="arrow-left-right"></span>
+
+                        Confirmar reasignación
+
+                    </button>
+
+                </footer>
+
+            </form>
+
+        </section>
+
+    </div>
+
+
+    <!-- =============================================
+         11. MODAL CARGA COMERCIAL
+    ============================================== -->
+
+    <div
+        id="modalCargaComercial"
+        class="asg-modal-overlay"
+        hidden>
+
+        <section
+            class="asg-modal asg-modal-wide"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="tituloCargaComercial">
+
+            <header class="asg-modal-header">
+
+                <div>
+
+                    <span class="asg-eyebrow">
+
+                        DISTRIBUCIÓN DEL EQUIPO
+
+                    </span>
+
+                    <h2 id="tituloCargaComercial">
+
+                        Carga comercial por asesor
+
+                    </h2>
+
+                    <p>
+
+                        Consulta la distribución de
+                        clientes del equipo comercial.
+
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="cerrarCargaComercial"
+                    class="asg-close"
+                    aria-label="Cerrar ventana">
+
+                    <span data-icon="close"></span>
+
+                </button>
+
+            </header>
+
+            <div class="asg-modal-body">
+
+                <div class="asg-toolbar">
+
+                    <div class="asg-search">
+
+                        <span data-icon="search"></span>
+
+                        <input
+                            type="search"
+                            id="buscarAsesorCarga"
+                            placeholder="Buscar asesor..."
+                            aria-label="Buscar asesor"
+                            disabled>
+
+                    </div>
+
+                    <select
+                        id="ordenCargaComercial"
+                        aria-label="Ordenar carga comercial">
+
+                        <option value="mayor">
+
+                            Mayor carga comercial
+
+                        </option>
+
+                        <option value="menor">
+
+                            Menor carga comercial
+
+                        </option>
+
+                        <option value="nombre">
+
+                            Nombre del asesor
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="asg-table-wrapper">
+
+                    <table class="asg-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Asesor</th>
+
+                                <th>Estado</th>
+
+                                <th>Clientes activos</th>
+
+                                <th>Clientes inactivos</th>
+
+                                <th>Total clientes</th>
+
+                                <th>Distribución</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="tablaCargaComercial">
+
+                            <tr>
+
+                                <td colspan="6">
+
+                                    <div class="asg-empty">
+
+                                        <div class="asg-empty-icon">
+
+                                            <span data-icon="chart"></span>
+
+                                        </div>
+
+                                        <h3>
+
+                                            Distribución comercial
+
+                                        </h3>
+
+                                        <p>
+
+                                            La carga de cada asesor
+                                            se visualizará aquí.
+
+                                        </p>
+
+                                        <span class="asg-development">
+
+                                            Datos pendientes de conexión
+
+                                        </span>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <footer class="asg-modal-footer">
+
+                <button
+                    type="button"
+                    id="btnCerrarCargaComercial"
+                    class="asg-btn asg-btn-secondary">
+
+                    Cerrar
+
+                </button>
+
+            </footer>
+
+        </section>
+
+    </div>
+
+
+    <!-- =============================================
+         12. MODAL HISTORIAL DE ASIGNACIONES
+    ============================================== -->
+
+    <div
+        id="modalHistorialAsignaciones"
+        class="asg-modal-overlay"
+        hidden>
+
+        <section
+            class="asg-modal asg-modal-wide"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="tituloHistorialAsignaciones">
+
+            <header class="asg-modal-header">
+
+                <div>
+
+                    <span class="asg-eyebrow">
+
+                        TRAZABILIDAD COMERCIAL
+
+                    </span>
+
+                    <h2 id="tituloHistorialAsignaciones">
+
+                        Historial de asignaciones
+
+                    </h2>
+
+                    <p>
+
+                        Consulta los movimientos
+                        de distribución comercial.
+
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="cerrarHistorialAsignaciones"
+                    class="asg-close"
+                    aria-label="Cerrar historial">
+
+                    <span data-icon="close"></span>
+
+                </button>
+
+            </header>
+
+
+            <div class="asg-modal-body">
+
+                <div class="asg-history-filters">
+
+                    <div class="asg-field">
+
+                        <label for="asignacionFechaDesde">
+
+                            Fecha desde
+
+                        </label>
+
+                        <input
+                            type="date"
+                            id="asignacionFechaDesde">
+
+                    </div>
+
+                    <div class="asg-field">
+
+                        <label for="asignacionFechaHasta">
+
+                            Fecha hasta
+
+                        </label>
+
+                        <input
+                            type="date"
+                            id="asignacionFechaHasta">
+
+                    </div>
+
+                    <div class="asg-field">
+
+                        <label for="tipoMovimientoAsignacion">
+
+                            Tipo de movimiento
+
+                        </label>
+
+                        <select id="tipoMovimientoAsignacion">
+
+                            <option value="">
+
+                                Todos los movimientos
+
+                            </option>
+
+                            <option value="individual">
+
+                                Asignación individual
+
+                            </option>
+
+                            <option value="masiva">
+
+                                Asignación masiva
+
+                            </option>
+
+                            <option value="reasignacion">
+
+                                Reasignación
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        id="btnConsultarHistorialAsignacion"
+                        class="asg-btn asg-btn-primary"
+                        disabled>
+
+                        <span data-icon="search"></span>
+
+                        Consultar
+
+                    </button>
+
+                </div>
+
+
+                <div class="asg-table-wrapper">
+
+                    <table class="asg-table asg-history-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Fecha y hora</th>
+
+                                <th>Cliente</th>
+
+                                <th>Movimiento</th>
+
+                                <th>Asesor anterior</th>
+
+                                <th>Nuevo asesor</th>
+
+                                <th>Motivo / Observación</th>
+
+                                <th>Usuario responsable</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="tablaHistorialAsignaciones">
+
+                            <tr>
+
+                                <td colspan="7">
+
+                                    <div class="asg-empty">
+
+                                        <div class="asg-empty-icon">
+
+                                            <span data-icon="history"></span>
+
+                                        </div>
+
+                                        <h3>
+
+                                            Historial comercial
+
+                                        </h3>
+
+                                        <p>
+
+                                            Las asignaciones y
+                                            reasignaciones realizadas
+                                            se visualizarán aquí.
+
+                                        </p>
+
+                                        <span class="asg-development">
+
+                                            Datos pendientes de conexión
+
+                                        </span>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <footer class="asg-modal-footer">
+
+                <button
+                    type="button"
+                    id="btnCerrarHistorialAsignaciones"
+                    class="asg-btn asg-btn-secondary">
+
+                    Cerrar historial
+
+                </button>
+
+            </footer>
+
+        </section>
+
+    </div>
+
+
+    <!-- =============================================
+         13. NOTIFICACIONES
+    ============================================== -->
+
+    <div
+        id="notificacionesAsignaciones"
+        class="asg-toast-container"
+        aria-live="polite">
+
+    </div>
+
+
+    <!-- =============================================
+         14. JAVASCRIPT
+    ============================================== -->
+
+    <script src="/js/accesos.js" defer></script>
+
+    <script src="/js/asignaciones.js" defer></script>
+
+</body>
+
+</html>

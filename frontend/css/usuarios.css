@@ -1,0 +1,1101 @@
+
+/* =====================================================
+   CRM EMPRESARIAL
+   MÓDULO DE GESTIÓN DE USUARIOS
+   ===================================================== */
+
+:root {
+    --usr-primary: #2563eb;
+    --usr-primary-hover: #1d4ed8;
+    --usr-text: #0f172a;
+    --usr-muted: #64748b;
+    --usr-border: #e2e8f0;
+    --usr-background: #f1f5f9;
+    --usr-success: #16a34a;
+    --usr-danger: #dc2626;
+    --usr-purple: #7c3aed;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--usr-background);
+    color: var(--usr-text);
+    font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* =====================================================
+   1. CONTENEDOR PRINCIPAL
+   ===================================================== */
+
+.usr-page {
+    width: 100%;
+    max-width: 1600px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 32px;
+}
+
+/* =====================================================
+   2. ENCABEZADO
+   ===================================================== */
+
+.usr-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+.usr-header-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.usr-back {
+    display: inline-flex;
+    align-items: center;
+    color: var(--usr-muted);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    margin-bottom: 24px;
+    transition: color .2s;
+}
+
+.usr-back:hover {
+    color: var(--usr-primary);
+}
+
+.usr-eyebrow {
+    color: var(--usr-primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+.usr-header h1 {
+    margin: 0 0 10px;
+    font-size: 30px;
+    font-weight: 750;
+    letter-spacing: -.8px;
+}
+
+.usr-header p {
+    margin: 0;
+    color: var(--usr-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* =====================================================
+   3. BOTONES
+   ===================================================== */
+
+.usr-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 11px 18px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .2s, box-shadow .2s,
+                transform .2s;
+}
+
+.usr-btn-primary {
+    color: #ffffff;
+    background: var(--usr-primary);
+    box-shadow: 0 4px 10px rgba(37, 99, 235, .15);
+}
+
+.usr-btn-primary:hover:not(:disabled) {
+    background: var(--usr-primary-hover);
+    transform: translateY(-1px);
+}
+
+.usr-btn-secondary {
+    background: #ffffff;
+    color: #475569;
+    border-color: var(--usr-border);
+}
+
+.usr-btn-secondary:hover:not(:disabled) {
+    background: #f8fafc;
+    border-color: #94a3b8;
+}
+
+.usr-btn:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+/* =====================================================
+   4. INDICADORES
+   ===================================================== */
+
+.usr-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.usr-stat {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 132px;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid var(--usr-border);
+    border-radius: 14px;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, .035);
+    transition: transform .2s, box-shadow .2s;
+}
+
+.usr-stat:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, .07);
+}
+
+.usr-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border-radius: 13px;
+}
+
+.usr-stat-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+.usr-stat-blue .usr-stat-icon {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.usr-stat-green .usr-stat-icon {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.usr-stat-red .usr-stat-icon {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.usr-stat-purple .usr-stat-icon {
+    background: #f3e8ff;
+    color: #7c3aed;
+}
+
+.usr-stat span {
+    display: block;
+    color: var(--usr-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.usr-stat strong {
+    display: block;
+    font-size: 29px;
+    font-weight: 750;
+    margin: 5px 0;
+}
+
+.usr-stat small {
+    display: block;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+/* =====================================================
+   5. PANEL PRINCIPAL
+   ===================================================== */
+
+.usr-panel {
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid var(--usr-border);
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, .035);
+}
+
+.usr-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 24px;
+}
+
+.usr-panel-header h2 {
+    margin: 0 0 6px;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.usr-panel-header p {
+    margin: 0;
+    color: var(--usr-muted);
+    font-size: 13px;
+}
+
+/* =====================================================
+   6. FILTROS Y BUSCADOR
+   ===================================================== */
+
+.usr-toolbar {
+    display: grid;
+    grid-template-columns: minmax(220px, 2fr)
+                           repeat(3, minmax(140px, 1fr));
+    gap: 12px;
+    padding: 0 24px 24px;
+}
+
+.usr-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 0 13px;
+    border: 1px solid var(--usr-border);
+    border-radius: 9px;
+    background: #ffffff;
+}
+
+.usr-search span {
+    display: flex;
+    color: #94a3b8;
+}
+
+.usr-search svg {
+    width: 18px;
+    height: 18px;
+}
+
+.usr-search input {
+    width: 100%;
+    min-width: 0;
+    height: 43px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--usr-text);
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.usr-search:focus-within {
+    border-color: var(--usr-primary);
+    box-shadow: 0 0 0 3px #dbeafe;
+}
+
+.usr-toolbar select {
+    width: 100%;
+    height: 45px;
+    padding: 0 12px;
+    border: 1px solid var(--usr-border);
+    border-radius: 9px;
+    background: #ffffff;
+    color: #475569;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* =====================================================
+   7. TABLA DE USUARIOS
+   ===================================================== */
+
+.usr-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.usr-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+}
+
+.usr-table thead {
+    background: #f8fafc;
+    border-top: 1px solid var(--usr-border);
+    border-bottom: 1px solid var(--usr-border);
+}
+
+.usr-table th {
+    padding: 15px 20px;
+    color: #64748b;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+    white-space: nowrap;
+}
+
+.usr-table td {
+    padding: 18px 20px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.usr-table tbody tr:hover {
+    background: #fafcff;
+}
+
+/* =====================================================
+   8. ESTADO VACÍO
+   ===================================================== */
+
+.usr-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 290px;
+    padding: 35px;
+    text-align: center;
+}
+
+.usr-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    margin-bottom: 18px;
+    background: #eff6ff;
+    color: var(--usr-primary);
+    border-radius: 20px;
+}
+
+.usr-empty-icon svg {
+    width: 34px;
+    height: 34px;
+}
+
+.usr-empty h3 {
+    margin: 0 0 10px;
+    font-size: 17px;
+}
+
+.usr-empty p {
+    max-width: 400px;
+    margin: 0;
+    color: var(--usr-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* =====================================================
+   9. PAGINACIÓN
+   ===================================================== */
+
+.usr-panel-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 24px;
+    border-top: 1px solid var(--usr-border);
+    color: var(--usr-muted);
+    font-size: 12px;
+}
+
+.usr-pagination {
+    display: flex;
+    gap: 6px;
+}
+
+.usr-pagination button {
+    padding: 8px 12px;
+    background: #ffffff;
+    border: 1px solid var(--usr-border);
+    border-radius: 7px;
+    color: #64748b;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.usr-pagination .usr-page-active {
+    background: var(--usr-primary);
+    border-color: var(--usr-primary);
+    color: #ffffff;
+}
+
+.usr-pagination button:disabled {
+    cursor: not-allowed;
+    opacity: .65;
+}
+
+/* =====================================================
+   10. USUARIOS Y AVATARES
+   ===================================================== */
+
+.usr-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.usr-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    background: #dbeafe;
+    color: #1d4ed8;
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.usr-user-info strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 13px;
+}
+
+.usr-user-info small {
+    color: var(--usr-muted);
+    font-size: 11px;
+}
+
+/* =====================================================
+   11. ROLES Y ESTADOS
+   ===================================================== */
+
+.usr-role,
+.usr-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.usr-role-admin {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.usr-role-supervisor {
+    background: #f3e8ff;
+    color: #7e22ce;
+}
+
+.usr-role-asesor {
+    background: #cffafe;
+    color: #0e7490;
+}
+
+.usr-status-active {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.usr-status-inactive {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.usr-status::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+/* =====================================================
+   12. ACCIONES DE TABLA
+   ===================================================== */
+
+.usr-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.usr-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--usr-border);
+    border-radius: 8px;
+    background: #ffffff;
+    color: #64748b;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.usr-action svg {
+    width: 17px;
+    height: 17px;
+}
+
+.usr-action-view:hover {
+    background: #f1f5f9;
+}
+
+.usr-action-edit {
+    color: #2563eb;
+}
+
+.usr-action-edit:hover {
+    background: #eff6ff;
+}
+
+.usr-action-password {
+    color: #ca8a04;
+}
+
+.usr-action-password:hover {
+    background: #fef9c3;
+}
+
+.usr-action-disable {
+    color: #dc2626;
+}
+
+.usr-action-disable:hover {
+    background: #fee2e2;
+}
+
+.usr-action-enable {
+    color: #16a34a;
+}
+
+.usr-action-enable:hover {
+    background: #dcfce7;
+}
+
+/* =====================================================
+   13. VENTANA MODAL
+   ===================================================== */
+
+.usr-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, .60);
+    backdrop-filter: blur(4px);
+}
+
+.usr-modal {
+    width: 100%;
+    max-width: 720px;
+    max-height: 92vh;
+    max-height: 92dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 25px 70px rgba(15, 23, 42, .25);
+    animation: usrModalEntrada .2s ease;
+}
+
+@keyframes usrModalEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.usr-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 25px 28px;
+    border-bottom: 1px solid var(--usr-border);
+}
+
+.usr-modal-header h2 {
+    margin: 0 0 7px;
+    font-size: 21px;
+    font-weight: 750;
+}
+
+.usr-modal-header p {
+    margin: 0;
+    color: var(--usr-muted);
+    font-size: 13px;
+}
+
+.usr-modal-close {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    background: #f1f5f9;
+    border: none;
+    border-radius: 9px;
+    color: #64748b;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.usr-modal-close:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+.usr-modal form {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+}
+
+.usr-modal-body {
+    overflow-y: auto;
+    padding: 26px 28px;
+}
+
+.usr-modal-body h3 {
+    margin: 0 0 16px;
+    font-size: 14px;
+    font-weight: 750;
+}
+
+/* =====================================================
+   14. FORMULARIO
+   ===================================================== */
+
+.usr-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.usr-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.usr-field-full {
+    grid-column: 1 / -1;
+}
+
+.usr-field label {
+    color: #334155;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.usr-field input,
+.usr-field select {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 13px;
+    border: 1px solid var(--usr-border);
+    border-radius: 9px;
+    background: #ffffff;
+    color: var(--usr-text);
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.usr-field input::placeholder {
+    color: #94a3b8;
+}
+
+.usr-field input:focus,
+.usr-field select:focus {
+    border-color: var(--usr-primary);
+    box-shadow: 0 0 0 3px #dbeafe;
+}
+
+.usr-field small {
+    color: var(--usr-muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.usr-form-section {
+    margin-top: 25px;
+    padding-top: 23px;
+    border-top: 1px solid var(--usr-border);
+}
+
+.usr-form-section p {
+    margin: -5px 0 15px;
+    color: var(--usr-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =====================================================
+   15. SELECCIÓN MULTIEMPRESA
+   ===================================================== */
+
+.usr-companies {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.usr-company {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 75px;
+    padding: 15px;
+    border: 1px solid var(--usr-border);
+    border-left: 4px solid #2563eb;
+    border-radius: 10px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: background .2s, box-shadow .2s;
+}
+
+.usr-company:hover {
+    background: #f8fafc;
+}
+
+.usr-company:has(input:checked) {
+    background: #eff6ff;
+    box-shadow: 0 0 0 1px #93c5fd;
+}
+
+.usr-company input {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    accent-color: var(--usr-primary);
+    cursor: pointer;
+}
+
+.usr-company strong {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 13px;
+}
+
+.usr-company small {
+    display: block;
+    color: var(--usr-muted);
+    font-size: 11px;
+}
+
+.usr-company-credit {
+    border-left-color: #2563eb;
+}
+
+.usr-company-health {
+    border-left-color: #16a34a;
+}
+
+.usr-company-cars {
+    border-left-color: #ea580c;
+}
+
+.usr-company-legal {
+    border-left-color: #7c3aed;
+}
+
+/* =====================================================
+   16. ESTADO DEL USUARIO
+   ===================================================== */
+
+.usr-switch-label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    background: #f8fafc;
+    border: 1px solid var(--usr-border);
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.usr-switch-label input {
+    appearance: none;
+    position: relative;
+    width: 44px;
+    height: 24px;
+    flex-shrink: 0;
+    margin: 0;
+    background: #cbd5e1;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.usr-switch-label input::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: transform .2s;
+}
+
+.usr-switch-label input:checked {
+    background: #16a34a;
+}
+
+.usr-switch-label input:checked::after {
+    transform: translateX(20px);
+}
+
+.usr-switch-label strong {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 13px;
+}
+
+.usr-switch-label small {
+    color: var(--usr-muted);
+    font-size: 11px;
+}
+
+/* =====================================================
+   17. PIE DEL MODAL
+   ===================================================== */
+
+.usr-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    padding: 19px 28px;
+    border-top: 1px solid var(--usr-border);
+    background: #ffffff;
+}
+
+/* =====================================================
+   18. ALERTAS Y NOTIFICACIONES
+   ===================================================== */
+
+.usr-alert {
+    margin-top: 18px;
+    padding: 13px 15px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    color: #b91c1c;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.usr-toast-container {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.usr-toast {
+    width: min(350px, calc(100vw - 50px));
+    padding: 17px;
+    background: #ffffff;
+    border: 1px solid var(--usr-border);
+    border-left: 4px solid #16a34a;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(15, 23, 42, .12);
+    font-size: 13px;
+}
+
+.usr-toast-error {
+    border-left-color: #dc2626;
+}
+
+/* =====================================================
+   19. PIE DE PÁGINA
+   ===================================================== */
+
+.usr-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 24px 0 0;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+/* =====================================================
+   20. ACCESIBILIDAD
+   ===================================================== */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--usr-primary);
+    outline-offset: 3px;
+}
+
+/* =====================================================
+   21. DISEÑO RESPONSIVE
+   ===================================================== */
+
+@media (max-width: 1200px) {
+
+    .usr-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .usr-toolbar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .usr-page {
+        padding: 20px;
+    }
+
+    .usr-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .usr-header h1 {
+        font-size: 25px;
+    }
+
+    .usr-stats {
+        gap: 12px;
+    }
+
+    .usr-stat {
+        padding: 15px;
+        gap: 10px;
+    }
+
+    .usr-stat-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .usr-stat strong {
+        font-size: 24px;
+    }
+
+    .usr-panel-header,
+    .usr-panel-footer {
+        flex-wrap: wrap;
+        padding: 18px;
+    }
+
+    .usr-toolbar {
+        padding: 0 18px 18px;
+    }
+
+    .usr-modal-header,
+    .usr-modal-body,
+    .usr-modal-footer {
+        padding: 20px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .usr-page {
+        padding: 15px;
+    }
+
+    .usr-stats,
+    .usr-toolbar,
+    .usr-form-grid,
+    .usr-companies {
+        grid-template-columns: 1fr;
+    }
+
+    .usr-stat {
+        min-height: 105px;
+    }
+
+    .usr-modal-overlay {
+        padding: 10px;
+    }
+
+    .usr-modal {
+        max-height: 96vh;
+        max-height: 96dvh;
+    }
+
+    .usr-modal-footer {
+        flex-wrap: wrap;
+    }
+
+    .usr-modal-footer .usr-btn {
+        flex: 1;
+    }
+
+    .usr-footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
