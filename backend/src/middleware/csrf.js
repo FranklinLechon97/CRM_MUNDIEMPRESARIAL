@@ -2,10 +2,16 @@
 
 // ==========================================
 // CRM MUNDIEMPRESARIAL
-// PROTECCIÓN CSRF MEDIANTE VALIDACIÓN DE ORIGEN
+// PROTECCION CSRF MULTIPLES ORIGENES
 // ==========================================
 
 function crearProteccionCSRF(origenPermitido) {
+
+    const origenesPermitidos = new Set(
+        Array.isArray(origenPermitido)
+            ? origenPermitido
+            : [origenPermitido]
+    );
 
     const metodosProtegidos = new Set([
         "POST",
@@ -24,7 +30,7 @@ function crearProteccionCSRF(origenPermitido) {
 
         // VALIDAR ORIGEN DE LA SOLICITUD
 
-        if (!origen || origen !== origenPermitido) {
+        if (!origen || !origenesPermitidos.has(origen)) {
 
             return res.status(403).json({
                 error: "Solicitud bloqueada por seguridad CSRF."

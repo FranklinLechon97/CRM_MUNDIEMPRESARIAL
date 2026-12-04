@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Automatizaciones | CRM MUNDIEMPRESARIAL</title>
+
+    <link rel="stylesheet" href="/css/automatizaciones.css">
+
+    <script src="/js/automatizaciones.js" defer></script>
+
+</head>
+
+<body>
+
+<main class="automatizaciones-container">
+
+    <!-- =========================================
+         ENCABEZADO
+    ========================================== -->
+
+    <header class="modulo-header">
+
+        <div>
+
+            <span class="modulo-etiqueta">
+                INTELIGENCIA COMERCIAL
+            </span>
+
+            <h1>Automatizaciones</h1>
+
+            <p>
+                Configura procesos automáticos y optimiza
+                la gestión de tu equipo comercial.
+            </p>
+
+        </div>
+
+        <button type="button"
+                class="btn btn-primary"
+                id="btnNuevaAutomatizacion">
+
+            + Nueva automatización
+
+        </button>
+
+    </header>
+
+
+    <!-- =========================================
+         ENTORNO MULTIEMPRESA
+    ========================================== -->
+
+    <section class="empresa-banner">
+
+        <div>
+
+            <span>ESPACIO DE TRABAJO EMPRESARIAL</span>
+
+            <h3 id="nombreEmpresa">
+                Automatizaciones — Vista previa
+            </h3>
+
+            <p id="descripcionEmpresa">
+                Configuración independiente por empresa.
+            </p>
+
+        </div>
+
+        <span class="empresa-badge" id="modoModulo">
+            MODO DEMOSTRACIÓN
+        </span>
+
+    </section>
+
+
+    <!-- =========================================
+         INDICADORES
+    ========================================== -->
+
+    <section class="metricas-grid">
+
+        <article class="metrica-card">
+
+            <span>Total de automatizaciones</span>
+
+            <strong id="totalAutomatizaciones">0</strong>
+
+            <small>Reglas configuradas</small>
+
+        </article>
+
+        <article class="metrica-card activas">
+
+            <span>Activas</span>
+
+            <strong id="totalActivas">0</strong>
+
+            <small>Reglas habilitadas</small>
+
+        </article>
+
+        <article class="metrica-card inactivas">
+
+            <span>Inactivas</span>
+
+            <strong id="totalInactivas">0</strong>
+
+            <small>Reglas deshabilitadas</small>
+
+        </article>
+
+        <article class="metrica-card exitosas">
+
+            <span>Ejecuciones exitosas</span>
+
+            <strong id="totalExitosas">0</strong>
+
+            <small>Procesos completados</small>
+
+        </article>
+
+        <article class="metrica-card fallidas">
+
+            <span>Ejecuciones fallidas</span>
+
+            <strong id="totalFallidas">0</strong>
+
+            <small>Procesos con errores</small>
+
+        </article>
+
+    </section>
+
+
+    <!-- =========================================
+         RENDIMIENTO
+    ========================================== -->
+
+    <section class="panel rendimiento-panel">
+
+        <div class="rendimiento-info">
+
+            <div>
+
+                <h2>Rendimiento de automatizaciones</h2>
+
+                <p>
+                    Porcentaje de ejecuciones exitosas.
+                </p>
+
+            </div>
+
+            <strong id="porcentajeExito">0%</strong>
+
+        </div>
+
+        <div class="barra-progreso">
+
+            <div class="barra-progreso-valor"
+                 id="barraExito"
+                 role="progressbar"
+                 aria-label="Ejecuciones exitosas"
+                 aria-valuemin="0"
+                 aria-valuemax="100"
+                 aria-valuenow="0">
+            </div>
+
+        </div>
+
+        <small id="detalleRendimiento">
+            No existen ejecuciones registradas.
+        </small>
+
+    </section>
+
+
+    <!-- =========================================
+         PLANTILLAS PREDEFINIDAS
+    ========================================== -->
+
+    <section class="panel plantillas-panel">
+
+        <div class="panel-header">
+
+            <div>
+
+                <h2>Automatizaciones recomendadas</h2>
+
+                <p>
+                    Utiliza una plantilla para configurar
+                    rápidamente tus procesos comerciales.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="plantillas-grid">
+
+            <!-- PLANTILLA 1 -->
+
+            <article class="plantilla-card">
+
+                <div class="plantilla-icono azul">
+                    01
+                </div>
+
+                <span class="plantilla-categoria">
+                    CLIENTES
+                </span>
+
+                <h3>Asignación automática</h3>
+
+                <p>
+                    Asigna un asesor cuando se registra
+                    un cliente sin responsable comercial.
+                </p>
+
+                <button type="button"
+                        class="btn btn-outline"
+                        data-plantilla="asignacion_cliente">
+
+                    Usar plantilla
+
+                </button>
+
+            </article>
+
+
+            <!-- PLANTILLA 2 -->
+
+            <article class="plantilla-card">
+
+                <div class="plantilla-icono verde">
+                    02
+                </div>
+
+                <span class="plantilla-categoria">
+                    SEGUIMIENTOS
+                </span>
+
+                <h3>Seguimiento de clientes</h3>
+
+                <p>
+                    Genera un recordatorio cuando un
+                    cliente requiere seguimiento comercial.
+                </p>
+
+                <button type="button"
+                        class="btn btn-outline"
+                        data-plantilla="seguimiento_cliente">
+
+                    Usar plantilla
+
+                </button>
+
+            </article>
+
+
+            <!-- PLANTILLA 3 -->
+
+            <article class="plantilla-card">
+
+                <div class="plantilla-icono naranja">
+                    03
+                </div>
+
+                <span class="plantilla-categoria">
+                    TAREAS
+                </span>
+
+                <h3>Alerta de tareas vencidas</h3>
+
+                <p>
+                    Notifica al responsable cuando una
+                    tarea supera su fecha de vencimiento.
+                </p>
+
+                <button type="button"
+                        class="btn btn-outline"
+                        data-plantilla="tarea_vencida">
+
+                    Usar plantilla
+
+                </button>
+
+            </article>
+
+
+            <!-- PLANTILLA 4 -->
+
+            <article class="plantilla-card">
+
+                <div class="plantilla-icono morado">
+                    04
+                </div>
+
+                <span class="plantilla-categoria">
+                    CHATAPP
+                </span>
+
+                <h3>Conversaciones pendientes</h3>
+
+                <p>
+                    Genera una alerta cuando una conversación
+                    permanece sin respuesta.
+                </p>
+
+                <button type="button"
+                        class="btn btn-outline"
+                        data-plantilla="chat_pendiente">
+
+                    Usar plantilla
+
+                </button>
+
+            </article>
+
+
+            <!-- PLANTILLA 5 -->
+
+            <article class="plantilla-card">
+
+                <div class="plantilla-icono celeste">
+                    05
+                </div>
+
+                <span class="plantilla-categoria">
+                    CALENDARIO
+                </span>
+
+                <h3>Recordatorio de actividades</h3>
+
+                <p>
+                    Notifica al responsable antes de una
+                    reunión o actividad programada.
+                </p>
+
+                <button type="button"
+                        class="btn btn-outline"
+                        data-plantilla="recordatorio_actividad">
+
+                    Usar plantilla
+
+                </button>
+
+            </article>
+
+
+            <!-- PLANTILLA 6 -->
+
+            <article class="plantilla-card">
+
+                <div class="plantilla-icono rojo">
+                    06
+                </div>
+
+                <span class="plantilla-categoria">
+                    SUPERVISIÓN
+                </span>
+
+                <h3>Clientes sin seguimiento</h3>
+
+                <p>
+                    Alerta al supervisor cuando un cliente
+                    permanece sin gestión comercial.
+                </p>
+
+                <button type="button"
+                        class="btn btn-outline"
+                        data-plantilla="cliente_sin_gestion">
+
+                    Usar plantilla
+
+                </button>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         NAVEGACIÓN INTERNA
+    ========================================== -->
+
+    <nav class="modulo-tabs"
+         aria-label="Secciones de automatizaciones">
+
+        <button type="button"
+                class="tab-btn active"
+                data-tab="reglas"
+                aria-pressed="true">
+
+            Mis automatizaciones
+
+        </button>
+
+        <button type="button"
+                class="tab-btn"
+                data-tab="historial"
+                aria-pressed="false">
+
+            Historial de ejecuciones
+
+        </button>
+
+    </nav>
+
+
+    <!-- =========================================
+         VISTA DE REGLAS
+    ========================================== -->
+
+    <section id="vistaReglas">
+
+        <!-- FILTROS -->
+
+        <section class="panel filtros-panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2>Filtros de búsqueda</h2>
+
+                    <p>
+                        Consulta las automatizaciones configuradas.
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        class="btn btn-secondary"
+                        id="btnLimpiarFiltros">
+
+                    Limpiar filtros
+
+                </button>
+
+            </div>
+
+            <div class="filtros-grid">
+
+                <div class="campo">
+
+                    <label for="filtroBusqueda">
+                        Buscar automatización
+                    </label>
+
+                    <input type="search"
+                           id="filtroBusqueda"
+                           placeholder="Nombre o descripción">
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="filtroModulo">
+                        Módulo
+                    </label>
+
+                    <select id="filtroModulo">
+
+                        <option value="">Todos</option>
+                        <option value="clientes">Clientes</option>
+                        <option value="seguimientos">Seguimientos</option>
+                        <option value="tareas">Tareas</option>
+                        <option value="chatapp">CHATAPP</option>
+                        <option value="calendario">Calendario</option>
+
+                    </select>
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="filtroEstado">
+                        Estado
+                    </label>
+
+                    <select id="filtroEstado">
+
+                        <option value="">Todos</option>
+                        <option value="activa">Activa</option>
+                        <option value="inactiva">Inactiva</option>
+
+                    </select>
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="filtroEvento">
+                        Evento
+                    </label>
+
+                    <select id="filtroEvento">
+
+                        <option value="">Todos</option>
+
+                        <option value="cliente_creado">
+                            Cliente registrado
+                        </option>
+
+                        <option value="cliente_actualizado">
+                            Cliente actualizado
+                        </option>
+
+                        <option value="cliente_sin_gestion">
+                            Cliente sin gestión
+                        </option>
+
+                        <option value="seguimiento_pendiente">
+                            Seguimiento pendiente
+                        </option>
+
+                        <option value="tarea_vencida">
+                            Tarea vencida
+                        </option>
+
+                        <option value="tarea_completada">
+                            Tarea completada
+                        </option>
+
+                        <option value="mensaje_recibido">
+                            Mensaje recibido
+                        </option>
+
+                        <option value="chat_sin_respuesta">
+                            Conversación sin respuesta
+                        </option>
+
+                        <option value="actividad_proxima">
+                            Actividad próxima
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- LISTADO DE AUTOMATIZACIONES -->
+
+        <section class="panel listado-panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2>Automatizaciones configuradas</h2>
+
+                    <p>
+                        Administra las reglas de la empresa.
+                    </p>
+
+                </div>
+
+                <span class="contador" id="contadorRegistros">
+                    0 registros
+                </span>
+
+            </div>
+
+            <div class="tabla-responsive">
+
+                <table class="tabla-automatizaciones">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Automatización</th>
+                            <th>Módulo</th>
+                            <th>Evento</th>
+                            <th>Acciones</th>
+                            <th>Estado</th>
+                            <th>Ejecuciones</th>
+                            <th>Última ejecución</th>
+                            <th>Gestión</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="tablaAutomatizaciones">
+
+                        <tr>
+
+                            <td colspan="8" class="tabla-vacia">
+
+                                No existen automatizaciones registradas.
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </section>
+
+
+    <!-- =========================================
+         HISTORIAL DE EJECUCIONES
+    ========================================== -->
+
+    <section id="vistaHistorial" hidden>
+
+        <section class="panel filtros-panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2>Consultar ejecuciones</h2>
+
+                    <p>
+                        Revisa los resultados de cada proceso.
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        class="btn btn-secondary"
+                        id="btnLimpiarHistorial">
+
+                    Limpiar filtros
+
+                </button>
+
+            </div>
+
+            <div class="filtros-grid">
+
+                <div class="campo">
+
+                    <label for="historialBusqueda">
+                        Automatización
+                    </label>
+
+                    <input type="search"
+                           id="historialBusqueda"
+                           placeholder="Buscar por nombre">
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="historialResultado">
+                        Resultado
+                    </label>
+
+                    <select id="historialResultado">
+
+                        <option value="">Todos</option>
+                        <option value="exitosa">Exitosa</option>
+                        <option value="fallida">Fallida</option>
+                        <option value="omitida">Omitida</option>
+
+                    </select>
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="historialDesde">
+                        Desde
+                    </label>
+
+                    <input type="date" id="historialDesde">
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="historialHasta">
+                        Hasta
+                    </label>
+
+                    <input type="date" id="historialHasta">
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="panel listado-panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2>Historial de ejecuciones</h2>
+
+                    <p>
+                        Registro de resultados y eventos procesados.
+                    </p>
+
+                </div>
+
+                <span class="contador" id="contadorHistorial">
+                    0 registros
+                </span>
+
+            </div>
+
+            <div class="tabla-responsive">
+
+                <table class="tabla-automatizaciones">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Fecha y hora</th>
+                            <th>Automatización</th>
+                            <th>Evento</th>
+                            <th>Resultado</th>
+                            <th>Detalle</th>
+                            <th>Gestión</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="tablaHistorial">
+
+                        <tr>
+
+                            <td colspan="6" class="tabla-vacia">
+
+                                No existen ejecuciones registradas.
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </section>
+
+
+    <!-- =========================================
+         RESUMEN INFERIOR
+    ========================================== -->
+
+    <section class="resumen-grid">
+
+        <article class="panel resumen-panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2>Actividad reciente</h2>
+
+                    <p>
+                        Últimos movimientos registrados.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div id="actividadReciente">
+
+                <div class="estado-vacio">
+
+                    <h4>Sin actividad reciente</h4>
+
+                    <p>
+                        Los movimientos aparecerán aquí.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <article class="panel resumen-panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2>Estado del motor de automatización</h2>
+
+                    <p>
+                        Información del entorno de ejecución.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="motor-estado">
+
+                <span class="motor-indicador"></span>
+
+                <div>
+
+                    <strong id="estadoMotor">
+                        Modo demostración
+                    </strong>
+
+                    <p id="detalleMotor">
+                        El motor de ejecución real todavía
+                        no está conectado.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="motor-detalle">
+
+                <span>Ejecución automática</span>
+
+                <strong id="estadoEjecucion">
+                    No habilitada
+                </strong>
+
+            </div>
+
+            <div class="motor-detalle">
+
+                <span>Última ejecución</span>
+
+                <strong id="ultimaEjecucion">
+                    Sin registros
+                </strong>
+
+            </div>
+
+        </article>
+
+    </section>
+
+</main>
+
+
+<!-- =============================================
+     MODAL CREAR / EDITAR AUTOMATIZACIÓN
+============================================== -->
+
+<dialog id="modalAutomatizacion"
+        class="modal modal-amplio"
+        aria-labelledby="tituloModal">
+
+    <div class="modal-contenido">
+
+        <header class="modal-header">
+
+            <div>
+
+                <h2 id="tituloModal">
+                    Nueva automatización
+                </h2>
+
+                <p>
+                    Configura el evento, las condiciones
+                    y las acciones de la regla.
+                </p>
+
+            </div>
+
+            <button type="button"
+                    class="btn-cerrar"
+                    id="btnCerrarModal"
+                    aria-label="Cerrar">
+
+                &times;
+
+            </button>
+
+        </header>
+
+
+        <form id="formAutomatizacion">
+
+            <div class="modal-body">
+
+                <input type="hidden"
+                       id="automatizacionId">
+
+
+                <!-- INFORMACIÓN GENERAL -->
+
+                <section class="configuracion-seccion">
+
+                    <div class="seccion-titulo">
+
+                        <span class="paso-numero">01</span>
+
+                        <div>
+
+                            <h3>Información general</h3>
+
+                            <p>Identifica la automatización.</p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="campo campo-completo">
+
+                            <label for="automatizacionNombre">
+                                Nombre de la automatización *
+                            </label>
+
+                            <input type="text"
+                                   id="automatizacionNombre"
+                                   maxlength="150"
+                                   placeholder="Ej. Asignar nuevos clientes"
+                                   required>
+
+                        </div>
+
+                        <div class="campo">
+
+                            <label for="automatizacionModulo">
+                                Módulo *
+                            </label>
+
+                            <select id="automatizacionModulo" required>
+
+                                <option value="">
+                                    Seleccionar módulo
+                                </option>
+
+                                <option value="clientes">
+                                    Clientes
+                                </option>
+
+                                <option value="seguimientos">
+                                    Seguimientos
+                                </option>
+
+                                <option value="tareas">
+                                    Tareas
+                                </option>
+
+                                <option value="chatapp">
+                                    CHATAPP
+                                </option>
+
+                                <option value="calendario">
+                                    Calendario
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="campo">
+
+                            <label for="automatizacionEstado">
+                                Estado inicial
+                            </label>
+
+                            <select id="automatizacionEstado">
+
+                                <option value="inactiva" selected>
+                                    Inactiva
+                                </option>
+
+                                <option value="activa">
+                                    Activa
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="campo campo-completo">
+
+                            <label for="automatizacionDescripcion">
+                                Descripción
+                            </label>
+
+                            <textarea id="automatizacionDescripcion"
+                                      rows="3"
+                                      maxlength="1000"
+                                      placeholder="Describe el objetivo de la automatización."></textarea>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- EVENTO -->
+
+                <section class="configuracion-seccion">
+
+                    <div class="seccion-titulo">
+
+                        <span class="paso-numero">02</span>
+
+                        <div>
+
+                            <h3>Evento desencadenante</h3>
+
+                            <p>
+                                Define cuándo se iniciará la regla.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="bloque-evento">
+
+                        <div class="campo">
+
+                            <label for="automatizacionEvento">
+                                Seleccionar evento *
+                            </label>
+
+                            <select id="automatizacionEvento" required>
+
+                                <option value="">
+                                    Seleccionar evento
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="campo"
+                             id="campoTiempoEvento"
+                             hidden>
+
+                            <label for="tiempoEvento">
+                                Tiempo de espera
+                            </label>
+
+                            <input type="number"
+                                   id="tiempoEvento"
+                                   min="1"
+                                   max="43200"
+                                   value="30">
+
+                        </div>
+
+                        <div class="campo"
+                             id="campoUnidadEvento"
+                             hidden>
+
+                            <label for="unidadEvento">
+                                Unidad de tiempo
+                            </label>
+
+                            <select id="unidadEvento">
+
+                                <option value="minutos">
+                                    Minutos
+                                </option>
+
+                                <option value="horas">
+                                    Horas
+                                </option>
+
+                                <option value="dias">
+                                    Días
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- CONDICIONES -->
+
+                <section class="configuracion-seccion">
+
+                    <div class="seccion-titulo">
+
+                        <span class="paso-numero">03</span>
+
+                        <div>
+
+                            <h3>Condiciones</h3>
+
+                            <p>
+                                Define los criterios que deben cumplirse.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label for="operadorCondiciones">
+                            Evaluación de condiciones
+                        </label>
+
+                        <select id="operadorCondiciones">
+
+                            <option value="todas">
+                                Cumplir todas las condiciones (AND)
+                            </option>
+
+                            <option value="cualquiera">
+                                Cumplir al menos una condición (OR)
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div id="listaCondiciones"
+                         class="lista-condiciones">
+
+                    </div>
+
+                    <button type="button"
+                            class="btn btn-outline"
+                            id="btnAgregarCondicion">
+
+                        + Agregar condición
+
+                    </button>
+
+                </section>
+
+
+                <!-- ACCIONES -->
+
+                <section class="configuracion-seccion">
+
+                    <div class="seccion-titulo">
+
+                        <span class="paso-numero">04</span>
+
+                        <div>
+
+                            <h3>Acciones automáticas</h3>
+
+                            <p>
+                                Configura las acciones que se
+                                realizarán cuando se cumpla la regla.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div id="listaAcciones"
+                         class="lista-acciones">
+
+                    </div>
+
+                    <button type="button"
+                            class="btn btn-outline"
+                            id="btnAgregarAccion">
+
+                        + Agregar acción
+
+                    </button>
+
+                </section>
+
+
+                <!-- CONFIGURACIÓN ADICIONAL -->
+
+                <section class="configuracion-seccion">
+
+                    <div class="seccion-titulo">
+
+                        <span class="paso-numero">05</span>
+
+                        <div>
+
+                            <h3>Configuración adicional</h3>
+
+                            <p>
+                                Controla el comportamiento de la regla.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="campo">
+
+                            <label for="automatizacionPrioridad">
+                                Prioridad de ejecución
+                            </label>
+
+                            <select id="automatizacionPrioridad">
+
+                                <option value="baja">Baja</option>
+
+                                <option value="media" selected>
+                                    Media
+                                </option>
+
+                                <option value="alta">Alta</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="campo">
+
+                            <label for="limiteEjecuciones">
+                                Límite diario de ejecuciones
+                            </label>
+
+                            <input type="number"
+                                   id="limiteEjecuciones"
+                                   min="1"
+                                   max="10000"
+                                   value="100"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+                    <div class="opciones-configuracion">
+
+                        <label class="opcion-check">
+
+                            <input type="checkbox"
+                                   id="evitarDuplicados"
+                                   checked>
+
+                            <span>
+
+                                <strong>Evitar ejecuciones duplicadas</strong>
+
+                                <small>
+                                    Impedir acciones repetidas sobre
+                                    el mismo evento.
+                                </small>
+
+                            </span>
+
+                        </label>
+
+                        <label class="opcion-check">
+
+                            <input type="checkbox"
+                                   id="notificarErrores"
+                                   checked>
+
+                            <span>
+
+                                <strong>Notificar errores</strong>
+
+                                <small>
+                                    Generar una alerta cuando falle
+                                    una ejecución.
+                                </small>
+
+                            </span>
+
+                        </label>
+
+                        <label class="opcion-check">
+
+                            <input type="checkbox"
+                                   id="detenerSiFalla"
+                                   checked>
+
+                            <span>
+
+                                <strong>Detener el proceso si falla una acción</strong>
+
+                                <small>
+                                    Evitar continuar con las acciones
+                                    siguientes cuando exista un error.
+                                </small>
+
+                            </span>
+
+                        </label>
+
+                    </div>
+
+                </section>
+
+
+                <!-- RESUMEN VISUAL -->
+
+                <section class="configuracion-seccion">
+
+                    <div class="seccion-titulo">
+
+                        <span class="paso-numero">06</span>
+
+                        <div>
+
+                            <h3>Vista previa del flujo</h3>
+
+                            <p>
+                                Revisa el comportamiento de la regla.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div id="flujoAutomatizacion"
+                         class="flujo-automatizacion">
+
+                        <div class="flujo-nodo evento">
+
+                            <span>EVENTO</span>
+
+                            <strong>Seleccionar evento</strong>
+
+                        </div>
+
+                        <div class="flujo-conector">
+                            &darr;
+                        </div>
+
+                        <div class="flujo-nodo condicion">
+
+                            <span>CONDICIONES</span>
+
+                            <strong>Sin condiciones configuradas</strong>
+
+                        </div>
+
+                        <div class="flujo-conector">
+                            &darr;
+                        </div>
+
+                        <div class="flujo-nodo accion">
+
+                            <span>ACCIONES</span>
+
+                            <strong>Agregar una acción</strong>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <div id="mensajeFormulario"
+                     class="mensaje-formulario"
+                     role="alert"
+                     hidden>
+
+                </div>
+
+            </div>
+
+
+            <!-- BOTONES -->
+
+            <footer class="modal-footer">
+
+                <button type="button"
+                        class="btn btn-secondary"
+                        id="btnCancelarAutomatizacion">
+
+                    Cancelar
+
+                </button>
+
+                <button type="submit"
+                        class="btn btn-primary"
+                        id="btnGuardarAutomatizacion">
+
+                    Guardar automatización
+
+                </button>
+
+            </footer>
+
+        </form>
+
+    </div>
+
+</dialog>
+
+
+<!-- =============================================
+     MODAL DETALLE
+============================================== -->
+
+<dialog id="modalDetalle"
+        class="modal"
+        aria-labelledby="tituloDetalle">
+
+    <div class="modal-contenido">
+
+        <header class="modal-header">
+
+            <div>
+
+                <h2 id="tituloDetalle">
+                    Detalle de automatización
+                </h2>
+
+                <p>
+                    Consulta la configuración de la regla.
+                </p>
+
+            </div>
+
+            <button type="button"
+                    class="btn-cerrar"
+                    id="btnCerrarDetalle"
+                    aria-label="Cerrar">
+
+                &times;
+
+            </button>
+
+        </header>
+
+        <div class="modal-body">
+
+            <div id="contenidoDetalle"
+                 class="detalle-grid">
+
+            </div>
+
+            <section class="detalle-flujo">
+
+                <h3>Flujo configurado</h3>
+
+                <div id="flujoDetalle"
+                     class="flujo-automatizacion">
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <footer class="modal-footer">
+
+            <button type="button"
+                    class="btn btn-secondary"
+                    id="btnCerrarDetalleFooter">
+
+                Cerrar
+
+            </button>
+
+            <button type="button"
+                    class="btn btn-outline"
+                    id="btnEditarDetalle">
+
+                Editar
+
+            </button>
+
+            <button type="button"
+                    class="btn btn-primary"
+                    id="btnSimularDetalle">
+
+                Simular ejecución
+
+            </button>
+
+        </footer>
+
+    </div>
+
+</dialog>
+
+
+<!-- =============================================
+     MODAL SIMULACIÓN
+============================================== -->
+
+<dialog id="modalSimulacion"
+        class="modal"
+        aria-labelledby="tituloSimulacion">
+
+    <div class="modal-contenido">
+
+        <header class="modal-header">
+
+            <div>
+
+                <h2 id="tituloSimulacion">
+                    Simular automatización
+                </h2>
+
+                <p>
+                    Comprueba el flujo sin modificar datos reales.
+                </p>
+
+            </div>
+
+            <button type="button"
+                    class="btn-cerrar"
+                    id="btnCerrarSimulacion"
+                    aria-label="Cerrar">
+
+                &times;
+
+            </button>
+
+        </header>
+
+        <div class="modal-body">
+
+            <div class="aviso-demostracion">
+
+                Esta simulación no enviará mensajes,
+                no asignará clientes y no modificará PostgreSQL.
+
+            </div>
+
+            <div id="informacionSimulacion"></div>
+
+            <div class="campo">
+
+                <label for="resultadoSimulado">
+                    Escenario de prueba
+                </label>
+
+                <select id="resultadoSimulado">
+
+                    <option value="exitosa">
+                        Condiciones cumplidas
+                    </option>
+
+                    <option value="omitida">
+                        Condiciones no cumplidas
+                    </option>
+
+                    <option value="fallida">
+                        Error durante la ejecución
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div id="resultadoSimulacion"
+                 class="resultado-simulacion"
+                 aria-live="polite"
+                 hidden>
+
+            </div>
+
+        </div>
+
+        <footer class="modal-footer">
+
+            <button type="button"
+                    class="btn btn-secondary"
+                    id="btnCancelarSimulacion">
+
+                Cerrar
+
+            </button>
+
+            <button type="button"
+                    class="btn btn-primary"
+                    id="btnEjecutarSimulacion">
+
+                Ejecutar simulación
+
+            </button>
+
+        </footer>
+
+    </div>
+
+</dialog>
+
+
+<!-- =============================================
+     MODAL HISTORIAL
+============================================== -->
+
+<dialog id="modalHistorial"
+        class="modal"
+        aria-labelledby="tituloHistorial">
+
+    <div class="modal-contenido">
+
+        <header class="modal-header">
+
+            <div>
+
+                <h2 id="tituloHistorial">
+                    Detalle de ejecución
+                </h2>
+
+                <p>
+                    Información del resultado registrado.
+                </p>
+
+            </div>
+
+            <button type="button"
+                    class="btn-cerrar"
+                    id="btnCerrarHistorial"
+                    aria-label="Cerrar">
+
+                &times;
+
+            </button>
+
+        </header>
+
+        <div class="modal-body">
+
+            <div id="contenidoHistorial"
+                 class="detalle-grid">
+
+            </div>
+
+            <section class="historial-pasos">
+
+                <h3>Registro de acciones</h3>
+
+                <div id="pasosHistorial"></div>
+
+            </section>
+
+        </div>
+
+        <footer class="modal-footer">
+
+            <button type="button"
+                    class="btn btn-secondary"
+                    id="btnCerrarHistorialFooter">
+
+                Cerrar
+
+            </button>
+
+        </footer>
+
+    </div>
+
+</dialog>
+
+
+<!-- NOTIFICACIONES -->
+
+<div id="toastContainer"
+     class="toast-container"
+     aria-live="polite">
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,2705 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Configuración | CRM MUNDIEMPRESARIAL</title>
+
+    <link rel="stylesheet" href="/css/configuracion.css">
+
+    <script src="/js/configuracion.js" defer></script>
+
+</head>
+
+<body>
+
+<main class="configuracion-container">
+
+    <!-- ==============================================
+         ENCABEZADO PRINCIPAL
+         ============================================== -->
+
+    <header class="modulo-header">
+
+        <div class="header-info">
+
+            <span class="eyebrow">
+                ADMINISTRACIÓN DEL SISTEMA
+            </span>
+
+            <h1>Configuración</h1>
+
+            <p>
+                Administra los parámetros y preferencias
+                del CRM MUNDIEMPRESARIAL.
+            </p>
+
+        </div>
+
+        <div class="header-actions">
+
+            <button type="button"
+                    class="btn btn-secondary"
+                    id="btnRestablecer">
+                Restablecer cambios
+            </button>
+
+            <button type="button"
+                    class="btn btn-primary"
+                    id="btnGuardarConfiguracion">
+                Guardar vista previa
+            </button>
+
+        </div>
+
+    </header>
+
+    <!-- ==============================================
+         CONTEXTO MULTIEMPRESA
+         ============================================== -->
+
+    <section class="empresa-banner">
+
+        <div class="empresa-icono">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.7"
+                 aria-hidden="true">
+
+                <rect x="3" y="3"
+                      width="18" height="18" rx="4"/>
+
+                <circle cx="12" cy="12" r="3"/>
+
+                <path d="M12 5v4M12 15v4M5 12h4M15 12h4"/>
+
+            </svg>
+
+        </div>
+
+        <div class="empresa-informacion">
+
+            <span>ENTORNO DE CONFIGURACIÓN</span>
+
+            <h2 id="nombreEmpresa">
+                Configuración — Vista previa
+            </h2>
+
+            <p id="descripcionEmpresa">
+                Administración de parámetros corporativos
+                y empresariales.
+            </p>
+
+        </div>
+
+        <span class="modo-badge" id="modoModulo">
+            MODO DEMOSTRACIÓN
+        </span>
+
+    </section>
+
+    <!-- ==============================================
+         INDICADORES
+         ============================================== -->
+
+    <section class="metricas-grid">
+
+        <article class="metrica-card">
+
+            <div class="metrica-superior">
+                <span>Secciones</span>
+                <span class="metrica-icono azul">CF</span>
+            </div>
+
+            <strong id="totalSecciones">8</strong>
+
+            <small>Áreas de configuración</small>
+
+        </article>
+
+        <article class="metrica-card">
+
+            <div class="metrica-superior">
+                <span>Empresas</span>
+                <span class="metrica-icono morado">EM</span>
+            </div>
+
+            <strong id="totalEmpresas">—</strong>
+
+            <small>Empresas autorizadas</small>
+
+        </article>
+
+        <article class="metrica-card">
+
+            <div class="metrica-superior">
+                <span>Integraciones activas</span>
+                <span class="metrica-icono verde">IN</span>
+            </div>
+
+            <strong id="totalIntegraciones">—</strong>
+
+            <small>Servicios conectados</small>
+
+        </article>
+
+        <article class="metrica-card">
+
+            <div class="metrica-superior">
+                <span>Cambios pendientes</span>
+                <span class="metrica-icono naranja">CP</span>
+            </div>
+
+            <strong id="totalCambios">0</strong>
+
+            <small>Modificaciones de vista previa</small>
+
+        </article>
+
+    </section>
+
+    <!-- ==============================================
+         AVISO GENERAL
+         ============================================== -->
+
+    <div class="aviso-demostracion">
+
+        <strong>Entorno de demostración</strong>
+
+        <p>
+            Los cambios realizados en este módulo son temporales.
+            No modifican PostgreSQL, las políticas de seguridad,
+            las credenciales ni los servicios externos.
+        </p>
+
+    </div>
+
+    <!-- ==============================================
+         DISTRIBUCIÓN PRINCIPAL
+         ============================================== -->
+
+    <div class="configuracion-layout">
+
+        <!-- MENÚ INTERNO -->
+
+        <aside class="configuracion-sidebar">
+
+            <div class="sidebar-header">
+
+                <h2>Preferencias</h2>
+
+                <p>Configuración del CRM</p>
+
+            </div>
+
+            <nav class="configuracion-nav"
+                 aria-label="Secciones de configuración">
+
+                <button type="button"
+                        class="config-nav-btn active"
+                        data-seccion="general"
+                        aria-pressed="true">
+
+                    <span class="nav-icono">GE</span>
+
+                    <span>
+                        <strong>General</strong>
+                        <small>Preferencias básicas</small>
+                    </span>
+
+                </button>
+
+                <button type="button"
+                        class="config-nav-btn"
+                        data-seccion="personalizacion"
+                        aria-pressed="false">
+
+                    <span class="nav-icono">PE</span>
+
+                    <span>
+                        <strong>Personalización</strong>
+                        <small>Identidad visual</small>
+                    </span>
+
+                </button>
+
+                <button type="button"
+                        class="config-nav-btn"
+                        data-seccion="seguridad"
+                        aria-pressed="false">
+
+                    <span class="nav-icono">SE</span>
+
+                    <span>
+                        <strong>Seguridad</strong>
+                        <small>Acceso y sesiones</small>
+                    </span>
+
+                </button>
+
+                <button type="button"
+                        class="config-nav-btn"
+                        data-seccion="notificaciones"
+                        aria-pressed="false">
+
+                    <span class="nav-icono">NO</span>
+
+                    <span>
+                        <strong>Notificaciones</strong>
+                        <small>Alertas y recordatorios</small>
+                    </span>
+
+                </button>
+
+                <button type="button"
+                        class="config-nav-btn"
+                        data-seccion="comercial"
+                        aria-pressed="false">
+
+                    <span class="nav-icono">CO</span>
+
+                    <span>
+                        <strong>Parámetros comerciales</strong>
+                        <small>Catálogos y preferencias</small>
+                    </span>
+
+                </button>
+
+                <button type="button"
+                        class="config-nav-btn"
+                        data-seccion="integraciones"
+                        aria-pressed="false">
+
+                    <span class="nav-icono">IN</span>
+
+                    <span>
+                        <strong>Integraciones</strong>
+                        <small>Servicios externos</small>
+                    </span>
+
+                </button>
+
+                <button type="button"
+                        class="config-nav-btn"
+                        data-seccion="respaldos"
+                        aria-pressed="false">
+
+                    <span class="nav-icono">RE</span>
+
+                    <span>
+                        <strong>Respaldos</strong>
+                        <small>Copias de seguridad</small>
+                    </span>
+
+                </button>
+
+                <button type="button"
+                        class="config-nav-btn"
+                        data-seccion="sistema"
+                        aria-pressed="false">
+
+                    <span class="nav-icono">SI</span>
+
+                    <span>
+                        <strong>Información del sistema</strong>
+                        <small>Estado y diagnóstico</small>
+                    </span>
+
+                </button>
+
+            </nav>
+
+            <div class="sidebar-footer">
+
+                <strong>CRM MUNDIEMPRESARIAL</strong>
+
+                <small>Departamento de Sistemas</small>
+
+            </div>
+
+        </aside>
+
+        <!-- ==========================================
+             CONTENIDO DE CONFIGURACIÓN
+             ========================================== -->
+
+        <div class="configuracion-contenido">
+
+            <!-- ======================================
+                 SECCIÓN 1: CONFIGURACIÓN GENERAL
+                 ====================================== -->
+
+            <section class="config-panel"
+                     id="seccionGeneral"
+                     data-panel="general">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <span class="panel-etiqueta">
+                            PREFERENCIAS
+                        </span>
+
+                        <h2>Configuración general</h2>
+
+                        <p>
+                            Define los parámetros básicos
+                            del entorno empresarial.
+                        </p>
+
+                    </div>
+
+                    <span class="scope-badge">
+                        Corporativa / Empresa
+                    </span>
+
+                </div>
+
+                <div class="form-seccion">
+
+                    <h3>Información general</h3>
+
+                    <p class="seccion-descripcion">
+                        Datos de identificación y contacto.
+                    </p>
+
+                    <div class="form-grid">
+
+                        <div class="campo">
+
+                            <label for="nombreSistema">
+                                Nombre del sistema
+                            </label>
+
+                            <input type="text"
+                                   id="nombreSistema"
+                                   value="CRM MUNDIEMPRESARIAL"
+                                   maxlength="150"
+                                   data-config="general">
+
+                        </div>
+
+                        <div class="campo">
+
+                            <label for="nombreComercial">
+                                Nombre comercial
+                            </label>
+
+                            <input type="text"
+                                   id="nombreComercial"
+                                   placeholder="Nombre comercial"
+                                   maxlength="150"
+                                   data-config="general">
+
+                        </div>
+
+                        <div class="campo">
+
+                            <label for="correoContacto">
+                                Correo de contacto
+                            </label>
+
+                            <input type="email"
+                                   id="correoContacto"
+                                   placeholder="contacto@empresa.com"
+                                   maxlength="150"
+                                   data-config="general">
+
+                        </div>
+
+                        <div class="campo">
+
+                            <label for="telefonoContacto">
+                                Teléfono de contacto
+                            </label>
+
+                            <input type="tel"
+                                   id="telefonoContacto"
+                                   placeholder="Número de teléfono"
+                                   maxlength="30"
+                                   data-config="general">
+
+                        </div>
+
+                        <div class="campo campo-completo">
+
+                            <label for="direccionEmpresa">
+                                Dirección
+                            </label>
+
+                            <input type="text"
+                                   id="direccionEmpresa"
+                                   placeholder="Dirección empresarial"
+                                   maxlength="250"
+                                   data-config="general">
+
+                        </div>
+
+                        <div class="campo campo-completo">
+
+                            <label for="descripcionSistema">
+                                Descripción
+                            </label>
+
+                            <textarea id="descripcionSistema"
+                                      rows="3"
+                                      maxlength="500"
+                                      data-config="general"
+                                      placeholder="Descripción del entorno empresarial"></textarea>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="form-seccion">
+
+                    <h3>Configuración regional</h3>
+
+                    <p class="seccion-descripcion">
+                        Idioma, moneda y formatos de presentación.
+                    </p>
+
+                    <div class="form-grid">
+
+                        <div class="campo">
+
+                            <label for="idioma">Idioma</label>
+
+                            <select id="idioma"
+                                    data-config="general">
+
+                                <option value="es-EC">
+                                    Español — Ecuador
+                                </option>
+
+                                <option value="es">
+                                    Español
+                                </option>
+
+                                <option value="en">
+                                    Inglés
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="campo">
+
+                            <label for="moneda">Moneda</label>
+
+                            <select id="moneda"
+                                    data-config="general">
+
+                                <option value="USD">
+                                    USD — Dólar estadounidense
+                                </option>
+
+                                <option value="EUR">
+                                    EUR — Euro
+                                </option>
+
+                                <option value="COP">
+                                    COP — Peso colombiano
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="campo">
+
+                            <label for="zonaHoraria">
+                                Zona horaria
+                            </label>
+
+                            <select id="zonaHoraria"
+                                    data-config="general">
+
+                                <option value="America/Guayaquil">
+                                    Ecuador — UTC-5
+                                </option>
+
+                                <option value="Pacific/Galapagos">
+                                    Galápagos — UTC-6
+                                </option>
+
+                                <option value="America/Bogota">
+                                    Colombia — UTC-5
+                                </option>
+
+                                <option value="UTC">
+                                    Tiempo universal — UTC
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="campo">
+
+                            <label for="formatoFecha">
+                                Formato de fecha
+                            </label>
+
+                            <select id="formatoFecha"
+                                    data-config="general">
+
+                                <option value="DD/MM/YYYY">
+                                    DD/MM/AAAA
+                                </option>
+
+                                <option value="YYYY-MM-DD">
+                                    AAAA-MM-DD
+                                </option>
+
+                                <option value="MM/DD/YYYY">
+                                    MM/DD/AAAA
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="campo">
+
+                            <label for="formatoHora">
+                                Formato de hora
+                            </label>
+
+                            <select id="formatoHora"
+                                    data-config="general">
+
+                                <option value="24">
+                                    24 horas
+                                </option>
+
+                                <option value="12">
+                                    12 horas
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="campo">
+
+                            <label for="inicioSemana">
+                                Inicio de semana
+                            </label>
+
+                            <select id="inicioSemana"
+                                    data-config="general">
+
+                                <option value="lunes">Lunes</option>
+
+                                <option value="domingo">Domingo</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ======================================
+                 SECCIÓN 2: PERSONALIZACIÓN
+                 ====================================== -->
+
+            <section class="config-panel"
+                     id="seccionPersonalizacion"
+                     data-panel="personalizacion"
+                     hidden>
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <span class="panel-etiqueta">
+                            IDENTIDAD CORPORATIVA
+                        </span>
+
+                        <h2>Personalización</h2>
+
+                        <p>
+                            Configura la apariencia visual
+                            del entorno empresarial.
+                        </p>
+
+                    </div>
+
+                    <span class="scope-badge">
+                        Corporativa / Empresa
+                    </span>
+
+                </div>
+
+                <div class="form-seccion">
+
+                    <h3>Logotipo empresarial</h3>
+
+                    <div class="logo-configuracion">
+
+                        <div class="logo-preview"
+                             id="logoPreview">
+
+                            <span id="logoIniciales">CRM</span>
+
+                            <img id="imagenLogo"
+                                 alt="Vista previa del logotipo"
+                                 hidden>
+
+                        </div>
+
+                        <div class="logo-informacion">
+
+                            <strong>Logotipo de la empresa</strong>
+
+                            <p>
+                                Selecciona una imagen PNG,
+                                JPG o WebP de hasta 2 MB.
+                            </p>
+
+                            <div class="logo-acciones">
+
+                                <label for="archivoLogo"
+                                       class="btn btn-primary">
+
+                                    Seleccionar imagen
+
+                                </label>
+
+                                <input type="file"
+                                       id="archivoLogo"
+                                       accept="image/png,image/jpeg,image/webp"
+                                       class="input-archivo">
+
+                                <button type="button"
+                                        class="btn btn-outline"
+                                        id="btnQuitarLogo">
+
+                                    Quitar imagen
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="form-seccion">
+
+                    <h3>Colores empresariales</h3>
+
+                    <div class="colores-grid">
+
+                        <div class="color-campo">
+
+                            <label for="colorPrimario">
+                                Color principal
+                            </label>
+
+                            <input type="color"
+                                   id="colorPrimario"
+                                   value="#2563eb"
+                                   data-config="personalizacion">
+
+                            <span id="valorColorPrimario">
+                                #2563EB
+                            </span>
+
+                        </div>
+
+                        <div class="color-campo">
+
+                            <label for="colorSecundario">
+                                Color secundario
+                            </label>
+
+                            <input type="color"
+                                   id="colorSecundario"
+                                   value="#0f172a"
+                                   data-config="personalizacion">
+
+                            <span id="valorColorSecundario">
+                                #0F172A
+                            </span>
+
+                        </div>
+
+                        <div class="color-campo">
+
+                            <label for="colorAcento">
+                                Color de acento
+                            </label>
+
+                            <input type="color"
+                                   id="colorAcento"
+                                   value="#16a34a"
+                                   data-config="personalizacion">
+
+                            <span id="valorColorAcento">
+                                #16A34A
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="tema-preview"
+                         id="temaPreview">
+
+                        <div class="tema-preview-sidebar"
+                             id="previewSidebar">
+
+                            <strong>CRM</strong>
+
+                            <span>Dashboard</span>
+                            <span>Clientes</span>
+                            <span>Reportes</span>
+
+                        </div>
+
+                        <div class="tema-preview-contenido">
+
+                            <h4>Vista previa empresarial</h4>
+
+                            <p>
+                                Ejemplo de la apariencia
+                                seleccionada.
+                            </p>
+
+                            <div class="tema-preview-tarjetas">
+
+                                <div>
+                                    <small>Clientes</small>
+                                    <strong>—</strong>
+                                </div>
+
+                                <div>
+                                    <small>Asesores</small>
+                                    <strong>—</strong>
+                                </div>
+
+                            </div>
+
+                            <span class="preview-boton"
+                                  id="previewBoton">
+                                Botón principal
+                            </span>
+
+                            <span class="preview-estado"
+                                  id="previewEstado">
+                                Estado activo
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="form-seccion">
+
+                    <h3>Preferencias de interfaz</h3>
+
+                    <div class="form-grid">
+
+                        <div class="campo">
+
+                            <label for="temaInterfaz">
+                                Tema visual
+                            </label>
+
+                            <select id="temaInterfaz"
+                                    data-config="personalizacion">
+
+                                <option value="claro">Claro</option>
+
+                                <option value="oscuro">Oscuro</option>
+
+                                <option value="sistema">
+                                    Según el dispositivo
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="campo">
+
+                            <label for="densidadInterfaz">
+                                Densidad de información
+                            </label>
+
+                            <select id="densidadInterfaz"
+                                    data-config="personalizacion">
+
+                                <option value="normal">Normal</option>
+
+                                <option value="compacta">Compacta</option>
+
+                                <option value="amplia">Amplia</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ======================================
+                 SECCIÓN 3: SEGURIDAD
+                 ====================================== -->
+
+            <section class="config-panel"
+                     id="seccionSeguridad"
+                     data-panel="seguridad"
+                     hidden>
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <span class="panel-etiqueta">
+                            CONTROL DE ACCESO
+                        </span>
+
+                        <h2>Seguridad del sistema</h2>
+
+                        <p>
+                            Políticas de autenticación,
+                            contraseñas y sesiones.
+                        </p>
+
+                    </div>
+
+                    <span class="scope-badge">Corporativa</span>
+
+                </div>
+
+                <div class="aviso-seguridad">
+
+                    <strong>Configuración restringida</strong>
+
+                    <p>
+                        Las políticas reales se administran
+                        desde el backend. Esta sección no
+                        modifica las medidas de seguridad vigentes.
+                    </p>
+
+                </div>
+
+                <div class="form-seccion">
+
+                    <h3>Políticas de contraseñas</h3>
+
+                    <div class="form-grid">
+
+                        <div class="campo">
+
+                            <label for="longitudPassword">
+                                Longitud mínima propuesta
+                            </label>
+
+                            <input type="number"
+                                   id="longitudPassword"
+                                   min="8"
+                                   max="64"
+                                   value="12"
+                                   data-config="seguridad">
+
+                        </div>
+
+                        <div class="campo">
+
+                            <label for="vigenciaPassword">
+                                Vigencia propuesta
+                            </label>
+
+                            <select id="vigenciaPassword"
+                                    data-config="seguridad">
+
+                                <option value="0">
+                                    Sin caducidad periódica
+                                </option>
+
+                                <option value="30">30 días</option>
+
+                                <option value="60">60 días</option>
+
+                                <option value="90">90 días</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <div class="switch-lista">
+
+                        <label class="switch-fila">
+
+                            <span>
+
+                                <strong>Bloquear contraseñas comunes</strong>
+
+                                <small>
+                                    Validar contraseñas inseguras
+                                    o ampliamente utilizadas.
+                                </small>
+
+                            </span>
+
+                            <input type="checkbox"
+                                   class="switch-input"
+                                   id="bloquearPasswordComun"
+                                   data-config="seguridad"
+                                   checked>
+
+                        </label>
+
+                        <label class="switch-fila">
+
+                            <span>
+
+                                <strong>Permitir frases de contraseña</strong>
+
+                                <small>
+                                    Facilitar el uso de contraseñas largas.
+                                </small>
+
+                            </span>
+
+                            <input type="checkbox"
+                                   class="switch-input"
+                                   id="permitirFrasesPassword"
+                                   data-config="seguridad"
+                                   checked>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <div class="form-seccion">
+
+                    <h3>Control de sesiones</h3>
+
+                    <div class="form-grid">
+
+                        <div class="campo">
+
+                            <label for="duracionSesion">
+                                Duración propuesta en horas
+                            </label>
+
+                            <input type="number"
+                                   id="duracionSesion"
+                                   min="1"
+                                   max="24"
+                                   value="8"
+                                   data-config="seguridad">
+
+                        </div>
+
+                        <div class="campo">
+
+                            <label for="intentosLogin">
+                                Intentos de inicio de sesión
+                            </label>
+
+                            <input type="number"
+                                   id="intentosLogin"
+                                   min="1"
+                                   max="10"
+                                   value="10"
+                                   data-config="seguridad">
+
+                        </div>
+
+                        <div class="campo">
+
+                            <label for="ventanaLogin">
+                                Ventana de intentos en minutos
+                            </label>
+
+                            <input type="number"
+                                   id="ventanaLogin"
+                                   min="5"
+                                   max="60"
+                                   value="15"
+                                   data-config="seguridad">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="form-seccion">
+
+                    <h3>Protecciones del sistema</h3>
+
+                    <p class="seccion-descripcion">
+                        Controles administrados por el servidor.
+                    </p>
+
+                    <div class="estado-sistema">
+
+                        <div class="estado-item">
+
+                            <span>Protección CSRF</span>
+
+                            <strong>Pendiente de diagnóstico</strong>
+
+                        </div>
+
+                        <div class="estado-item">
+
+                            <span>Cabeceras de seguridad</span>
+
+                            <strong>Pendiente de diagnóstico</strong>
+
+                        </div>
+
+                        <div class="estado-item">
+
+                            <span>Permisos dinámicos por rol</span>
+
+                            <strong>Pendiente de diagnóstico</strong>
+
+                        </div>
+
+                        <div class="estado-item">
+
+                            <span>Validación multiempresa</span>
+
+                            <strong>Pendiente de diagnóstico</strong>
+
+                        </div>
+
+                        <div class="estado-item">
+
+                            <span>Auditoría de permisos</span>
+
+                            <strong>Pendiente de diagnóstico</strong>
+
+                        </div>
+
+                        <div class="estado-item">
+
+                            <span>Autenticación de dos factores</span>
+
+                            <strong>No implementada</strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ======================================
+                 SECCIÓN 4: NOTIFICACIONES
+                 ====================================== -->
+
+            <section class="config-panel"
+                     id="seccionNotificaciones"
+                     data-panel="notificaciones"
+                     hidden>
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <span class="panel-etiqueta">
+                            COMUNICACIÓN INTERNA
+                        </span>
+
+                        <h2>Notificaciones</h2>
+
+                        <p>
+                            Preferencias de alertas y
+                            recordatorios empresariales.
+                        </p>
+
+                    </div>
+
+                    <span class="scope-badge">
+                        Corporativa / Empresa
+                    </span>
+
+                </div>
+
+                <div class="form-seccion">
+
+                    <h3>Canales de notificación</h3>
+
+                    <div class="switch-lista">
+
+                        <label class="switch-fila">
+
+                            <span>
+
+                                <strong>Notificaciones internas</strong>
+
+                                <small>
+                                    Mostrar avisos dentro del CRM.
+                                </small>
+
+                            </span>
+
+                            <input type="checkbox"
+                                   class="switch-input"
+                                   id="notificacionesInternas"
+                                   data-config="notificaciones"
+                                   checked>
+
+                        </label>
+
+                        <label class="switch-fila">
+
+                            <span>
+
+                                <strong>Correo electrónico</strong>
+
+                                <small>
+                                    Enviar avisos por correo
+                                    cuando se configure el servicio.
+                                </small>
+
+                            </span>
+
+                            <input type="checkbox"
+                                   class="switch-input"
+                                   id="notificacionesCorreo"
+                                   data-config="notificaciones">
+
+                        </label>
+
+                        <label class="switch-fila">
+
+                            <span>
+
+                                <strong>Notificaciones del navegador</strong>
+
+                                <small>
+                                    Mostrar alertas con autorización
+                                    del usuario.
+                                </small>
+
+                            </span>
+
+                            <input type="checkbox"
+                                   class="switch-input"
+                                   id="notificacionesNavegador"
+                                   data-config="notificaciones">
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <div class="form-seccion">
+
+                    <h3>Eventos comerciales</h3>
+
+                    <div class="switch-lista">
+
+                        <label class="switch-fila">
+
+                            <span>
+
+                                <strong>Nuevo cliente asignado</strong>
+
+                                <small>
+                                    Avisar al asesor responsable.
+                                </small>
+
+                            </span>
+
+                            <input type="checkbox"
+                                   class="switch-input"
+                                   id="alertaAsignacion"
+                                   data-config="notificaciones"
+                                   checked>
+
+                        </label>
+
+                        <label class="switch-fila">
+
+                            <span>
+
+                                <strong>Seguimiento pendiente</strong>
+
+                                <small>
+                                    Recordar las gestiones comerciales.
+                                </small>
+
+                            </span>
+
+                            <input type="checkbox"
+                                   class="switch-input"
+                                   id="alertaSeguimiento"
+                                   data-config="notificaciones"
+                                   checked>
+
+                        </label>
+
+                        <label class="switch-fila">
+
+                            <span>
+
+                                <strong>Tarea vencida</strong>
+
+                                <small>
+                                    Avisar sobre tareas sin completar.
+                                </small>
+
+                            </span>
+
+                            <input type="checkbox"
+                                   class="switch-input"
+                                   id="alertaTarea"
+                                   data-config="notificaciones"
+                                   checked>
+
+                        </label>
+
+                        <label class="switch-fila">
+
+                            <span>
+
+                                <strong>Nuevo mensaje de CHATAPP</strong>
+
+                                <small>
+                                    Avisar sobre conversaciones entrantes.
+                                </small>
+
+                            </span>
+
+                            <input type="checkbox"
+                                   class="switch-input"
+                                   id="alertaChatapp"
+                                   data-config="notificaciones"
+                                   checked>
+
+                        </label>
+
+                        <label class="switch-fila">
+
+                            <span>
+
+                                <strong>Actividad próxima</strong>
+
+                                <small>
+                                    Recordar eventos del calendario.
+                                </small>
+
+                            </span>
+
+                            <input type="checkbox"
+                                   class="switch-input"
+                                   id="alertaCalendario"
+                                   data-config="notificaciones"
+                                   checked>
+
+                        </label>
+
+                        <label class="switch-fila">
+
+                            <span>
+
+                                <strong>Error de automatización</strong>
+
+                                <small>
+                                    Informar sobre ejecuciones fallidas.
+                                </small>
+
+                            </span>
+
+                            <input type="checkbox"
+                                   class="switch-input"
+                                   id="alertaAutomatizacion"
+                                   data-config="notificaciones"
+                                   checked>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <div class="form-seccion">
+
+                    <h3>Recordatorios</h3>
+
+                    <div class="form-grid">
+
+                        <div class="campo">
+
+                            <label for="anticipacionRecordatorio">
+                                Anticipación predeterminada
+                            </label>
+
+                            <select id="anticipacionRecordatorio"
+                                    data-config="notificaciones">
+
+                                <option value="5">5 minutos</option>
+
+                                <option value="15">15 minutos</option>
+
+                                <option value="30" selected>
+                                    30 minutos
+                                </option>
+
+                                <option value="60">1 hora</option>
+
+                                <option value="1440">1 día</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="campo">
+
+                            <label for="frecuenciaResumen">
+                                Resumen de notificaciones
+                            </label>
+
+                            <select id="frecuenciaResumen"
+                                    data-config="notificaciones">
+
+                                <option value="ninguno">Desactivado</option>
+
+                                <option value="diario">Diario</option>
+
+                                <option value="semanal">Semanal</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <button type="button"
+                            class="btn btn-outline"
+                            id="btnProbarNotificacion">
+
+                        Probar aviso visual
+
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- ======================================
+                 SECCIÓN 5: PARÁMETROS COMERCIALES
+                 ====================================== -->
+
+            <section class="config-panel"
+                     id="seccionComercial"
+                     data-panel="comercial"
+                     hidden>
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <span class="panel-etiqueta">
+                            GESTIÓN COMERCIAL
+                        </span>
+
+                        <h2>Parámetros comerciales</h2>
+
+                        <p>
+                            Administra los catálogos
+                            y preferencias de cada empresa.
+                        </p>
+
+                    </div>
+
+                    <span class="scope-badge">Por empresa</span>
+
+                </div>
+
+                <div class="form-seccion">
+
+                    <h3>Preferencias de gestión</h3>
+
+                    <div class="form-grid">
+
+                        <div class="campo">
+
+                            <label for="diasSinGestion">
+                                Días máximos sin gestión
+                            </label>
+
+                            <input type="number"
+                                   id="diasSinGestion"
+                                   min="1"
+                                   max="365"
+                                   value="7"
+                                   data-config="comercial">
+
+                        </div>
+
+                        <div class="campo">
+
+                            <label for="plazoSeguimiento">
+                                Plazo sugerido de seguimiento
+                            </label>
+
+                            <select id="plazoSeguimiento"
+                                    data-config="comercial">
+
+                                <option value="1">1 día</option>
+
+                                <option value="2">2 días</option>
+
+                                <option value="3">3 días</option>
+
+                                <option value="7">7 días</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="campo">
+
+                            <label for="prioridadPredeterminada">
+                                Prioridad predeterminada
+                            </label>
+
+                            <select id="prioridadPredeterminada"
+                                    data-config="comercial">
+
+                                <option value="baja">Baja</option>
+
+                                <option value="media" selected>
+                                    Media
+                                </option>
+
+                                <option value="alta">Alta</option>
+
+                                <option value="urgente">Urgente</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="campo">
+
+                            <label for="metodoAsignacion">
+                                Método sugerido de asignación
+                            </label>
+
+                            <select id="metodoAsignacion"
+                                    data-config="comercial">
+
+                                <option value="manual">Manual</option>
+
+                                <option value="rotacion">Rotación</option>
+
+                                <option value="menor_carga">
+                                    Menor carga de trabajo
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="form-seccion">
+
+                    <div class="seccion-header">
+
+                        <div>
+
+                            <h3>Catálogos comerciales</h3>
+
+                            <p class="seccion-descripcion">
+                                Elementos configurables de demostración.
+                            </p>
+
+                        </div>
+
+                        <button type="button"
+                                class="btn btn-primary"
+                                id="btnNuevoCatalogo">
+
+                            Nuevo elemento
+
+                        </button>
+
+                    </div>
+
+                    <div class="catalogo-filtros">
+
+                        <div class="campo">
+
+                            <label for="filtroCatalogo">
+                                Tipo de catálogo
+                            </label>
+
+                            <select id="filtroCatalogo">
+
+                                <option value="">Todos</option>
+
+                                <option value="origen_cliente">
+                                    Origen de cliente
+                                </option>
+
+                                <option value="tipo_seguimiento">
+                                    Tipo de seguimiento
+                                </option>
+
+                                <option value="categoria_cliente">
+                                    Categoría de cliente
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="campo">
+
+                            <label for="buscarCatalogo">
+                                Buscar
+                            </label>
+
+                            <input type="search"
+                                   id="buscarCatalogo"
+                                   placeholder="Buscar elemento...">
+
+                        </div>
+
+                    </div>
+
+                    <div class="tabla-responsive">
+
+                        <table class="tabla-configuracion">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Catálogo</th>
+                                    <th>Descripción</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="tablaCatalogos">
+
+                                <tr>
+
+                                    <td colspan="5"
+                                        class="tabla-vacia">
+
+                                        No existen elementos registrados.
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="tabla-footer">
+
+                        <span id="contadorCatalogos">
+                            0 elementos
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ======================================
+                 SECCIÓN 6: INTEGRACIONES
+                 ====================================== -->
+
+            <section class="config-panel"
+                     id="seccionIntegraciones"
+                     data-panel="integraciones"
+                     hidden>
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <span class="panel-etiqueta">
+                            SERVICIOS EXTERNOS
+                        </span>
+
+                        <h2>Integraciones</h2>
+
+                        <p>
+                            Administración de conexiones
+                            con plataformas externas.
+                        </p>
+
+                    </div>
+
+                    <span class="scope-badge">Por empresa</span>
+
+                </div>
+
+                <div class="aviso-demostracion">
+
+                    <strong>Servicios pendientes de conexión</strong>
+
+                    <p>
+                        No ingreses contraseñas, tokens ni claves API.
+                        Las credenciales reales se administrarán
+                        de forma segura desde el backend.
+                    </p>
+
+                </div>
+
+                <div class="integraciones-grid">
+
+                    <article class="integracion-card">
+
+                        <span class="integracion-icono verde">
+                            WA
+                        </span>
+
+                        <h3>WhatsApp Business</h3>
+
+                        <p>
+                            Comunicación con clientes mediante
+                            el módulo CHATAPP.
+                        </p>
+
+                        <span class="badge pendiente">
+                            No configurado
+                        </span>
+
+                        <button type="button"
+                                class="btn btn-outline"
+                                data-integracion="whatsapp">
+
+                            Configurar vista previa
+
+                        </button>
+
+                    </article>
+
+                    <article class="integracion-card">
+
+                        <span class="integracion-icono azul">
+                            FB
+                        </span>
+
+                        <h3>Facebook Messenger</h3>
+
+                        <p>
+                            Atención de conversaciones
+                            provenientes de Facebook.
+                        </p>
+
+                        <span class="badge pendiente">
+                            No configurado
+                        </span>
+
+                        <button type="button"
+                                class="btn btn-outline"
+                                data-integracion="messenger">
+
+                            Configurar vista previa
+
+                        </button>
+
+                    </article>
+
+                    <article class="integracion-card">
+
+                        <span class="integracion-icono morado">
+                            IG
+                        </span>
+
+                        <h3>Instagram</h3>
+
+                        <p>
+                            Gestión de mensajes
+                            de cuentas empresariales.
+                        </p>
+
+                        <span class="badge pendiente">
+                            No configurado
+                        </span>
+
+                        <button type="button"
+                                class="btn btn-outline"
+                                data-integracion="instagram">
+
+                            Configurar vista previa
+
+                        </button>
+
+                    </article>
+
+                    <article class="integracion-card">
+
+                        <span class="integracion-icono naranja">
+                            EM
+                        </span>
+
+                        <h3>Correo electrónico</h3>
+
+                        <p>
+                            Envío de notificaciones
+                            y comunicaciones empresariales.
+                        </p>
+
+                        <span class="badge pendiente">
+                            No configurado
+                        </span>
+
+                        <button type="button"
+                                class="btn btn-outline"
+                                data-integracion="correo">
+
+                            Configurar vista previa
+
+                        </button>
+
+                    </article>
+
+                    <article class="integracion-card">
+
+                        <span class="integracion-icono celeste">
+                            GC
+                        </span>
+
+                        <h3>Google Calendar</h3>
+
+                        <p>
+                            Futura sincronización
+                            de actividades comerciales.
+                        </p>
+
+                        <span class="badge pendiente">
+                            No configurado
+                        </span>
+
+                        <button type="button"
+                                class="btn btn-outline"
+                                data-integracion="calendario">
+
+                            Configurar vista previa
+
+                        </button>
+
+                    </article>
+
+                    <article class="integracion-card">
+
+                        <span class="integracion-icono gris">
+                            API
+                        </span>
+
+                        <h3>API y Webhooks</h3>
+
+                        <p>
+                            Intercambio de información
+                            con sistemas autorizados.
+                        </p>
+
+                        <span class="badge pendiente">
+                            No configurado
+                        </span>
+
+                        <button type="button"
+                                class="btn btn-outline"
+                                data-integracion="api">
+
+                            Configurar vista previa
+
+                        </button>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- ======================================
+                 SECCIÓN 7: RESPALDOS
+                 ====================================== -->
+
+            <section class="config-panel"
+                     id="seccionRespaldos"
+                     data-panel="respaldos"
+                     hidden>
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <span class="panel-etiqueta">
+                            PROTECCIÓN DE INFORMACIÓN
+                        </span>
+
+                        <h2>Respaldos del sistema</h2>
+
+                        <p>
+                            Planificación de copias de seguridad
+                            y recuperación de información.
+                        </p>
+
+                    </div>
+
+                    <span class="scope-badge">Corporativa</span>
+
+                </div>
+
+                <div class="respaldo-grid">
+
+                    <article class="respaldo-card">
+
+                        <span>Último respaldo</span>
+
+                        <strong id="ultimoRespaldo">—</strong>
+
+                        <small>No consultado</small>
+
+                    </article>
+
+                    <article class="respaldo-card">
+
+                        <span>Respaldos disponibles</span>
+
+                        <strong id="totalRespaldos">—</strong>
+
+                        <small>No consultados</small>
+
+                    </article>
+
+                    <article class="respaldo-card">
+
+                        <span>Estado del servicio</span>
+
+                        <strong id="estadoRespaldos">
+                            Pendiente
+                        </strong>
+
+                        <small>Sin integración</small>
+
+                    </article>
+
+                </div>
+
+                <div class="form-seccion">
+
+                    <h3>Planificación de respaldos</h3>
+
+                    <p class="seccion-descripcion">
+                        Preferencias propuestas para una
+                        futura política de respaldo.
+                    </p>
+
+                    <div class="form-grid">
+
+                        <div class="campo">
+
+                            <label for="frecuenciaRespaldo">
+                                Frecuencia
+                            </label>
+
+                            <select id="frecuenciaRespaldo"
+                                    data-config="respaldos">
+
+                                <option value="diario">Diaria</option>
+
+                                <option value="semanal">Semanal</option>
+
+                                <option value="mensual">Mensual</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="campo">
+
+                            <label for="horaRespaldo">
+                                Hora programada
+                            </label>
+
+                            <input type="time"
+                                   id="horaRespaldo"
+                                   value="02:00"
+                                   data-config="respaldos">
+
+                        </div>
+
+                        <div class="campo">
+
+                            <label for="retencionRespaldo">
+                                Retención en días
+                            </label>
+
+                            <input type="number"
+                                   id="retencionRespaldo"
+                                   min="7"
+                                   max="365"
+                                   value="30"
+                                   data-config="respaldos">
+
+                        </div>
+
+                    </div>
+
+                    <div class="switch-lista">
+
+                        <label class="switch-fila">
+
+                            <span>
+
+                                <strong>Respaldos automáticos</strong>
+
+                                <small>
+                                    Preferencia de planificación.
+                                    No ejecuta respaldos reales.
+                                </small>
+
+                            </span>
+
+                            <input type="checkbox"
+                                   class="switch-input"
+                                   id="respaldoAutomatico"
+                                   data-config="respaldos">
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <div class="form-seccion">
+
+                    <div class="seccion-header">
+
+                        <div>
+
+                            <h3>Historial de respaldos</h3>
+
+                            <p class="seccion-descripcion">
+                                Registro de copias de seguridad.
+                            </p>
+
+                        </div>
+
+                        <button type="button"
+                                class="btn btn-outline"
+                                id="btnSimularRespaldo">
+
+                            Simular planificación
+
+                        </button>
+
+                    </div>
+
+                    <div class="tabla-responsive">
+
+                        <table class="tabla-configuracion">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Tipo</th>
+                                    <th>Tamaño</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="tablaRespaldos">
+
+                                <tr>
+
+                                    <td colspan="5"
+                                        class="tabla-vacia">
+
+                                        No se han consultado respaldos reales.
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <div class="zona-restringida">
+
+                    <div>
+
+                        <h3>Recuperación de información</h3>
+
+                        <p>
+                            La restauración de bases de datos
+                            requiere autorización y validación técnica.
+                        </p>
+
+                    </div>
+
+                    <button type="button"
+                            class="btn btn-danger"
+                            id="btnRestaurarRespaldo"
+                            disabled>
+
+                        Restaurar respaldo
+
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- ======================================
+                 SECCIÓN 8: INFORMACIÓN DEL SISTEMA
+                 ====================================== -->
+
+            <section class="config-panel"
+                     id="seccionSistema"
+                     data-panel="sistema"
+                     hidden>
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <span class="panel-etiqueta">
+                            ADMINISTRACIÓN TÉCNICA
+                        </span>
+
+                        <h2>Información del sistema</h2>
+
+                        <p>
+                            Arquitectura y diagnóstico
+                            del CRM MUNDIEMPRESARIAL.
+                        </p>
+
+                    </div>
+
+                    <span class="scope-badge">Corporativa</span>
+
+                </div>
+
+                <div class="sistema-banner">
+
+                    <div class="sistema-logo">CRM</div>
+
+                    <div>
+
+                        <h3>CRM MUNDIEMPRESARIAL</h3>
+
+                        <p>
+                            Plataforma de gestión comercial
+                            multiempresa.
+                        </p>
+
+                        <span class="badge vista_previa">
+                            En desarrollo
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="form-seccion">
+
+                    <h3>Información técnica</h3>
+
+                    <div class="estado-sistema">
+
+                        <div class="estado-item">
+
+                            <span>Aplicación</span>
+
+                            <strong>CRM MUNDIEMPRESARIAL</strong>
+
+                        </div>
+
+                        <div class="estado-item">
+
+                            <span>Versión</span>
+
+                            <strong id="versionSistema">
+                                En desarrollo
+                            </strong>
+
+                        </div>
+
+                        <div class="estado-item">
+
+                            <span>Backend</span>
+
+                            <strong>Node.js / Express</strong>
+
+                        </div>
+
+                        <div class="estado-item">
+
+                            <span>Base de datos</span>
+
+                            <strong>PostgreSQL</strong>
+
+                        </div>
+
+                        <div class="estado-item">
+
+                            <span>Frontend</span>
+
+                            <strong>HTML / CSS / JavaScript</strong>
+
+                        </div>
+
+                        <div class="estado-item">
+
+                            <span>Arquitectura</span>
+
+                            <strong>Multiempresa</strong>
+
+                        </div>
+
+                        <div class="estado-item">
+
+                            <span>Servidor</span>
+
+                            <strong id="estadoServidor">
+                                No consultado
+                            </strong>
+
+                        </div>
+
+                        <div class="estado-item">
+
+                            <span>Conexión a base de datos</span>
+
+                            <strong id="estadoBaseDatos">
+                                No consultada
+                            </strong>
+
+                        </div>
+
+                        <div class="estado-item">
+
+                            <span>Último diagnóstico</span>
+
+                            <strong id="ultimoDiagnostico">
+                                Sin registros
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <button type="button"
+                            class="btn btn-primary"
+                            id="btnDiagnostico">
+
+                        Consultar estado del servicio
+
+                    </button>
+
+                    <div id="resultadoDiagnostico"
+                         class="resultado-diagnostico"
+                         aria-live="polite"
+                         hidden>
+
+                    </div>
+
+                </div>
+
+                <div class="form-seccion">
+
+                    <h3>Empresas del entorno</h3>
+
+                    <p class="seccion-descripcion">
+                        Información sujeta a la autorización
+                        del usuario autenticado.
+                    </p>
+
+                    <div class="empresas-lista"
+                         id="listaEmpresasSistema">
+
+                        <div class="estado-vacio">
+
+                            <p>
+                                Empresas pendientes de consulta.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="form-seccion">
+
+                    <h3>Registro de actividad</h3>
+
+                    <div id="actividadConfiguracion">
+
+                        <div class="estado-vacio">
+
+                            <p>
+                                No existen cambios registrados
+                                en esta vista previa.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- MENSAJES DE CONFIGURACIÓN -->
+
+            <div class="mensaje-configuracion"
+                 id="mensajeConfiguracion"
+                 role="alert"
+                 hidden>
+
+            </div>
+
+            <!-- ESTADO DE CAMBIOS -->
+
+            <div class="estado-cambios">
+
+                <div>
+
+                    <strong id="estadoCambios">
+                        Sin cambios pendientes
+                    </strong>
+
+                    <p id="detalleCambios">
+                        Las preferencias de demostración
+                        no modifican el servidor.
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        class="btn btn-primary"
+                        id="btnGuardarInferior">
+
+                    Guardar vista previa
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ==============================================
+         PIE DE PÁGINA
+         ============================================== -->
+
+    <footer class="modulo-footer">
+
+        <span>CRM MUNDIEMPRESARIAL</span>
+
+        <span>Departamento de Sistemas</span>
+
+    </footer>
+
+</main>
+
+<!-- ==================================================
+     MODAL DE CATÁLOGOS COMERCIALES
+     ================================================== -->
+
+<dialog id="modalCatalogo" class="modal">
+
+    <form id="formCatalogo">
+
+        <header class="modal-header">
+
+            <div>
+
+                <h2 id="tituloModalCatalogo">
+                    Nuevo elemento
+                </h2>
+
+                <p>Administración de catálogos comerciales.</p>
+
+            </div>
+
+            <button type="button"
+                    class="btn-cerrar"
+                    id="btnCerrarCatalogo"
+                    aria-label="Cerrar ventana">
+
+                &times;
+
+            </button>
+
+        </header>
+
+        <div class="modal-body">
+
+            <input type="hidden" id="catalogoId">
+
+            <div class="form-grid">
+
+                <div class="campo campo-completo">
+
+                    <label for="catalogoTipo">
+                        Tipo de catálogo
+                    </label>
+
+                    <select id="catalogoTipo" required>
+
+                        <option value="">Seleccionar</option>
+
+                        <option value="origen_cliente">
+                            Origen de cliente
+                        </option>
+
+                        <option value="tipo_seguimiento">
+                            Tipo de seguimiento
+                        </option>
+
+                        <option value="categoria_cliente">
+                            Categoría de cliente
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="campo campo-completo">
+
+                    <label for="catalogoNombre">
+                        Nombre
+                    </label>
+
+                    <input type="text"
+                           id="catalogoNombre"
+                           maxlength="100"
+                           required>
+
+                </div>
+
+                <div class="campo campo-completo">
+
+                    <label for="catalogoDescripcion">
+                        Descripción
+                    </label>
+
+                    <textarea id="catalogoDescripcion"
+                              rows="3"
+                              maxlength="300"></textarea>
+
+                </div>
+
+                <div class="campo campo-completo">
+
+                    <label for="catalogoEstado">
+                        Estado
+                    </label>
+
+                    <select id="catalogoEstado">
+
+                        <option value="activo">Activo</option>
+
+                        <option value="inactivo">Inactivo</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div id="mensajeCatalogo"
+                 class="mensaje-formulario"
+                 role="alert"
+                 hidden>
+
+            </div>
+
+        </div>
+
+        <footer class="modal-footer">
+
+            <button type="button"
+                    class="btn btn-secondary"
+                    id="btnCancelarCatalogo">
+
+                Cancelar
+
+            </button>
+
+            <button type="submit"
+                    class="btn btn-primary"
+                    id="btnGuardarCatalogo">
+
+                Guardar elemento
+
+            </button>
+
+        </footer>
+
+    </form>
+
+</dialog>
+
+<!-- ==================================================
+     MODAL DE INTEGRACIONES
+     ================================================== -->
+
+<dialog id="modalIntegracion" class="modal">
+
+    <form id="formIntegracion">
+
+        <header class="modal-header">
+
+            <div>
+
+                <h2 id="tituloModalIntegracion">
+                    Configurar integración
+                </h2>
+
+                <p>
+                    Parámetros de demostración.
+                </p>
+
+            </div>
+
+            <button type="button"
+                    class="btn-cerrar"
+                    id="btnCerrarIntegracion"
+                    aria-label="Cerrar ventana">
+
+                &times;
+
+            </button>
+
+        </header>
+
+        <div class="modal-body">
+
+            <input type="hidden" id="integracionTipo">
+
+            <div class="form-grid">
+
+                <div class="campo campo-completo">
+
+                    <label for="integracionNombre">
+                        Nombre de la integración
+                    </label>
+
+                    <input type="text"
+                           id="integracionNombre"
+                           maxlength="100"
+                           required>
+
+                </div>
+
+                <div class="campo campo-completo">
+
+                    <label for="integracionReferencia">
+                        Referencia descriptiva
+                    </label>
+
+                    <input type="text"
+                           id="integracionReferencia"
+                           maxlength="150"
+                           placeholder="Nombre de cuenta o servicio">
+
+                </div>
+
+                <div class="campo campo-completo">
+
+                    <label for="integracionAmbiente">
+                        Entorno previsto
+                    </label>
+
+                    <select id="integracionAmbiente">
+
+                        <option value="pruebas">
+                            Pruebas
+                        </option>
+
+                        <option value="produccion">
+                            Producción — Planificación
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="campo campo-completo">
+
+                    <label for="integracionObservaciones">
+                        Observaciones
+                    </label>
+
+                    <textarea id="integracionObservaciones"
+                              rows="3"
+                              maxlength="300"></textarea>
+
+                </div>
+
+            </div>
+
+            <div class="aviso-demostracion">
+
+                <strong>Sin conexión real</strong>
+
+                <p>
+                    No se solicitarán credenciales.
+                    Guardar esta vista previa no conecta
+                    ni activa ningún servicio.
+                </p>
+
+            </div>
+
+            <div id="mensajeIntegracion"
+                 class="mensaje-formulario"
+                 role="alert"
+                 hidden>
+
+            </div>
+
+        </div>
+
+        <footer class="modal-footer">
+
+            <button type="button"
+                    class="btn btn-secondary"
+                    id="btnCancelarIntegracion">
+
+                Cancelar
+
+            </button>
+
+            <button type="submit"
+                    class="btn btn-primary"
+                    id="btnGuardarIntegracion">
+
+                Guardar vista previa
+
+            </button>
+
+        </footer>
+
+    </form>
+
+</dialog>
+
+<!-- ==================================================
+     MODAL DE CONFIRMACIÓN
+     ================================================== -->
+
+<dialog id="modalConfirmacion" class="modal modal-pequeno">
+
+    <header class="modal-header">
+
+        <h2 id="tituloConfirmacion">
+            Confirmar acción
+        </h2>
+
+        <button type="button"
+                class="btn-cerrar"
+                id="btnCerrarConfirmacion"
+                aria-label="Cerrar ventana">
+
+            &times;
+
+        </button>
+
+    </header>
+
+    <div class="modal-body">
+
+        <p id="textoConfirmacion">
+            ¿Deseas continuar con esta acción?
+        </p>
+
+    </div>
+
+    <footer class="modal-footer">
+
+        <button type="button"
+                class="btn btn-secondary"
+                id="btnCancelarConfirmacion">
+
+            Cancelar
+
+        </button>
+
+        <button type="button"
+                class="btn btn-primary"
+                id="btnAceptarConfirmacion">
+
+            Confirmar
+
+        </button>
+
+    </footer>
+
+</dialog>
+
+<!-- ==================================================
+     NOTIFICACIONES
+     ================================================== -->
+
+<div id="toastContainer"
+     class="toast-container"
+     aria-live="polite">
+
+</div>
+
+</body>
+
+</html>

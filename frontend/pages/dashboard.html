@@ -411,6 +411,60 @@
     </iframe>
 
 </section>
+<!-- MÓDULO CALENDARIO -->
+
+<section id="calendarioView" hidden>
+
+    <iframe
+        id="calendarioFrame"
+        title="Calendario comercial"
+        data-src="/pages/calendario.html">
+    </iframe>
+
+</section>
+<!-- MÓDULO TAREAS -->
+
+<section id="tareasView" hidden>
+    <iframe
+        id="tareasFrame"
+        title="Gestión de tareas"
+        data-src="/pages/tareas.html">
+    </iframe>
+</section>
+<!-- MÓDULO AUTOMATIZACIONES -->
+
+<section id="automatizacionesView" hidden>
+
+    <iframe
+        id="automatizacionesFrame"
+        title="Gestión de automatizaciones"
+        data-src="/pages/automatizaciones.html">
+    </iframe>
+
+</section>
+<!-- MÓDULO REPORTES -->
+<section id="reportesView" hidden>
+
+    <iframe
+        id="reportesFrame"
+        title="Reportes empresariales"
+        data-src="/pages/reportes.html">
+    </iframe>
+
+</section>
+<!-- ==============================================
+     MÓDULO CONFIGURACIÓN
+     ============================================== -->
+
+<section id="configuracionView" hidden>
+
+    <iframe
+        id="configuracionFrame"
+        title="Configuración del sistema"
+        data-src="/pages/configuracion.html">
+    </iframe>
+
+</section>
 
 <!-- VISTA DE MÓDULOS -->
 
@@ -428,19 +482,57 @@
 
                     <article class="panel module-panel">
 
-                        <div class="empty-state">
-                            <div class="empty-icon" data-icon="settings"></div>
-                            <h3>Módulo en desarrollo</h3>
-                            <span>
-                                Este espacio será habilitado en la siguiente etapa.
-                            </span>
+    <!-- ESTADO GENERAL DEL MÓDULO -->
 
-                            <button id="backDashboard" class="primary-button">
-                                Volver al dashboard
-                            </button>
-                        </div>
+    <div id="moduleEmptyState" class="empty-state">
 
-                    </article>
+        <div class="empty-icon" data-icon="settings"></div>
+
+        <h3 id="moduleEmptyTitle">
+            Módulo en desarrollo
+        </h3>
+
+        <span id="moduleEmptyDescription">
+            Este espacio será habilitado en la siguiente etapa.
+        </span>
+
+        <button id="backDashboard" class="primary-button">
+            Volver al dashboard
+        </button>
+
+    </div>
+
+    <!-- SELECTOR EMPRESARIAL -->
+
+    <div id="moduleCompanySelector"
+         class="module-company-selector"
+         hidden>
+
+        <div class="module-company-heading">
+
+            <div class="module-company-icon"
+                 data-icon="building">
+            </div>
+
+            <h3>Selecciona una empresa</h3>
+
+            <p id="moduleCompanyDescription">
+                Selecciona la empresa en la que deseas trabajar.
+            </p>
+
+        </div>
+
+        <div id="moduleCompanyGrid"
+             class="module-company-grid">
+        </div>
+
+        <div class="module-company-footer">
+            Cada empresa dispone de su propio espacio de trabajo.
+        </div>
+
+    </div>
+
+</article>
 
                 </section>
 

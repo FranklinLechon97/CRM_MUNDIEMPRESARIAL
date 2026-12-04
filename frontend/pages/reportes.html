@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Reportes | CRM Empresarial</title>
+
+    <link rel="stylesheet" href="/css/reportes.css">
+
+    <script src="/js/reportes.js" defer></script>
+
+</head>
+
+<body>
+
+<main class="reportes-container">
+
+    <!-- =============================================
+         ENCABEZADO DEL MÓDULO
+    ============================================== -->
+
+    <header class="modulo-header">
+
+        <div class="header-info">
+
+            <span class="eyebrow">
+                INTELIGENCIA EMPRESARIAL
+            </span>
+
+            <h1>Reportes empresariales</h1>
+
+            <p>
+                Consulta, analiza y exporta la información
+                de la gestión empresarial.
+            </p>
+
+        </div>
+
+        <div class="header-actions">
+
+            <button type="button"
+                    class="btn btn-secondary"
+                    id="btnHistorial">
+
+                Historial de reportes
+
+            </button>
+
+            <button type="button"
+                    class="btn btn-primary"
+                    id="btnNuevoReporte">
+
+                + Generar reporte
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- =============================================
+         CONTEXTO MULTIEMPRESA
+    ============================================== -->
+
+    <section class="empresa-banner">
+
+        <div class="empresa-icono">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.7"
+                 aria-hidden="true">
+
+                <path d="M3 3v18h18"/>
+                <path d="M8 16v-5"/>
+                <path d="M13 16V7"/>
+                <path d="M18 16V4"/>
+
+            </svg>
+
+        </div>
+
+        <div class="empresa-informacion">
+
+            <span>CONTEXTO EMPRESARIAL</span>
+
+            <h2 id="nombreEmpresa">
+                Reportes — Vista previa
+            </h2>
+
+            <p id="descripcionEmpresa">
+                Consulta de indicadores y reportes
+                de gestión empresarial.
+            </p>
+
+        </div>
+
+        <span class="modo-badge" id="modoModulo">
+
+            MODO DEMOSTRACIÓN
+
+        </span>
+
+    </section>
+
+
+    <!-- =============================================
+         INDICADORES GENERALES
+    ============================================== -->
+
+    <section class="metricas-grid">
+
+        <article class="metrica-card">
+
+            <div class="metrica-superior">
+
+                <span>Total clientes</span>
+
+                <span class="metrica-icono azul">
+                    CL
+                </span>
+
+            </div>
+
+            <strong id="totalClientes">—</strong>
+
+            <small>Clientes registrados</small>
+
+        </article>
+
+
+        <article class="metrica-card">
+
+            <div class="metrica-superior">
+
+                <span>Clientes activos</span>
+
+                <span class="metrica-icono verde">
+                    CA
+                </span>
+
+            </div>
+
+            <strong id="clientesActivos">—</strong>
+
+            <small>Clientes habilitados</small>
+
+        </article>
+
+
+        <article class="metrica-card">
+
+            <div class="metrica-superior">
+
+                <span>Asesores activos</span>
+
+                <span class="metrica-icono morado">
+                    AS
+                </span>
+
+            </div>
+
+            <strong id="asesoresActivos">—</strong>
+
+            <small>Equipo comercial</small>
+
+        </article>
+
+
+        <article class="metrica-card">
+
+            <div class="metrica-superior">
+
+                <span>Seguimientos</span>
+
+                <span class="metrica-icono naranja">
+                    SG
+                </span>
+
+            </div>
+
+            <strong id="totalSeguimientos">—</strong>
+
+            <small>Gestiones registradas</small>
+
+        </article>
+
+
+        <article class="metrica-card">
+
+            <div class="metrica-superior">
+
+                <span>Conversaciones</span>
+
+                <span class="metrica-icono celeste">
+                    CH
+                </span>
+
+            </div>
+
+            <strong id="totalConversaciones">—</strong>
+
+            <small>Atención mediante CHATAPP</small>
+
+        </article>
+
+
+        <article class="metrica-card">
+
+            <div class="metrica-superior">
+
+                <span>Reportes generados</span>
+
+                <span class="metrica-icono gris">
+                    RP
+                </span>
+
+            </div>
+
+            <strong id="totalReportes">0</strong>
+
+            <small>Reportes de esta sesión</small>
+
+        </article>
+
+    </section>
+
+
+    <!-- =============================================
+         NAVEGACIÓN INTERNA
+    ============================================== -->
+
+    <nav class="reportes-tabs"
+         aria-label="Secciones de reportes">
+
+        <button type="button"
+                class="tab-btn active"
+                data-tab="catalogo"
+                aria-pressed="true">
+
+            Catálogo de reportes
+
+        </button>
+
+        <button type="button"
+                class="tab-btn"
+                data-tab="resultados"
+                aria-pressed="false">
+
+            Resultados
+
+        </button>
+
+        <button type="button"
+                class="tab-btn"
+                data-tab="historial"
+                aria-pressed="false">
+
+            Historial
+
+        </button>
+
+    </nav>
+
+
+    <!-- =============================================
+         CATÁLOGO DE REPORTES
+    ============================================== -->
+
+    <section id="vistaCatalogo">
+
+        <div class="panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2>Catálogo de reportes</h2>
+
+                    <p>
+                        Selecciona el tipo de información
+                        que deseas consultar.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- FILTROS DEL CATÁLOGO -->
+
+            <div class="catalogo-filtros">
+
+                <div class="campo">
+
+                    <label for="buscarReporte">
+                        Buscar reporte
+                    </label>
+
+                    <input type="search"
+                           id="buscarReporte"
+                           placeholder="Nombre del reporte...">
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="filtroCategoria">
+                        Categoría
+                    </label>
+
+                    <select id="filtroCategoria">
+
+                        <option value="">
+                            Todas las categorías
+                        </option>
+
+                        <option value="comercial">
+                            Gestión comercial
+                        </option>
+
+                        <option value="operativa">
+                            Gestión operativa
+                        </option>
+
+                        <option value="administrativa">
+                            Administración
+                        </option>
+
+                        <option value="comunicacion">
+                            Comunicación
+                        </option>
+
+                        <option value="seguridad">
+                            Seguridad y auditoría
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <button type="button"
+                        class="btn btn-outline"
+                        id="btnLimpiarCatalogo">
+
+                    Limpiar filtros
+
+                </button>
+
+            </div>
+
+
+            <!-- TARJETAS DE REPORTES -->
+
+            <div class="catalogo-grid"
+                 id="catalogoReportes">
+
+
+                <!-- REPORTE DE CLIENTES -->
+
+                <article class="reporte-card"
+                         data-categoria="comercial"
+                         data-reporte="clientes">
+
+                    <div class="reporte-icono azul">
+                        CL
+                    </div>
+
+                    <span class="categoria-badge">
+                        Gestión comercial
+                    </span>
+
+                    <h3>Reporte de clientes</h3>
+
+                    <p>
+                        Consulta los clientes registrados,
+                        activos, inactivos y su distribución
+                        por empresa.
+                    </p>
+
+                    <div class="reporte-etiquetas">
+
+                        <span>Clientes</span>
+                        <span>Estados</span>
+                        <span>Registros</span>
+
+                    </div>
+
+                    <button type="button"
+                            class="btn btn-outline"
+                            data-generar="clientes">
+
+                        Consultar reporte
+
+                    </button>
+
+                </article>
+
+
+                <!-- REPORTE DE ASESORES -->
+
+                <article class="reporte-card"
+                         data-categoria="comercial"
+                         data-reporte="asesores">
+
+                    <div class="reporte-icono morado">
+                        AS
+                    </div>
+
+                    <span class="categoria-badge">
+                        Gestión comercial
+                    </span>
+
+                    <h3>Rendimiento de asesores</h3>
+
+                    <p>
+                        Analiza la productividad,
+                        clientes asignados y gestiones
+                        realizadas por cada asesor.
+                    </p>
+
+                    <div class="reporte-etiquetas">
+
+                        <span>Productividad</span>
+                        <span>Asesores</span>
+
+                    </div>
+
+                    <button type="button"
+                            class="btn btn-outline"
+                            data-generar="asesores">
+
+                        Consultar reporte
+
+                    </button>
+
+                </article>
+
+
+                <!-- REPORTE DE ASIGNACIONES -->
+
+                <article class="reporte-card"
+                         data-categoria="comercial"
+                         data-reporte="asignaciones">
+
+                    <div class="reporte-icono verde">
+                        AG
+                    </div>
+
+                    <span class="categoria-badge">
+                        Gestión comercial
+                    </span>
+
+                    <h3>Reporte de asignaciones</h3>
+
+                    <p>
+                        Consulta la distribución de clientes,
+                        asignaciones, reasignaciones y
+                        responsables comerciales.
+                    </p>
+
+                    <div class="reporte-etiquetas">
+
+                        <span>Asignaciones</span>
+                        <span>Responsables</span>
+
+                    </div>
+
+                    <button type="button"
+                            class="btn btn-outline"
+                            data-generar="asignaciones">
+
+                        Consultar reporte
+
+                    </button>
+
+                </article>
+
+
+                <!-- REPORTE DE SEGUIMIENTOS -->
+
+                <article class="reporte-card"
+                         data-categoria="comercial"
+                         data-reporte="seguimientos">
+
+                    <div class="reporte-icono naranja">
+                        SG
+                    </div>
+
+                    <span class="categoria-badge">
+                        Gestión comercial
+                    </span>
+
+                    <h3>Reporte de seguimientos</h3>
+
+                    <p>
+                        Consulta las gestiones realizadas,
+                        seguimientos pendientes, resultados
+                        y atención comercial.
+                    </p>
+
+                    <div class="reporte-etiquetas">
+
+                        <span>Gestiones</span>
+                        <span>Historial</span>
+
+                    </div>
+
+                    <button type="button"
+                            class="btn btn-outline"
+                            data-generar="seguimientos">
+
+                        Consultar reporte
+
+                    </button>
+
+                </article>
+
+
+                <!-- REPORTE CHATAPP -->
+
+                <article class="reporte-card"
+                         data-categoria="comunicacion"
+                         data-reporte="chatapp">
+
+                    <div class="reporte-icono celeste">
+                        CH
+                    </div>
+
+                    <span class="categoria-badge">
+                        Comunicación
+                    </span>
+
+                    <h3>Reporte de CHATAPP</h3>
+
+                    <p>
+                        Analiza las conversaciones,
+                        tiempos de respuesta y atención
+                        por empresa y asesor.
+                    </p>
+
+                    <div class="reporte-etiquetas">
+
+                        <span>Conversaciones</span>
+                        <span>Atención</span>
+
+                    </div>
+
+                    <button type="button"
+                            class="btn btn-outline"
+                            data-generar="chatapp">
+
+                        Consultar reporte
+
+                    </button>
+
+                </article>
+
+
+                <!-- REPORTE CALENDARIO -->
+
+                <article class="reporte-card"
+                         data-categoria="operativa"
+                         data-reporte="calendario">
+
+                    <div class="reporte-icono azul">
+                        CD
+                    </div>
+
+                    <span class="categoria-badge">
+                        Gestión operativa
+                    </span>
+
+                    <h3>Reporte de calendario</h3>
+
+                    <p>
+                        Consulta reuniones, citas,
+                        actividades programadas
+                        y eventos completados.
+                    </p>
+
+                    <div class="reporte-etiquetas">
+
+                        <span>Actividades</span>
+                        <span>Agenda</span>
+
+                    </div>
+
+                    <button type="button"
+                            class="btn btn-outline"
+                            data-generar="calendario">
+
+                        Consultar reporte
+
+                    </button>
+
+                </article>
+
+
+                <!-- REPORTE TAREAS -->
+
+                <article class="reporte-card"
+                         data-categoria="operativa"
+                         data-reporte="tareas">
+
+                    <div class="reporte-icono verde">
+                        TR
+                    </div>
+
+                    <span class="categoria-badge">
+                        Gestión operativa
+                    </span>
+
+                    <h3>Reporte de tareas</h3>
+
+                    <p>
+                        Evalúa el cumplimiento de tareas,
+                        pendientes, vencimientos
+                        y responsables.
+                    </p>
+
+                    <div class="reporte-etiquetas">
+
+                        <span>Cumplimiento</span>
+                        <span>Vencimientos</span>
+
+                    </div>
+
+                    <button type="button"
+                            class="btn btn-outline"
+                            data-generar="tareas">
+
+                        Consultar reporte
+
+                    </button>
+
+                </article>
+
+
+                <!-- REPORTE AUTOMATIZACIONES -->
+
+                <article class="reporte-card"
+                         data-categoria="operativa"
+                         data-reporte="automatizaciones">
+
+                    <div class="reporte-icono morado">
+                        AU
+                    </div>
+
+                    <span class="categoria-badge">
+                        Gestión operativa
+                    </span>
+
+                    <h3>Reporte de automatizaciones</h3>
+
+                    <p>
+                        Consulta las reglas configuradas,
+                        ejecuciones, resultados
+                        y errores del sistema.
+                    </p>
+
+                    <div class="reporte-etiquetas">
+
+                        <span>Ejecuciones</span>
+                        <span>Resultados</span>
+
+                    </div>
+
+                    <button type="button"
+                            class="btn btn-outline"
+                            data-generar="automatizaciones">
+
+                        Consultar reporte
+
+                    </button>
+
+                </article>
+
+
+                <!-- REPORTE EMPRESAS -->
+
+                <article class="reporte-card"
+                         data-categoria="administrativa"
+                         data-reporte="empresas">
+
+                    <div class="reporte-icono azul">
+                        EM
+                    </div>
+
+                    <span class="categoria-badge">
+                        Administración
+                    </span>
+
+                    <h3>Reporte consolidado de empresas</h3>
+
+                    <p>
+                        Compara los indicadores de gestión
+                        de las empresas autorizadas
+                        dentro del CRM.
+                    </p>
+
+                    <div class="reporte-etiquetas">
+
+                        <span>Multiempresa</span>
+                        <span>Consolidado</span>
+
+                    </div>
+
+                    <button type="button"
+                            class="btn btn-outline"
+                            data-generar="empresas">
+
+                        Consultar reporte
+
+                    </button>
+
+                </article>
+
+
+                <!-- REPORTE USUARIOS -->
+
+                <article class="reporte-card"
+                         data-categoria="administrativa"
+                         data-reporte="usuarios">
+
+                    <div class="reporte-icono gris">
+                        US
+                    </div>
+
+                    <span class="categoria-badge">
+                        Administración
+                    </span>
+
+                    <h3>Reporte de usuarios</h3>
+
+                    <p>
+                        Consulta usuarios registrados,
+                        roles, estados y empresas
+                        autorizadas.
+                    </p>
+
+                    <div class="reporte-etiquetas">
+
+                        <span>Usuarios</span>
+                        <span>Roles</span>
+
+                    </div>
+
+                    <button type="button"
+                            class="btn btn-outline"
+                            data-generar="usuarios">
+
+                        Consultar reporte
+
+                    </button>
+
+                </article>
+
+
+                <!-- REPORTE AUDITORÍA -->
+
+                <article class="reporte-card"
+                         data-categoria="seguridad"
+                         data-reporte="auditoria">
+
+                    <div class="reporte-icono rojo">
+                        AD
+                    </div>
+
+                    <span class="categoria-badge">
+                        Seguridad y auditoría
+                    </span>
+
+                    <h3>Auditoría del sistema</h3>
+
+                    <p>
+                        Consulta los cambios auditados,
+                        responsables y trazabilidad
+                        de las operaciones disponibles.
+                    </p>
+
+                    <div class="reporte-etiquetas">
+
+                        <span>Seguridad</span>
+                        <span>Trazabilidad</span>
+
+                    </div>
+
+                    <button type="button"
+                            class="btn btn-outline"
+                            data-generar="auditoria">
+
+                        Consultar reporte
+
+                    </button>
+
+                </article>
+
+            </div>
+
+
+            <div class="estado-vacio"
+                 id="catalogoVacio"
+                 hidden>
+
+                <h3>No se encontraron reportes</h3>
+
+                <p>
+                    Modifica los filtros de búsqueda.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =============================================
+         RESULTADOS DEL REPORTE
+    ============================================== -->
+
+    <section id="vistaResultados" hidden>
+
+        <div class="panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2 id="tituloReporte">
+                        Resultados del reporte
+                    </h2>
+
+                    <p id="descripcionReporte">
+                        Selecciona un reporte para consultar
+                        su información.
+                    </p>
+
+                </div>
+
+                <div class="header-actions">
+
+                    <button type="button"
+                            class="btn btn-outline"
+                            id="btnModificarFiltros"
+                            disabled>
+
+                        Modificar filtros
+
+                    </button>
+
+                    <button type="button"
+                            class="btn btn-secondary"
+                            id="btnActualizarReporte"
+                            disabled>
+
+                        Actualizar
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- INFORMACIÓN DEL REPORTE -->
+
+            <div class="reporte-informacion">
+
+                <div class="informacion-item">
+
+                    <span>Empresa</span>
+
+                    <strong id="resultadoEmpresa">
+                        —
+                    </strong>
+
+                </div>
+
+                <div class="informacion-item">
+
+                    <span>Período</span>
+
+                    <strong id="resultadoPeriodo">
+                        —
+                    </strong>
+
+                </div>
+
+                <div class="informacion-item">
+
+                    <span>Registros</span>
+
+                    <strong id="resultadoRegistros">
+                        —
+                    </strong>
+
+                </div>
+
+                <div class="informacion-item">
+
+                    <span>Fecha de generación</span>
+
+                    <strong id="resultadoFecha">
+                        —
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- RESUMEN DE RESULTADOS -->
+
+            <div class="resumen-grid"
+                 id="resumenReporte">
+
+            </div>
+
+
+            <!-- GRÁFICOS -->
+
+            <section class="graficos-grid">
+
+                <article class="grafico-card">
+
+                    <div class="grafico-header">
+
+                        <h3>Distribución de resultados</h3>
+
+                        <p>Resumen de los datos consultados</p>
+
+                    </div>
+
+                    <div id="graficoDistribucion"
+                         class="grafico-contenido">
+
+                        <div class="estado-vacio">
+
+                            <p>
+                                Información no disponible.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <article class="grafico-card">
+
+                    <div class="grafico-header">
+
+                        <h3>Análisis del período</h3>
+
+                        <p>Comportamiento de los indicadores</p>
+
+                    </div>
+
+                    <div id="graficoPeriodo"
+                         class="grafico-contenido">
+
+                        <div class="estado-vacio">
+
+                            <p>
+                                Información no disponible.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- TABLA Y EXPORTACIONES -->
+
+            <div class="tabla-toolbar">
+
+                <div>
+
+                    <h3>Detalle de registros</h3>
+
+                    <span id="contadorResultados">
+                        Sin datos consultados
+                    </span>
+
+                </div>
+
+                <div class="exportaciones">
+
+                    <button type="button"
+                            class="btn btn-excel"
+                            id="btnExportarExcel"
+                            disabled>
+
+                        Exportar Excel
+
+                    </button>
+
+                    <button type="button"
+                            class="btn btn-pdf"
+                            id="btnExportarPDF"
+                            disabled>
+
+                        Exportar PDF
+
+                    </button>
+
+                    <button type="button"
+                            class="btn btn-secondary"
+                            id="btnImprimir"
+                            disabled>
+
+                        Imprimir
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="tabla-responsive">
+
+                <table class="tabla-reportes">
+
+                    <thead id="encabezadoResultados">
+
+                        <tr>
+
+                            <th>Información del reporte</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="tablaResultados">
+
+                        <tr>
+
+                            <td class="tabla-vacia">
+
+                                No existen datos consultados.
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div class="tabla-footer">
+
+                <span id="informacionPaginacion">
+                    Sin registros
+                </span>
+
+                <div class="paginacion">
+
+                    <button type="button"
+                            class="btn btn-outline"
+                            id="btnAnterior"
+                            disabled>
+
+                        Anterior
+
+                    </button>
+
+                    <span id="paginaActual">
+                        1
+                    </span>
+
+                    <button type="button"
+                            class="btn btn-outline"
+                            id="btnSiguiente"
+                            disabled>
+
+                        Siguiente
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =============================================
+         HISTORIAL DE REPORTES
+    ============================================== -->
+
+    <section id="vistaHistorial" hidden>
+
+        <div class="panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2>Historial de reportes</h2>
+
+                    <p>
+                        Consulta los reportes preparados
+                        durante la sesión de demostración.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="historial-filtros">
+
+                <div class="campo">
+
+                    <label for="historialBusqueda">
+                        Buscar reporte
+                    </label>
+
+                    <input type="search"
+                           id="historialBusqueda"
+                           placeholder="Buscar por nombre...">
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="historialDesde">
+                        Desde
+                    </label>
+
+                    <input type="date"
+                           id="historialDesde">
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="historialHasta">
+                        Hasta
+                    </label>
+
+                    <input type="date"
+                           id="historialHasta">
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="historialEstado">
+                        Estado
+                    </label>
+
+                    <select id="historialEstado">
+
+                        <option value="">
+                            Todos
+                        </option>
+
+                        <option value="vista_previa">
+                            Vista previa
+                        </option>
+
+                        <option value="generado">
+                            Generado
+                        </option>
+
+                        <option value="fallido">
+                            Fallido
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <button type="button"
+                        class="btn btn-outline"
+                        id="btnLimpiarHistorial">
+
+                    Limpiar
+
+                </button>
+
+            </div>
+
+
+            <div class="tabla-responsive">
+
+                <table class="tabla-reportes">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Fecha</th>
+
+                            <th>Reporte</th>
+
+                            <th>Empresa</th>
+
+                            <th>Período</th>
+
+                            <th>Usuario</th>
+
+                            <th>Estado</th>
+
+                            <th>Acciones</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="tablaHistorial">
+
+                        <tr>
+
+                            <td colspan="7"
+                                class="tabla-vacia">
+
+                                No existen reportes en el historial.
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div class="tabla-footer">
+
+                <span id="contadorHistorial">
+                    0 reportes
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =============================================
+         INFORMACIÓN DEL SISTEMA
+    ============================================== -->
+
+    <section class="informacion-grid">
+
+        <article class="panel informacion-panel">
+
+            <h3>Actividad reciente</h3>
+
+            <div id="actividadReciente">
+
+                <div class="estado-vacio">
+
+                    <p>
+                        No existen actividades registradas.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <article class="panel informacion-panel">
+
+            <h3>Estado del módulo</h3>
+
+            <div class="estado-sistema">
+
+                <div class="estado-item">
+
+                    <span>Motor de reportes</span>
+
+                    <strong id="estadoMotor">
+                        Vista previa
+                    </strong>
+
+                </div>
+
+                <div class="estado-item">
+
+                    <span>Base de datos</span>
+
+                    <strong id="estadoBaseDatos">
+                        Pendiente de integración
+                    </strong>
+
+                </div>
+
+                <div class="estado-item">
+
+                    <span>Exportaciones</span>
+
+                    <strong id="estadoExportaciones">
+                        Pendientes de habilitación
+                    </strong>
+
+                </div>
+
+                <div class="estado-item">
+
+                    <span>Último reporte</span>
+
+                    <strong id="ultimoReporte">
+                        Sin registros
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <footer class="modulo-footer">
+
+        <span>
+            CRM MUNDIEMPRESARIAL
+        </span>
+
+        <span>
+            Departamento de Sistemas
+        </span>
+
+    </footer>
+
+</main>
+
+
+<!-- =============================================
+     MODAL GENERAR REPORTE
+============================================== -->
+
+<dialog id="modalReporte"
+        class="modal modal-amplio">
+
+    <form id="formReporte">
+
+        <div class="modal-header">
+
+            <div>
+
+                <h2 id="tituloModal">
+                    Generar reporte
+                </h2>
+
+                <p>
+                    Configura los parámetros de consulta.
+                </p>
+
+            </div>
+
+            <button type="button"
+                    class="btn-cerrar"
+                    id="btnCerrarModal"
+                    aria-label="Cerrar">
+
+                &times;
+
+            </button>
+
+        </div>
+
+
+        <div class="modal-body">
+
+            <section class="form-seccion">
+
+                <h3>Información general</h3>
+
+                <div class="form-grid">
+
+                    <div class="campo campo-completo">
+
+                        <label for="reporteTipo">
+                            Tipo de reporte *
+                        </label>
+
+                        <select id="reporteTipo" required>
+
+                            <option value="">
+                                Seleccionar reporte
+                            </option>
+
+                            <option value="clientes">
+                                Reporte de clientes
+                            </option>
+
+                            <option value="asesores">
+                                Rendimiento de asesores
+                            </option>
+
+                            <option value="asignaciones">
+                                Reporte de asignaciones
+                            </option>
+
+                            <option value="seguimientos">
+                                Reporte de seguimientos
+                            </option>
+
+                            <option value="chatapp">
+                                Reporte de CHATAPP
+                            </option>
+
+                            <option value="calendario">
+                                Reporte de calendario
+                            </option>
+
+                            <option value="tareas">
+                                Reporte de tareas
+                            </option>
+
+                            <option value="automatizaciones">
+                                Reporte de automatizaciones
+                            </option>
+
+                            <option value="empresas">
+                                Consolidado de empresas
+                            </option>
+
+                            <option value="usuarios">
+                                Reporte de usuarios
+                            </option>
+
+                            <option value="auditoria">
+                                Auditoría del sistema
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label for="reporteEmpresa">
+                            Empresa *
+                        </label>
+
+                        <select id="reporteEmpresa" required>
+
+                            <option value="">
+                                Seleccionar empresa autorizada
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label for="reporteAsesor">
+                            Asesor
+                        </label>
+
+                        <select id="reporteAsesor">
+
+                            <option value="">
+                                Todos los autorizados
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- PERÍODO DE CONSULTA -->
+
+            <section class="form-seccion">
+
+                <h3>Período de consulta</h3>
+
+                <div class="form-grid">
+
+                    <div class="campo campo-completo">
+
+                        <label for="reportePeriodo">
+                            Seleccionar período
+                        </label>
+
+                        <select id="reportePeriodo">
+
+                            <option value="hoy">
+                                Hoy
+                            </option>
+
+                            <option value="semana">
+                                Esta semana
+                            </option>
+
+                            <option value="mes" selected>
+                                Este mes
+                            </option>
+
+                            <option value="mes_anterior">
+                                Mes anterior
+                            </option>
+
+                            <option value="trimestre">
+                                Este trimestre
+                            </option>
+
+                            <option value="anio">
+                                Este año
+                            </option>
+
+                            <option value="personalizado">
+                                Personalizado
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label for="reporteDesde">
+                            Fecha inicial *
+                        </label>
+
+                        <input type="date"
+                               id="reporteDesde"
+                               required>
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label for="reporteHasta">
+                            Fecha final *
+                        </label>
+
+                        <input type="date"
+                               id="reporteHasta"
+                               required>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FILTROS ADICIONALES -->
+
+            <section class="form-seccion">
+
+                <h3>Filtros adicionales</h3>
+
+                <div class="form-grid">
+
+                    <div class="campo">
+
+                        <label for="reporteEstado">
+                            Estado
+                        </label>
+
+                        <select id="reporteEstado">
+
+                            <option value="">
+                                Todos los estados
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label for="reporteAgrupacion">
+                            Agrupar información por
+                        </label>
+
+                        <select id="reporteAgrupacion">
+
+                            <option value="ninguna">
+                                Sin agrupación
+                            </option>
+
+                            <option value="empresa">
+                                Empresa
+                            </option>
+
+                            <option value="asesor">
+                                Asesor
+                            </option>
+
+                            <option value="estado">
+                                Estado
+                            </option>
+
+                            <option value="dia">
+                                Día
+                            </option>
+
+                            <option value="mes">
+                                Mes
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="campo campo-completo">
+
+                        <label for="reporteObservaciones">
+                            Observaciones
+                        </label>
+
+                        <textarea
+                            id="reporteObservaciones"
+                            rows="3"
+                            maxlength="500"
+                            placeholder="Observaciones opcionales..."></textarea>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- CONFIGURACIÓN DE PRESENTACIÓN -->
+
+            <section class="form-seccion">
+
+                <h3>Presentación del reporte</h3>
+
+                <div class="opciones-reporte">
+
+                    <label class="check-opcion">
+
+                        <input type="checkbox"
+                               id="incluirResumen"
+                               checked>
+
+                        Incluir resumen de indicadores
+
+                    </label>
+
+                    <label class="check-opcion">
+
+                        <input type="checkbox"
+                               id="incluirGraficos"
+                               checked>
+
+                        Incluir gráficos estadísticos
+
+                    </label>
+
+                    <label class="check-opcion">
+
+                        <input type="checkbox"
+                               id="incluirDetalle"
+                               checked>
+
+                        Incluir detalle de registros
+
+                    </label>
+
+                    <label class="check-opcion">
+
+                        <input type="checkbox"
+                               id="incluirEncabezado"
+                               checked>
+
+                        Incluir encabezado institucional
+
+                    </label>
+
+                </div>
+
+            </section>
+
+
+            <div class="aviso-demostracion">
+
+                <strong>Modo demostración</strong>
+
+                <p>
+                    Esta interfaz permite configurar una
+                    vista previa del reporte. Todavía no
+                    consulta información de PostgreSQL
+                    ni genera documentos oficiales.
+                </p>
+
+            </div>
+
+
+            <div id="mensajeFormulario"
+                 class="mensaje-formulario"
+                 role="alert"
+                 hidden>
+
+            </div>
+
+        </div>
+
+
+        <div class="modal-footer">
+
+            <button type="button"
+                    class="btn btn-secondary"
+                    id="btnCancelarReporte">
+
+                Cancelar
+
+            </button>
+
+            <button type="submit"
+                    class="btn btn-primary"
+                    id="btnGenerarReporte">
+
+                Generar vista previa
+
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+
+<!-- =============================================
+     MODAL DETALLE DEL HISTORIAL
+============================================== -->
+
+<dialog id="modalDetalle"
+        class="modal">
+
+    <div class="modal-header">
+
+        <div>
+
+            <h2>Detalle del reporte</h2>
+
+            <p>Información de la consulta realizada.</p>
+
+        </div>
+
+        <button type="button"
+                class="btn-cerrar"
+                id="btnCerrarDetalle"
+                aria-label="Cerrar">
+
+            &times;
+
+        </button>
+
+    </div>
+
+
+    <div class="modal-body"
+         id="contenidoDetalle">
+
+    </div>
+
+
+    <div class="modal-footer">
+
+        <button type="button"
+                class="btn btn-secondary"
+                id="btnCerrarDetalleFooter">
+
+            Cerrar
+
+        </button>
+
+        <button type="button"
+                class="btn btn-primary"
+                id="btnConsultarDetalle">
+
+            Consultar nuevamente
+
+        </button>
+
+    </div>
+
+</dialog>
+
+
+<!-- NOTIFICACIONES -->
+
+<div id="toastContainer"
+     class="toast-container"
+     aria-live="polite">
+
+</div>
+
+</body>
+
+</html>

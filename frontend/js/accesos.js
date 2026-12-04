@@ -20,53 +20,48 @@ window.ControlAccesos = (() => {
 
     let permisosCargados = false;
 
-    // ==================================================
-    // 2. RELACIÓN ENTRE MÓDULOS Y PERMISOS
-    // ==================================================
+   const MODULOS = Object.freeze({
 
-    const MODULOS = Object.freeze({
+    "Dashboard": "dashboard.empresa",
 
-        "Dashboard": "dashboard.empresa",
+    "CHATAPP": "chatapp.acceder",
 
-        "CHATAPP": "chatapp.acceder",
+    "Clientes": "clientes.ver",
 
-        "Clientes": "clientes.ver",
+    "Activar / Inactivar clientes": "clientes.estado",
 
-        "Activar / Inactivar clientes": "clientes.estado",
+    "Asesores": "asesores.ver",
 
-        "Asesores": "asesores.ver",
+    "Asignaciones": "clientes.asignar",
 
-        "Asignaciones": "clientes.asignar",
+    "Seguimientos": "seguimientos.gestionar",
 
-        "Seguimientos": "seguimientos.gestionar",
+    "Empresas": [
+        "empresas.crear",
+        "empresas.editar",
+        "empresas.estado"
+    ],
 
-        "Empresas": [
-            "empresas.crear",
-            "empresas.editar",
-            "empresas.estado"
-        ],
+    "Usuarios": "usuarios.ver",
 
-        "Usuarios": "usuarios.ver",
+    "Reportes": "reportes.acceder",
 
-        "Reportes": "reportes.acceder"
+    "Calendario": "calendario.ver",
 
-    });
+    "Tareas": "tareas.ver",
 
+    "Automatizaciones": "automatizaciones.ver",
+
+    "Configuración": "configuracion.acceder"
+
+});
     // ==================================================
     // 3. MÓDULOS PENDIENTES DE IMPLEMENTACIÓN
     // ==================================================
 
-    const MODULOS_PENDIENTES = new Set([
-
-        "Calendario",
-
-        "Tareas",
-
-        "Automatizaciones",
-
-        "Configuración"
-
-    ]);
+const MODULOS_PENDIENTES = new Set([
+    "Ventas"
+]);
 
     // ==================================================
     // 4. LIMPIAR ESTADO DE SEGURIDAD

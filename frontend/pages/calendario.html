@@ -1,0 +1,455 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Calendario | CRM MUNDIEMPRESARIAL</title>
+
+    <link rel="stylesheet" href="../css/calendario.css">
+    <script src="../js/calendario.js" defer></script>
+</head>
+
+<body>
+
+<main class="calendario-container">
+
+    <!-- ENCABEZADO -->
+    <header class="modulo-header">
+
+        <div>
+            <span class="modulo-etiqueta">GESTIÓN COMERCIAL</span>
+            <h1>Calendario comercial</h1>
+            <p>Organiza tus citas, reuniones y actividades comerciales.</p>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="btnNuevaActividad">
+            + Nueva actividad
+        </button>
+
+    </header>
+
+    <!-- EMPRESA SELECCIONADA -->
+    <section class="empresa-banner">
+        <div>
+            <span>ENTORNO EMPRESARIAL</span>
+            <h3 id="nombreEmpresa">Empresa no seleccionada</h3>
+            <p>Agenda y planificación de actividades comerciales.</p>
+        </div>
+
+        <span class="empresa-badge">Calendario empresarial</span>
+    </section>
+
+    <!-- INDICADORES -->
+    <section class="metricas-grid">
+
+        <article class="metrica-card">
+            <span>Total actividades</span>
+            <strong id="totalActividades">0</strong>
+            <small>Actividades registradas</small>
+        </article>
+
+        <article class="metrica-card pendientes">
+            <span>Pendientes</span>
+            <strong id="totalPendientes">0</strong>
+            <small>Por realizar</small>
+        </article>
+
+        <article class="metrica-card completadas">
+            <span>Completadas</span>
+            <strong id="totalCompletadas">0</strong>
+            <small>Actividades realizadas</small>
+        </article>
+
+        <article class="metrica-card vencidas">
+            <span>Vencidas</span>
+            <strong id="totalVencidas">0</strong>
+            <small>Requieren atención</small>
+        </article>
+
+    </section>
+
+    <!-- FILTROS -->
+    <section class="panel filtros-panel">
+
+        <div class="panel-header">
+            <h2>Filtros de actividades</h2>
+            <button type="button" class="btn btn-secondary" id="btnLimpiarFiltros">
+                Limpiar filtros
+            </button>
+        </div>
+
+        <div class="filtros-grid">
+
+            <div class="campo">
+                <label for="filtroBusqueda">Buscar actividad</label>
+                <input type="search" id="filtroBusqueda"
+                       placeholder="Buscar por título o cliente">
+            </div>
+
+            <div class="campo">
+                <label for="filtroAsesor">Asesor</label>
+                <select id="filtroAsesor">
+                    <option value="">Todos los autorizados</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="filtroTipo">Tipo de actividad</label>
+                <select id="filtroTipo">
+                    <option value="">Todos los tipos</option>
+                    <option value="cita">Cita</option>
+                    <option value="reunion">Reunión</option>
+                    <option value="llamada">Llamada</option>
+                    <option value="seguimiento">Seguimiento</option>
+                    <option value="recordatorio">Recordatorio</option>
+                    <option value="otro">Otro</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="filtroEstado">Estado</label>
+                <select id="filtroEstado">
+                    <option value="">Todos los estados</option>
+                    <option value="pendiente">Pendiente</option>
+                    <option value="completada">Completada</option>
+                    <option value="vencida">Vencida</option>
+                    <option value="cancelada">Cancelada</option>
+                </select>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <section class="calendario-layout">
+
+        <!-- CALENDARIO -->
+        <article class="panel calendario-panel">
+
+            <div class="calendario-toolbar">
+
+                <div class="calendario-navegacion">
+
+                    <button type="button" class="btn-icon" id="btnAnterior"
+                            aria-label="Periodo anterior">
+                        &#10094;
+                    </button>
+
+                    <h2 id="tituloCalendario">Calendario</h2>
+
+                    <button type="button" class="btn-icon" id="btnSiguiente"
+                            aria-label="Periodo siguiente">
+                        &#10095;
+                    </button>
+
+                    <button type="button" class="btn btn-secondary" id="btnHoy">
+                        Hoy
+                    </button>
+
+                </div>
+
+                <div class="selector-vista">
+                    <button type="button" class="vista-btn active" data-vista="mes">
+                        Mes
+                    </button>
+
+                    <button type="button" class="vista-btn" data-vista="semana">
+                        Semana
+                    </button>
+
+                    <button type="button" class="vista-btn" data-vista="dia">
+                        Día
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="dias-semana" id="diasSemana">
+                <span>Lun</span>
+                <span>Mar</span>
+                <span>Mié</span>
+                <span>Jue</span>
+                <span>Vie</span>
+                <span>Sáb</span>
+                <span>Dom</span>
+            </div>
+
+            <div class="calendario-grid" id="calendarioGrid">
+                <!-- Generado mediante JavaScript -->
+            </div>
+
+            <div class="calendario-leyenda">
+                <span><i class="punto cita"></i>Citas</span>
+                <span><i class="punto reunion"></i>Reuniones</span>
+                <span><i class="punto llamada"></i>Llamadas</span>
+                <span><i class="punto seguimiento"></i>Seguimientos</span>
+                <span><i class="punto recordatorio"></i>Recordatorios</span>
+            </div>
+
+        </article>
+
+        <!-- PANEL LATERAL -->
+        <aside class="agenda-lateral">
+
+            <article class="panel agenda-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h2>Agenda del día</h2>
+                        <p id="fechaSeleccionada">Selecciona una fecha</p>
+                    </div>
+                </div>
+
+                <div id="agendaDia" class="agenda-lista">
+
+                    <div class="estado-vacio">
+                        <div class="estado-icono">&#128197;</div>
+                        <h3>Sin actividades</h3>
+                        <p>No existen actividades programadas para esta fecha.</p>
+                    </div>
+
+                </div>
+
+                <button type="button" class="btn btn-outline btn-block"
+                        id="btnActividadDia">
+                    + Agendar actividad
+                </button>
+
+            </article>
+
+            <article class="panel proximas-panel">
+
+                <div class="panel-header">
+                    <h2>Próximas actividades</h2>
+                </div>
+
+                <div id="proximasActividades" class="agenda-lista">
+
+                    <div class="estado-vacio">
+                        <h3>Sin actividades próximas</h3>
+                        <p>Las actividades programadas aparecerán aquí.</p>
+                    </div>
+
+                </div>
+
+            </article>
+
+        </aside>
+
+    </section>
+
+    <!-- LISTADO GENERAL -->
+    <section class="panel listado-panel">
+
+        <div class="panel-header">
+            <div>
+                <h2>Listado de actividades</h2>
+                <p>Consulta y administra las actividades comerciales.</p>
+            </div>
+
+            <span class="contador" id="contadorRegistros">0 registros</span>
+        </div>
+
+        <div class="tabla-responsive">
+
+            <table class="tabla-actividades">
+
+                <thead>
+                    <tr>
+                        <th>Actividad</th>
+                        <th>Cliente</th>
+                        <th>Responsable</th>
+                        <th>Tipo</th>
+                        <th>Fecha y hora</th>
+                        <th>Prioridad</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tablaActividades">
+                    <tr>
+                        <td colspan="8" class="tabla-vacia">
+                            No existen actividades registradas.
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- MODAL CREAR / EDITAR ACTIVIDAD -->
+<dialog class="modal" id="modalActividad">
+
+    <div class="modal-contenido">
+
+        <header class="modal-header">
+
+            <div>
+                <h2 id="tituloModal">Nueva actividad</h2>
+                <p>Completa la información de la actividad comercial.</p>
+            </div>
+
+            <button type="button" class="btn-cerrar"
+                    id="btnCerrarModal" aria-label="Cerrar">
+                &times;
+            </button>
+
+        </header>
+
+        <form id="formActividad">
+
+            <input type="hidden" id="actividadId">
+
+            <div class="modal-body">
+
+                <div class="form-grid">
+
+                    <div class="campo campo-completo">
+                        <label for="actividadTitulo">Título de la actividad *</label>
+                        <input type="text" id="actividadTitulo"
+                               maxlength="150"
+                               placeholder="Ej. Reunión con cliente"
+                               required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="actividadTipo">Tipo de actividad *</label>
+
+                        <select id="actividadTipo" required>
+                            <option value="">Seleccionar</option>
+                            <option value="cita">Cita</option>
+                            <option value="reunion">Reunión</option>
+                            <option value="llamada">Llamada</option>
+                            <option value="seguimiento">Seguimiento</option>
+                            <option value="recordatorio">Recordatorio</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="actividadPrioridad">Prioridad *</label>
+
+                        <select id="actividadPrioridad" required>
+                            <option value="baja">Baja</option>
+                            <option value="media" selected>Media</option>
+                            <option value="alta">Alta</option>
+                            <option value="urgente">Urgente</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="actividadCliente">Cliente relacionado</label>
+
+                        <select id="actividadCliente">
+                            <option value="">Sin cliente relacionado</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="actividadResponsable">Responsable *</label>
+
+                        <select id="actividadResponsable" required>
+                            <option value="">Seleccionar responsable</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="actividadFecha">Fecha de inicio *</label>
+                        <input type="date" id="actividadFecha" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="actividadHora">Hora de inicio *</label>
+                        <input type="time" id="actividadHora" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="actividadFechaFin">Fecha de finalización</label>
+                        <input type="date" id="actividadFechaFin">
+                    </div>
+
+                    <div class="campo">
+                        <label for="actividadHoraFin">Hora de finalización</label>
+                        <input type="time" id="actividadHoraFin">
+                    </div>
+
+                    <div class="campo">
+                        <label for="actividadEstado">Estado</label>
+
+                        <select id="actividadEstado">
+                            <option value="pendiente">Pendiente</option>
+                            <option value="completada">Completada</option>
+                            <option value="cancelada">Cancelada</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="actividadRecordatorio">Recordatorio</label>
+
+                        <select id="actividadRecordatorio">
+                            <option value="0">Sin recordatorio</option>
+                            <option value="15">15 minutos antes</option>
+                            <option value="30">30 minutos antes</option>
+                            <option value="60">1 hora antes</option>
+                            <option value="1440">1 día antes</option>
+                        </select>
+                    </div>
+
+                    <div class="campo campo-completo">
+                        <label for="actividadUbicacion">Ubicación o enlace</label>
+
+                        <input type="text" id="actividadUbicacion"
+                               maxlength="250"
+                               placeholder="Dirección o enlace de reunión">
+                    </div>
+
+                    <div class="campo campo-completo">
+                        <label for="actividadDescripcion">Descripción</label>
+
+                        <textarea id="actividadDescripcion"
+                                  rows="4"
+                                  maxlength="2000"
+                                  placeholder="Detalles de la actividad"></textarea>
+                    </div>
+
+                </div>
+
+                <div id="mensajeFormulario" class="mensaje-formulario"
+                     role="status" hidden></div>
+
+            </div>
+
+            <footer class="modal-footer">
+
+                <button type="button" class="btn btn-secondary"
+                        id="btnCancelarActividad">
+                    Cancelar
+                </button>
+
+                <button type="submit" class="btn btn-primary"
+                        id="btnGuardarActividad">
+                    Guardar actividad
+                </button>
+
+            </footer>
+
+        </form>
+
+    </div>
+
+</dialog>
+
+<!-- NOTIFICACIONES -->
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+</body>
+</html>

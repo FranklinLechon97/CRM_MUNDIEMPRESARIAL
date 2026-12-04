@@ -1168,6 +1168,387 @@ body {
     height: calc(100vh - 150px);
     min-height: 550px;
     border: none;
-    background: #f1f5f9;
+    background: #f1f5f9;border-radius: 14px;
+}
+/* =============================================
+   INTEGRACIÓN CHATAPP MULTIEMPRESA
+============================================= */
+
+#chatappView {
+    width: 100%;
+    min-width: 0;
+}
+
+#chatappView[hidden] {
+    display: none !important;
+}
+
+#chatappFrame {
+    display: block;
+    width: 100%;
+    height: calc(100vh - 150px);
+    min-height: 650px;
+    border: none;
     border-radius: 14px;
+    background: #f1f5f9;
+}
+/* MÓDULO CALENDARIO COMERCIAL */
+
+#calendarioView {
+    width: 100%;
+    min-width: 0;
+}
+
+#calendarioView[hidden] {
+    display: none !important;
+}
+
+#calendarioFrame {
+    display: block;
+    width: 100%;
+    height: calc(100vh - 150px);
+    min-height: 650px;
+    border: none;
+    border-radius: 14px;
+    background: #f1f5f9;
+}
+
+@media (max-width: 768px) {
+    #calendarioFrame {
+        height: calc(100vh - 110px);
+        min-height: 550px;
+        border-radius: 10px;
+    }
+}
+/* ==========================================
+   MÓDULO TAREAS
+========================================== */
+
+#tareasView {
+    width: 100%;
+    min-width: 0;
+}
+
+#tareasView[hidden] {
+    display: none !important;
+}
+
+#tareasFrame {
+    display: block;
+    width: 100%;
+    height: calc(100vh - 150px);
+    min-height: 650px;
+    border: none;
+    border-radius: 14px;
+    background: #f1f5f9;
+}
+
+/* RESPONSIVE - MÓDULO TAREAS */
+
+@media (max-width: 768px) {
+
+    #tareasFrame {
+        height: calc(100vh - 110px);
+        min-height: 550px;
+        border-radius: 10px;
+    }
+
+}
+/* =====================================================
+   MÓDULO AUTOMATIZACIONES
+   ===================================================== */
+
+#automatizacionesView {
+    width: 100%;
+    min-width: 0;
+}
+
+#automatizacionesView[hidden] {
+    display: none !important;
+}
+
+#automatizacionesFrame {
+    display: block;
+    width: 100%;
+    height: calc(100vh - 150px);
+    min-height: 650px;
+    border: none;
+    border-radius: 14px;
+    background: #f1f5f9;
+}
+
+/* DISEÑO RESPONSIVO */
+
+@media (max-width: 768px) {
+
+    #automatizacionesFrame {
+        height: calc(100vh - 110px);
+        min-height: 550px;
+        border-radius: 10px;
+    }
+
+}
+/* =====================================================
+   INTEGRACIÓN MÓDULO REPORTES EMPRESARIALES
+   ===================================================== */
+
+#reportesView {
+    width: 100%;
+    min-width: 0;
+}
+
+#reportesView[hidden] {
+    display: none !important;
+}
+
+#reportesFrame {
+    display: block;
+    width: 100%;
+    height: calc(100vh - 150px);
+    min-height: 650px;
+    border: none;
+    border-radius: 14px;
+    background: #f1f5f9;
+}
+
+/* DISEÑO RESPONSIVO */
+
+@media (max-width: 768px) {
+
+    #reportesFrame {
+        height: calc(100vh - 110px);
+        min-height: 550px;
+        border-radius: 10px;
+    }
+
+}
+/* ==========================================
+   MÓDULO CONFIGURACIÓN
+   ========================================== */
+
+#configuracionView {
+    width: 100%;
+    min-width: 0;
+}
+
+#configuracionView[hidden] {
+    display: none !important;
+}
+
+#configuracionFrame {
+    display: block;
+    width: 100%;
+    height: calc(100vh - 150px);
+    min-height: 650px;
+    border: none;
+    border-radius: 14px;
+    background: #f1f5f9;
+}
+
+/* CONFIGURACIÓN RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    #configuracionFrame {
+        height: calc(100vh - 110px);
+        min-height: 550px;
+        border-radius: 10px;
+    }
+
+}
+/* ==========================================
+   SELECTOR EMPRESARIAL DE MÓDULOS
+   ========================================== */
+
+#moduleEmptyState[hidden],
+#moduleCompanySelector[hidden] {
+    display: none !important;
+}
+
+.module-company-selector {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    box-sizing: border-box;
+}
+
+/* ENCABEZADO */
+
+.module-company-heading {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.module-company-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 18px;
+    border-radius: 18px;
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.module-company-icon svg {
+    width: 30px;
+    height: 30px;
+}
+
+.module-company-heading h3 {
+    margin: 0 0 10px;
+    font-size: 24px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.module-company-heading p {
+    margin: 0;
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+/* CUADRÍCULA DE EMPRESAS */
+
+.module-company-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+/* TARJETAS EMPRESARIALES */
+
+.module-company-card {
+    --company-color: #2563eb;
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    min-height: 180px;
+    padding: 24px;
+
+    font-family: inherit;
+    text-align: center;
+
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid var(--company-color);
+    border-radius: 16px;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.module-company-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--company-color);
+    box-shadow: 0 12px 25px rgba(15, 23, 42, 0.10);
+}
+
+.module-company-card:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 4px;
+}
+
+/* IDENTIDAD DE LA EMPRESA */
+
+.module-company-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 58px;
+    height: 58px;
+
+    border-radius: 16px;
+    background: #f1f5f9;
+    color: var(--company-color);
+
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.module-company-card-icon svg {
+    width: 28px;
+    height: 28px;
+}
+
+.module-company-card-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+    overflow-wrap: anywhere;
+}
+
+.module-company-card-action {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--company-color);
+}
+
+/* MENSAJE INFERIOR */
+
+.module-company-footer {
+    margin-top: 28px;
+    text-align: center;
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* DISEÑO RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .module-company-selector {
+        padding: 28px 15px;
+    }
+
+    .module-company-grid {
+        gap: 14px;
+    }
+
+    .module-company-card {
+        min-height: 160px;
+        padding: 18px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .module-company-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .module-company-heading h3 {
+        font-size: 21px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .module-company-card {
+        transition: none;
+    }
+
+    .module-company-card:hover {
+        transform: none;
+    }
+
 }

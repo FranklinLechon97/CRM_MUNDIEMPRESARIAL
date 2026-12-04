@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Tareas | CRM MUNDIEMPRESARIAL</title>
+
+    <link rel="stylesheet" href="/css/tareas.css">
+
+    <script src="/js/tareas.js" defer></script>
+</head>
+
+<body>
+
+<main class="tareas-container">
+
+    <!-- ENCABEZADO DEL MÓDULO -->
+
+    <header class="modulo-header">
+
+        <div>
+            <span class="modulo-etiqueta">
+                GESTIÓN COMERCIAL
+            </span>
+
+            <h1>Gestión de tareas</h1>
+
+            <p>
+                Organiza, asigna y controla las actividades
+                de tu equipo comercial.
+            </p>
+        </div>
+
+        <button type="button"
+                class="btn btn-primary"
+                id="btnNuevaTarea">
+            + Nueva tarea
+        </button>
+
+    </header>
+
+
+    <!-- ENTORNO EMPRESARIAL -->
+
+    <section class="empresa-banner">
+
+        <div>
+            <span>ESPACIO DE TRABAJO</span>
+
+            <h3 id="nombreEmpresa">
+                Tareas — Vista previa
+            </h3>
+
+            <p>
+                Gestiona las actividades de la empresa.
+            </p>
+        </div>
+
+        <span class="empresa-badge">
+            MODO DEMOSTRACIÓN
+        </span>
+
+    </section>
+
+
+    <!-- INDICADORES -->
+
+    <section class="metricas-grid">
+
+        <article class="metrica-card">
+            <span>Total de tareas</span>
+            <strong id="totalTareas">0</strong>
+            <small>Actividades registradas</small>
+        </article>
+
+        <article class="metrica-card pendientes">
+            <span>Pendientes</span>
+            <strong id="totalPendientes">0</strong>
+            <small>Por iniciar</small>
+        </article>
+
+        <article class="metrica-card proceso">
+            <span>En proceso</span>
+            <strong id="totalProceso">0</strong>
+            <small>Actividades en ejecución</small>
+        </article>
+
+        <article class="metrica-card completadas">
+            <span>Completadas</span>
+            <strong id="totalCompletadas">0</strong>
+            <small>Actividades finalizadas</small>
+        </article>
+
+        <article class="metrica-card vencidas">
+            <span>Vencidas</span>
+            <strong id="totalVencidas">0</strong>
+            <small>Requieren atención</small>
+        </article>
+
+    </section>
+
+
+    <!-- PRODUCTIVIDAD -->
+
+    <section class="panel productividad-panel">
+
+        <div class="productividad-info">
+
+            <div>
+                <h2>Cumplimiento de tareas</h2>
+
+                <p>
+                    Control del rendimiento de las actividades.
+                </p>
+            </div>
+
+            <strong id="porcentajeCumplimiento">
+                0%
+            </strong>
+
+        </div>
+
+        <div class="barra-progreso">
+
+            <div id="barraCumplimiento"
+                 class="barra-progreso-valor"
+                 role="progressbar"
+                 aria-label="Cumplimiento de tareas"
+                 aria-valuemin="0"
+                 aria-valuemax="100"
+                 aria-valuenow="0">
+            </div>
+
+        </div>
+
+        <small id="detalleCumplimiento">
+            No existen tareas registradas.
+        </small>
+
+    </section>
+
+
+    <!-- FILTROS -->
+
+    <section class="panel filtros-panel">
+
+        <div class="panel-header">
+
+            <div>
+                <h2>Filtros de búsqueda</h2>
+                <p>Encuentra rápidamente tus actividades.</p>
+            </div>
+
+            <button type="button"
+                    class="btn btn-secondary"
+                    id="btnLimpiarFiltros">
+                Limpiar filtros
+            </button>
+
+        </div>
+
+        <div class="filtros-grid">
+
+            <div class="campo">
+
+                <label for="filtroBusqueda">
+                    Buscar tarea
+                </label>
+
+                <input type="search"
+                       id="filtroBusqueda"
+                       placeholder="Título, cliente o descripción">
+
+            </div>
+
+            <div class="campo">
+
+                <label for="filtroResponsable">
+                    Responsable
+                </label>
+
+                <select id="filtroResponsable">
+                    <option value="">Todos</option>
+                </select>
+
+            </div>
+
+            <div class="campo">
+
+                <label for="filtroPrioridad">
+                    Prioridad
+                </label>
+
+                <select id="filtroPrioridad">
+
+                    <option value="">Todas</option>
+                    <option value="baja">Baja</option>
+                    <option value="media">Media</option>
+                    <option value="alta">Alta</option>
+                    <option value="urgente">Urgente</option>
+
+                </select>
+
+            </div>
+
+            <div class="campo">
+
+                <label for="filtroEstado">
+                    Estado
+                </label>
+
+                <select id="filtroEstado">
+
+                    <option value="">Todos</option>
+                    <option value="pendiente">Pendiente</option>
+                    <option value="proceso">En proceso</option>
+                    <option value="completada">Completada</option>
+                    <option value="vencida">Vencida</option>
+                    <option value="cancelada">Cancelada</option>
+
+                </select>
+
+            </div>
+
+            <div class="campo">
+
+                <label for="filtroFecha">
+                    Fecha de vencimiento
+                </label>
+
+                <input type="date" id="filtroFecha">
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SELECTOR DE VISTA -->
+
+    <section class="tareas-toolbar">
+
+        <div>
+            <h2>Tablero de actividades</h2>
+
+            <p>
+                Visualiza y administra las tareas de tu equipo.
+            </p>
+        </div>
+
+        <div class="selector-vista">
+
+            <button type="button"
+                    class="vista-btn active"
+                    data-vista="kanban"
+                    aria-pressed="true">
+                Kanban
+            </button>
+
+            <button type="button"
+                    class="vista-btn"
+                    data-vista="lista"
+                    aria-pressed="false">
+                Lista
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- TABLERO KANBAN -->
+
+    <section id="vistaKanban">
+
+        <div class="kanban-grid">
+
+            <!-- PENDIENTES -->
+
+            <article class="kanban-columna pendiente">
+
+                <header class="kanban-header">
+
+                    <div class="kanban-titulo">
+
+                        <span class="estado-punto pendiente"></span>
+
+                        <h3>Pendientes</h3>
+
+                        <span class="kanban-contador"
+                              id="contadorPendientes">0</span>
+
+                    </div>
+
+                    <button type="button"
+                            class="btn-agregar"
+                            data-nueva-tarea="pendiente"
+                            title="Agregar tarea pendiente">
+                        +
+                    </button>
+
+                </header>
+
+                <div class="kanban-lista"
+                     id="kanbanPendientes">
+                </div>
+
+            </article>
+
+
+            <!-- EN PROCESO -->
+
+            <article class="kanban-columna proceso">
+
+                <header class="kanban-header">
+
+                    <div class="kanban-titulo">
+
+                        <span class="estado-punto proceso"></span>
+
+                        <h3>En proceso</h3>
+
+                        <span class="kanban-contador"
+                              id="contadorProceso">0</span>
+
+                    </div>
+
+                    <button type="button"
+                            class="btn-agregar"
+                            data-nueva-tarea="proceso"
+                            title="Agregar tarea en proceso">
+                        +
+                    </button>
+
+                </header>
+
+                <div class="kanban-lista"
+                     id="kanbanProceso">
+                </div>
+
+            </article>
+
+
+            <!-- COMPLETADAS -->
+
+            <article class="kanban-columna completada">
+
+                <header class="kanban-header">
+
+                    <div class="kanban-titulo">
+
+                        <span class="estado-punto completada"></span>
+
+                        <h3>Completadas</h3>
+
+                        <span class="kanban-contador"
+                              id="contadorCompletadas">0</span>
+
+                    </div>
+
+                </header>
+
+                <div class="kanban-lista"
+                     id="kanbanCompletadas">
+                </div>
+
+            </article>
+
+
+            <!-- VENCIDAS -->
+
+            <article class="kanban-columna vencida">
+
+                <header class="kanban-header">
+
+                    <div class="kanban-titulo">
+
+                        <span class="estado-punto vencida"></span>
+
+                        <h3>Vencidas</h3>
+
+                        <span class="kanban-contador"
+                              id="contadorVencidas">0</span>
+
+                    </div>
+
+                </header>
+
+                <div class="kanban-lista"
+                     id="kanbanVencidas">
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- VISTA DE LISTA -->
+
+    <section id="vistaLista"
+             class="panel listado-panel"
+             hidden>
+
+        <div class="panel-header">
+
+            <div>
+                <h2>Listado de tareas</h2>
+                <p>Consulta todas las actividades registradas.</p>
+            </div>
+
+            <span class="contador"
+                  id="contadorRegistros">
+                0 registros
+            </span>
+
+        </div>
+
+        <div class="tabla-responsive">
+
+            <table class="tabla-tareas">
+
+                <thead>
+                    <tr>
+                        <th>Tarea</th>
+                        <th>Categoría</th>
+                        <th>Cliente</th>
+                        <th>Responsable</th>
+                        <th>Prioridad</th>
+                        <th>Vencimiento</th>
+                        <th>Estado</th>
+                        <th>Progreso</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tablaTareas">
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- RESUMEN DE ACTIVIDADES -->
+
+    <section class="resumen-grid">
+
+        <article class="panel resumen-panel">
+
+            <div class="panel-header">
+
+                <div>
+                    <h2>Próximos vencimientos</h2>
+
+                    <p>
+                        Actividades que requieren seguimiento.
+                    </p>
+                </div>
+
+            </div>
+
+            <div id="proximosVencimientos">
+            </div>
+
+        </article>
+
+        <article class="panel resumen-panel">
+
+            <div class="panel-header">
+
+                <div>
+                    <h2>Actividad reciente</h2>
+
+                    <p>
+                        Últimos movimientos de las tareas.
+                    </p>
+                </div>
+
+            </div>
+
+            <div id="actividadReciente">
+            </div>
+
+        </article>
+
+    </section>
+
+</main>
+
+
+<!-- MODAL NUEVA TAREA / EDITAR TAREA -->
+
+<dialog id="modalTarea"
+        class="modal"
+        aria-labelledby="tituloModal">
+
+    <div class="modal-contenido">
+
+        <header class="modal-header">
+
+            <div>
+
+                <h2 id="tituloModal">
+                    Nueva tarea
+                </h2>
+
+                <p>
+                    Completa la información de la actividad.
+                </p>
+
+            </div>
+
+            <button type="button"
+                    class="btn-cerrar"
+                    id="btnCerrarModal"
+                    aria-label="Cerrar">
+                &times;
+            </button>
+
+        </header>
+
+
+        <form id="formTarea">
+
+            <div class="modal-body">
+
+                <input type="hidden" id="tareaId">
+
+                <div class="form-grid">
+
+                    <!-- TÍTULO -->
+
+                    <div class="campo campo-completo">
+
+                        <label for="tareaTitulo">
+                            Título de la tarea *
+                        </label>
+
+                        <input type="text"
+                               id="tareaTitulo"
+                               maxlength="150"
+                               placeholder="Ej. Contactar cliente"
+                               required>
+
+                    </div>
+
+
+                    <!-- CATEGORÍA -->
+
+                    <div class="campo">
+
+                        <label for="tareaCategoria">
+                            Categoría *
+                        </label>
+
+                        <select id="tareaCategoria" required>
+
+                            <option value="">
+                                Seleccionar categoría
+                            </option>
+
+                            <option value="comercial">
+                                Gestión comercial
+                            </option>
+
+                            <option value="seguimiento">
+                                Seguimiento
+                            </option>
+
+                            <option value="llamada">
+                                Llamada
+                            </option>
+
+                            <option value="documentacion">
+                                Documentación
+                            </option>
+
+                            <option value="administrativa">
+                                Administrativa
+                            </option>
+
+                            <option value="reunion">
+                                Reunión
+                            </option>
+
+                            <option value="otra">
+                                Otra
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- PRIORIDAD -->
+
+                    <div class="campo">
+
+                        <label for="tareaPrioridad">
+                            Prioridad *
+                        </label>
+
+                        <select id="tareaPrioridad" required>
+
+                            <option value="baja">Baja</option>
+
+                            <option value="media" selected>
+                                Media
+                            </option>
+
+                            <option value="alta">Alta</option>
+
+                            <option value="urgente">
+                                Urgente
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- CLIENTE -->
+
+                    <div class="campo">
+
+                        <label for="tareaCliente">
+                            Cliente relacionado
+                        </label>
+
+                        <select id="tareaCliente">
+
+                            <option value="">
+                                Sin cliente relacionado
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- RESPONSABLE -->
+
+                    <div class="campo">
+
+                        <label for="tareaResponsable">
+                            Responsable *
+                        </label>
+
+                        <select id="tareaResponsable" required>
+
+                            <option value="">
+                                Seleccionar responsable
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- FECHAS -->
+
+                    <div class="campo">
+
+                        <label for="tareaFechaInicio">
+                            Fecha de inicio *
+                        </label>
+
+                        <input type="date"
+                               id="tareaFechaInicio"
+                               required>
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label for="tareaFechaVencimiento">
+                            Fecha de vencimiento *
+                        </label>
+
+                        <input type="date"
+                               id="tareaFechaVencimiento"
+                               required>
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label for="tareaHoraVencimiento">
+                            Hora de vencimiento
+                        </label>
+
+                        <input type="time"
+                               id="tareaHoraVencimiento">
+
+                    </div>
+
+
+                    <!-- ESTADO -->
+
+                    <div class="campo">
+
+                        <label for="tareaEstado">
+                            Estado *
+                        </label>
+
+                        <select id="tareaEstado" required>
+
+                            <option value="pendiente">
+                                Pendiente
+                            </option>
+
+                            <option value="proceso">
+                                En proceso
+                            </option>
+
+                            <option value="completada">
+                                Completada
+                            </option>
+
+                            <option value="cancelada">
+                                Cancelada
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- PROGRESO -->
+
+                    <div class="campo">
+
+                        <label for="tareaProgreso">
+                            Progreso:
+                            <strong id="valorProgreso">0%</strong>
+                        </label>
+
+                        <input type="range"
+                               id="tareaProgreso"
+                               min="0"
+                               max="100"
+                               step="5"
+                               value="0">
+
+                    </div>
+
+
+                    <!-- RECORDATORIO -->
+
+                    <div class="campo">
+
+                        <label for="tareaRecordatorio">
+                            Recordatorio
+                        </label>
+
+                        <select id="tareaRecordatorio">
+
+                            <option value="0">
+                                Sin recordatorio
+                            </option>
+
+                            <option value="5">
+                                5 minutos antes
+                            </option>
+
+                            <option value="15">
+                                15 minutos antes
+                            </option>
+
+                            <option value="30">
+                                30 minutos antes
+                            </option>
+
+                            <option value="60">
+                                1 hora antes
+                            </option>
+
+                            <option value="1440">
+                                1 día antes
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- DESCRIPCIÓN -->
+
+                    <div class="campo campo-completo">
+
+                        <label for="tareaDescripcion">
+                            Descripción
+                        </label>
+
+                        <textarea id="tareaDescripcion"
+                                  rows="4"
+                                  maxlength="2000"
+                                  placeholder="Describe la actividad que se debe realizar."></textarea>
+
+                    </div>
+
+
+                    <!-- OBSERVACIONES -->
+
+                    <div class="campo campo-completo">
+
+                        <label for="tareaObservaciones">
+                            Observaciones
+                        </label>
+
+                        <textarea id="tareaObservaciones"
+                                  rows="3"
+                                  maxlength="2000"
+                                  placeholder="Información adicional de la tarea."></textarea>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MENSAJES DEL FORMULARIO -->
+
+                <div id="mensajeFormulario"
+                     class="mensaje-formulario"
+                     role="alert"
+                     hidden>
+                </div>
+
+            </div>
+
+
+            <!-- BOTONES DEL FORMULARIO -->
+
+            <footer class="modal-footer">
+
+                <button type="button"
+                        class="btn btn-secondary"
+                        id="btnCancelarTarea">
+                    Cancelar
+                </button>
+
+                <button type="submit"
+                        class="btn btn-primary"
+                        id="btnGuardarTarea">
+                    Guardar tarea
+                </button>
+
+            </footer>
+
+        </form>
+
+    </div>
+
+</dialog>
+
+
+<!-- MODAL DETALLE DE TAREA -->
+
+<dialog id="modalDetalle"
+        class="modal"
+        aria-labelledby="tituloDetalle">
+
+    <div class="modal-contenido">
+
+        <header class="modal-header">
+
+            <div>
+
+                <h2 id="tituloDetalle">
+                    Detalle de la tarea
+                </h2>
+
+                <p>
+                    Información e historial de la actividad.
+                </p>
+
+            </div>
+
+            <button type="button"
+                    class="btn-cerrar"
+                    id="btnCerrarDetalle"
+                    aria-label="Cerrar">
+                &times;
+            </button>
+
+        </header>
+
+
+        <div class="modal-body">
+
+            <div id="contenidoDetalle"
+                 class="detalle-grid">
+            </div>
+
+            <section class="historial-panel">
+
+                <h3>Historial de actividad</h3>
+
+                <div id="historialTarea">
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <footer class="modal-footer">
+
+            <button type="button"
+                    class="btn btn-secondary"
+                    id="btnCerrarDetalleFooter">
+                Cerrar
+            </button>
+
+            <button type="button"
+                    class="btn btn-primary"
+                    id="btnEditarDetalle">
+                Editar tarea
+            </button>
+
+        </footer>
+
+    </div>
+
+</dialog>
+
+
+<!-- NOTIFICACIONES -->
+
+<div id="toastContainer"
+     class="toast-container"
+     aria-live="polite">
+</div>
+
+</body>
+</html>

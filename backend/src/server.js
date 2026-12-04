@@ -19,6 +19,12 @@ const app = express();
 const PORT = process.env.PORT || 3002;
 const HOST = process.env.HOST || "127.0.0.1";
 const APP_ORIGIN = process.env.APP_ORIGIN;
+const APP_PUBLIC_ORIGIN = process.env.APP_PUBLIC_ORIGIN;
+
+const ORIGENES_PERMITIDOS = [
+    APP_ORIGIN,
+    APP_PUBLIC_ORIGIN
+].filter(Boolean);
 
 const SESSION_SECRET = process.env.SESSION_SECRET;
 const SESSION_MAX_AGE = Number(
@@ -41,24 +47,40 @@ if (!Number.isSafeInteger(SESSION_MAX_AGE) ||
 }
 // VALIDAR ORIGEN AUTORIZADO
 
+// ==========================================
+// VALIDAR ORIGENES AUTORIZADOS
+// ==========================================
+
 try {
 
-    const origen = new URL(APP_ORIGIN);
+    if (!APP_ORIGIN) {
+        throw new Error("APP_ORIGIN obligatorio.");
+    }
 
-    if (
-        !["http:", "https:"].includes(origen.protocol) ||
-        origen.origin !== APP_ORIGIN ||
-        (
-            process.env.NODE_ENV === "production" &&
+    for (const valor of ORIGENES_PERMITIDOS) {
+
+        const origen = new URL(valor);
+
+        if (
+            !["http:", "https:"].includes(origen.protocol) ||
+            origen.origin !== valor
+        ) {
+            throw new Error("Origen no valido.");
+        }
+
+        if (
+            (valor === APP_PUBLIC_ORIGIN ||
+             process.env.NODE_ENV === "production") &&
             origen.protocol !== "https:"
-        )
-    ) {
-        throw new Error("Origen no valido.");
+        ) {
+            throw new Error("HTTPS obligatorio.");
+        }
+
     }
 
 } catch (error) {
 
-    console.error("APP_ORIGIN no configurado o no valido.");
+    console.error("Origenes autorizados no validos.");
     process.exit(1);
 
 }
@@ -68,8 +90,18 @@ try {
 
 app.disable("x-powered-by");
 
+// CONFIAR EN EL PROXY LOCAL DE NGROK
+
+if (APP_PUBLIC_ORIGIN) {
+    app.set("trust proxy", "loopback");
+}
+
 app.use(helmet());
-app.use("/api", crearProteccionCSRF(APP_ORIGIN));
+
+app.use(
+    "/api",
+    crearProteccionCSRF(ORIGENES_PERMITIDOS)
+);
 
 app.use(express.json({ limit: "1mb" }));
 app.use(express.urlencoded({ extended: true }));
@@ -95,7 +127,9 @@ app.use(session({
 
     cookie: {
         httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
+        secure: process.env.NODE_ENV === "production"
+    ? true
+    : "auto",
         sameSite: "lax",
         maxAge: SESSION_MAX_AGE,
         path: "/"
