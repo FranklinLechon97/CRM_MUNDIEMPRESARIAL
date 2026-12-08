@@ -27,6 +27,10 @@ const ORIGENES_PERMITIDOS = [
 ].filter(Boolean);
 
 const SESSION_SECRET = process.env.SESSION_SECRET;
+const SESSION_COOKIE_NAME =
+    process.env.CRM_ENV === "prueba"
+        ? "crm.prueba.sid"
+        : "crm.sid";
 const SESSION_MAX_AGE = Number(
     process.env.SESSION_MAX_AGE || 28800000
 );
@@ -119,7 +123,7 @@ app.use(session({
         createTableIfMissing: false
     }),
 
-    name: "crm.sid",
+    name: SESSION_COOKIE_NAME,
     secret: SESSION_SECRET,
     resave: false,
     saveUninitialized: false,

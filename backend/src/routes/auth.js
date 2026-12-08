@@ -7,6 +7,12 @@ const { rateLimit } = require("express-rate-limit");
 const pool = require("../db/pool");
 
 const router = express.Router();
+// COOKIE SEGÚN EL ENTORNO
+
+const SESSION_COOKIE_NAME =
+    process.env.CRM_ENV === "prueba"
+        ? "crm.prueba.sid"
+        : "crm.sid";
 
 // ==========================================
 // PROTECCIÓN CONTRA INTENTOS EXCESIVOS
@@ -155,26 +161,121 @@ router.post("/login", loginLimiter, async (req, res) => {
 
 });
 
-// ==========================================
-// CONSULTAR SESIÓN ACTUAL
-// ==========================================
 
-router.get("/sesion", (req, res) => {
+ // ==========================================
+ // CONSULTAR SESIÓN ACTUAL EN TIEMPO REAL
+ // ==========================================
+
+router.get("/sesion", async (req, res) => {
 
     res.set("Cache-Control", "no-store");
 
-    if (!req.session.usuario) {
-        return res.status(401).json({
-            error: "No has iniciado sesión."
+    try {
+
+        if (!req.session?.usuario?.id) {
+
+            return res.status(401).json({
+                error: "No has iniciado sesión."
+            });
+
+        }
+
+        // CONSULTAR USUARIO ACTUAL
+
+        const resultadoUsuario = await pool.query(`
+            SELECT
+                id,
+                nombre,
+                correo,
+                rol,
+                activo
+            FROM public.usuarios
+            WHERE id = $1
+            LIMIT 1
+        `, [req.session.usuario.id]);
+
+        const usuario = resultadoUsuario.rows[0];
+
+        // VALIDAR QUE EL USUARIO SIGA ACTIVO
+
+        if (!usuario || usuario.activo !== true) {
+
+            return req.session.destroy(error => {
+
+                if (error) {
+
+                    console.error(
+                        "Error al invalidar sesión:",
+                        error.message
+                    );
+
+                    return res.status(500).json({
+                        error: "No se pudo invalidar la sesión."
+                    });
+
+                }
+
+                res.clearCookie(SESSION_COOKIE_NAME, {
+                    path: "/"
+                });
+
+                return res.status(401).json({
+                    error: "La sesión ya no es válida."
+                });
+
+            });
+
+        }
+
+        // CONSULTAR EMPRESAS AUTORIZADAS ACTUALES
+
+        const resultadoEmpresas = await pool.query(`
+            SELECT
+                e.id,
+                e.nombre,
+                e.codigo,
+                e.descripcion,
+                e.color,
+                e.logo
+            FROM public.empresas e
+            INNER JOIN public.usuarios_empresas ue
+                ON ue.empresa_id = e.id
+            WHERE ue.usuario_id = $1
+                AND ue.activo = TRUE
+                AND e.activo = TRUE
+            ORDER BY e.id
+        `, [usuario.id]);
+
+        // DEVOLVER INFORMACIÓN ACTUALIZADA
+
+        return res.json({
+
+            usuario: {
+                id: usuario.id,
+                nombre: usuario.nombre,
+                correo: usuario.correo,
+                rol: usuario.rol
+            },
+
+            empresas: resultadoEmpresas.rows
+
         });
+
+    } catch (error) {
+
+        console.error(
+            "Error al consultar sesión:",
+            error.message
+        );
+
+        return res.status(500).json({
+            error: "No se pudo consultar la sesión actual."
+        });
+
     }
 
-    res.json({
-        usuario: req.session.usuario,
-        empresas: req.session.empresas
-    });
-
 });
+
 
 // ==========================================
 // CERRAR SESIÓN
@@ -190,7 +291,7 @@ router.post("/logout", (req, res) => {
             });
         }
 
-        res.clearCookie("crm.sid", {
+       res.clearCookie(SESSION_COOKIE_NAME, {
             path: "/",
             httpOnly: true,
             sameSite: "lax",

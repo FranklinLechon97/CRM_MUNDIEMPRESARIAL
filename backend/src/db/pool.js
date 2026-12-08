@@ -3,9 +3,37 @@
 const path = require("path");
 const { Pool } = require("pg");
 
-require("dotenv").config({
-    path: path.resolve(__dirname, "../../.env")
+// =====================================================
+// CONFIGURACIÓN DEL ENTORNO
+// =====================================================
+
+const entornoPrueba = process.env.CRM_ENV === "prueba";
+
+const archivoEntorno = entornoPrueba
+    ? ".env.prueba"
+    : ".env";
+
+const configuracion = require("dotenv").config({
+    path: path.resolve(__dirname, "../../", archivoEntorno),
+    override: entornoPrueba
 });
+
+if (configuracion.error) {
+    throw new Error(
+        `No se pudo cargar el archivo ${archivoEntorno}`
+    );
+}
+
+// PROTEGER LA BASE ORIGINAL DURANTE LAS PRUEBAS
+
+if (
+    entornoPrueba &&
+    process.env.PGDATABASE !== "crm_empresarial_prueba"
+) {
+    throw new Error(
+        "El entorno de pruebas requiere la base crm_empresarial_prueba."
+    );
+}
 
 // ==========================================
 // CRM EMPRESARIAL

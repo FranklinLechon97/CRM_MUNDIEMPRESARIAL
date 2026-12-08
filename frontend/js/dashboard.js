@@ -568,7 +568,11 @@ menuRolesPermisos.hidden = true;
     // CAMBIAR EMPRESA
     // =================================================
 
-    function cambiarEmpresa(codigo, moduloDestino = null) {
+    function cambiarEmpresa(
+    codigo,
+    moduloDestino = null,
+    conservarModulo = false
+) {
 
         if (!usuarioActual) return;
 
@@ -632,6 +636,9 @@ menuRolesPermisos.hidden = true;
         );
 
         renderEmpresas();
+        if (conservarModulo) {
+    return;
+}
         if (moduloDestino && empresa &&
             MODULOS_REQUIEREN_EMPRESA.has(moduloDestino) &&
             window.ControlAccesos.puedeAccederModulo(moduloDestino)) {
@@ -648,6 +655,107 @@ menuRolesPermisos.hidden = true;
         }
 
     }
+        // =================================================
+    // ACTUALIZACIÓN AUTOMÁTICA DE EMPRESAS AUTORIZADAS
+    // =================================================
+
+    let actualizandoEmpresas = false;
+    let actualizacionPendiente = false;
+
+    async function actualizarEmpresasAutorizadas() {
+
+        actualizacionPendiente = true;
+
+        if (actualizandoEmpresas) return;
+
+        actualizandoEmpresas = true;
+
+        try {
+
+            while (actualizacionPendiente) {
+
+                actualizacionPendiente = false;
+
+                const sesionValida = await cargarSesion();
+
+                if (!sesionValida) {
+
+                    selector.disabled = true;
+                    selector.replaceChildren();
+                    grid.replaceChildren();
+
+                    mostrarEstado(
+                        "No se pudieron actualizar los accesos. Recarga la página."
+                    );
+
+                    window.location.reload();
+                    return;
+                }
+
+                const codigoAnterior = empresaActual;
+
+                const empresaDisponible = empresas.some(
+                    empresa => empresa.codigo === codigoAnterior
+                );
+
+                let codigoDestino;
+
+                if (
+                    codigoAnterior === "general" &&
+                    puedeVerGeneral()
+                ) {
+
+                    codigoDestino = "general";
+
+                } else if (empresaDisponible) {
+
+                    codigoDestino = codigoAnterior;
+
+                } else {
+
+                    codigoDestino = puedeVerGeneral()
+                        ? "general"
+                        : empresas[0].codigo;
+
+                }
+
+                cargarSelector();
+
+                cambiarEmpresa(
+                    codigoDestino,
+                    null,
+                    moduloActual === "Empresas"
+                );
+
+                mostrarEstado(
+                    "Empresas autorizadas actualizadas correctamente."
+                );
+
+            }
+
+        } catch (error) {
+
+            console.error(
+                "Error al actualizar empresas:",
+                error.message
+            );
+
+            mostrarEstado(
+                "No se pudo actualizar el selector empresarial."
+            );
+
+        } finally {
+
+            actualizandoEmpresas = false;
+
+        }
+
+    }
+
+    document.addEventListener(
+        "crm:empresas-actualizadas",
+        actualizarEmpresasAutorizadas
+    );
 
     selector.addEventListener("change", () => {
 
