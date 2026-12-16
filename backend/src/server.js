@@ -12,6 +12,8 @@ const authRoutes = require("./routes/auth");
 const seguridadRoutes = require("./routes/seguridad");
 const rolesRoutes = require("./routes/roles");
 const empresasRoutes = require("./routes/empresas");
+const usuariosRoutes = require("./routes/usuarios");
+const { autenticarPagina } = require("./middleware/autenticacion");
 const crearProteccionCSRF = require("./middleware/csrf");
 
 const app = express();
@@ -156,21 +158,12 @@ app.use("/api/auth", (req, res, next) => {
 app.use("/api/seguridad", seguridadRoutes);
 app.use("/api/roles", rolesRoutes);
 app.use("/api/empresas", empresasRoutes);
+app.use("/api/usuarios", usuariosRoutes);
 // ==========================================
 // PROTEGER PÁGINAS PRIVADAS
 // ==========================================
 
-app.use("/pages", (req, res, next) => {
-
-    res.set("Cache-Control", "no-store");
-
-    if (!req.session.usuario) {
-        return res.redirect("/login.html");
-    }
-
-    next();
-
-});
+app.use("/pages", autenticarPagina);
 
 // ==========================================
 // RUTA PRINCIPAL

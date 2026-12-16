@@ -55,12 +55,13 @@ router.post("/login", loginLimiter, async (req, res) => {
 
         const resultado = await pool.query(`
             SELECT
-                id,
-                nombre,
-                correo,
-                password_hash,
-                rol,
-                activo
+    id,
+    nombre,
+    correo,
+    password_hash,
+    rol,
+    activo,
+    version_sesion
             FROM public.usuarios
             WHERE LOWER(correo) = LOWER($1)
             LIMIT 1
@@ -128,7 +129,9 @@ router.post("/login", loginLimiter, async (req, res) => {
                 rol: usuario.rol
             };
 
-            req.session.empresas = empresas.rows;
+            req.session.version_sesion = String(usuario.version_sesion);
+
+req.session.empresas = empresas.rows;
 
             req.session.save(error => {
 
@@ -184,11 +187,12 @@ router.get("/sesion", async (req, res) => {
 
         const resultadoUsuario = await pool.query(`
             SELECT
-                id,
-                nombre,
-                correo,
-                rol,
-                activo
+    id,
+    nombre,
+    correo,
+    rol,
+    activo,
+    version_sesion
             FROM public.usuarios
             WHERE id = $1
             LIMIT 1
@@ -198,7 +202,13 @@ router.get("/sesion", async (req, res) => {
 
         // VALIDAR QUE EL USUARIO SIGA ACTIVO
 
-        if (!usuario || usuario.activo !== true) {
+        if (
+    !usuario ||
+    usuario.activo !== true ||
+    !req.session.version_sesion ||
+    String(usuario.version_sesion) !==
+        String(req.session.version_sesion)
+) {
 
             return req.session.destroy(error => {
 

@@ -4,45 +4,72 @@
 const pool = require("../db/pool");
 
 // ==========================================
-// CRM EMPRESARIAL
-// MIDDLEWARE DE AUTENTICACIÓN
+// CRM MUNDIEMPRESARIAL
+// MIDDLEWARE DE AUTENTICACIÓN Y SESIONES
 // ==========================================
 
-const autenticar = async (req, res, next) => {
+const SESSION_COOKIE_NAME =
+    process.env.CRM_ENV === "prueba"
+        ? "crm.prueba.sid"
+        : "crm.sid";
 
-    try {
+const ROLES_PERMITIDOS = new Set([
+    "administrador",
+    "supervisor",
+    "asesor"
+]);
 
-        res.set("Cache-Control", "no-store");
+// ==========================================
+// CONSULTAR Y VALIDAR SESIÓN
+// ==========================================
 
-        // VALIDAR SESIÓN
+async function validarSesion(req) {
 
-        if (!req.session || !req.session.usuario?.id) {
+    if (
+        !req.session?.usuario?.id ||
+        !req.session.version_sesion
+    ) {
+        return null;
+    }
 
-            return res.status(401).json({
-                error: "No has iniciado sesión."
-            });
+    const resultado = await pool.query(`
+        SELECT
+            id,
+            nombre,
+            correo,
+            rol,
+            activo,
+            version_sesion
+        FROM public.usuarios
+        WHERE id = $1
+        LIMIT 1
+    `, [req.session.usuario.id]);
 
-        }
+    const usuario = resultado.rows[0];
 
-        // CONSULTAR USUARIO ACTUAL
+    if (
+        !usuario ||
+        usuario.activo !== true ||
+        !ROLES_PERMITIDOS.has(usuario.rol) ||
+        String(usuario.version_sesion) !==
+            String(req.session.version_sesion)
+    ) {
+        return null;
+    }
 
-        const resultado = await pool.query(`
-            SELECT
-                id,
-                nombre,
-                correo,
-                rol,
-                activo
-            FROM public.usuarios
-            WHERE id = $1
-            LIMIT 1
-        `, [req.session.usuario.id]);
+    return usuario;
 
-        const usuario = resultado.rows[0];
+}
 
-        // VALIDAR ESTADO DEL USUARIO
+// ==========================================
+// INVALIDAR SESIÓN
+// ==========================================
 
-        if (!usuario || !usuario.activo) {
+async function invalidarSesion(req, res) {
+
+    if (req.session) {
+
+        await new Promise(resolve => {
 
             req.session.destroy(error => {
 
@@ -53,40 +80,44 @@ const autenticar = async (req, res, next) => {
                     );
                 }
 
-                res.clearCookie("crm.sid", {
-                    path: "/",
-                    httpOnly: true,
-                    sameSite: "lax",
-                    secure: process.env.NODE_ENV === "production"
-                });
-
-                return res.status(401).json({
-                    error: "Usuario inactivo o no autorizado."
-                });
+                resolve();
 
             });
 
-            return;
+        });
 
-        }
+    }
 
-        // VALIDAR ROL
+    res.clearCookie(SESSION_COOKIE_NAME, {
+        path: "/",
+        httpOnly: true,
+        sameSite: "lax",
+        secure: req.secure
+    });
 
-        const rolesPermitidos = [
-            "administrador",
-            "supervisor",
-            "asesor"
-        ];
+}
 
-        if (!rolesPermitidos.includes(usuario.rol)) {
+// ==========================================
+// PROTEGER API
+// ==========================================
 
-            return res.status(403).json({
-                error: "Rol de usuario no autorizado."
+const autenticar = async (req, res, next) => {
+
+    try {
+
+        res.set("Cache-Control", "no-store");
+
+        const usuario = await validarSesion(req);
+
+        if (!usuario) {
+
+            await invalidarSesion(req, res);
+
+            return res.status(401).json({
+                error: "La sesión ya no es válida. Inicia sesión nuevamente."
             });
 
         }
-
-        // INFORMACIÓN ACTUALIZADA DEL USUARIO
 
         req.usuario = {
             id: usuario.id,
@@ -95,7 +126,11 @@ const autenticar = async (req, res, next) => {
             rol: usuario.rol
         };
 
-        next();
+        req.versionSesion = String(
+            usuario.version_sesion
+        );
+
+        return next();
 
     } catch (error) {
 
@@ -112,6 +147,59 @@ const autenticar = async (req, res, next) => {
 
 };
 
+// ==========================================
+// PROTEGER PÁGINAS PRIVADAS
+// ==========================================
+
+const autenticarPagina = async (req, res, next) => {
+
+    try {
+
+        res.set("Cache-Control", "no-store");
+
+        const usuario = await validarSesion(req);
+
+        if (!usuario) {
+
+            await invalidarSesion(req, res);
+
+            return res.redirect("/login.html");
+
+        }
+
+        req.usuario = {
+            id: usuario.id,
+            nombre: usuario.nombre,
+            correo: usuario.correo,
+            rol: usuario.rol
+        };
+
+        req.versionSesion = String(
+            usuario.version_sesion
+        );
+
+        return next();
+
+    } catch (error) {
+
+        console.error(
+            "Error al validar página privada:",
+            error.message
+        );
+
+        return res.status(500).send(
+            "No se pudo validar la sesión."
+        );
+
+    }
+
+};
+
+// ==========================================
+// EXPORTAR MIDDLEWARE
+// ==========================================
+
 module.exports = {
-    autenticar
+    autenticar,
+    autenticarPagina
 };
