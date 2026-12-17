@@ -169,6 +169,17 @@
                     </p>
 
                 </div>
+                <button
+    type="button"
+    id="btnAuditoriaAsesores"
+    class="ase-btn ase-btn-secondary"
+    hidden>
+
+    <span data-icon="briefcase"></span>
+
+    Auditoría
+
+</button>
 
                 <button
                     type="button"
@@ -324,30 +335,41 @@
 
                 <span id="resultadoAsesores">
 
-                    Diseño disponible · Datos pendientes
+                    Cargando información comercial...
 
                 </span>
 
                 <div class="ase-pagination">
 
-                    <button type="button" disabled>
-                        Anterior
-                    </button>
+    <button
+        type="button"
+        id="anteriorAsesores"
+        disabled>
 
-                    <button
-                        type="button"
-                        class="ase-page-active"
-                        disabled>
+        Anterior
 
-                        1
+    </button>
 
-                    </button>
+    <button
+        type="button"
+        id="paginaAsesores"
+        class="ase-page-active"
+        disabled>
 
-                    <button type="button" disabled>
-                        Siguiente
-                    </button>
+        1 / 1
 
-                </div>
+    </button>
+
+    <button
+        type="button"
+        id="siguienteAsesores"
+        disabled>
+
+        Siguiente
+
+    </button>
+
+</div>
 
             </footer>
 
@@ -444,8 +466,7 @@
                                 </select>
 
                                 <small>
-                                    Usuarios disponibles pendientes
-                                    de conexión.
+                                    Seleccione un usuario activo con rol asesor.
                                 </small>
 
                             </div>
@@ -675,7 +696,7 @@
                                 <strong>Asesor activo</strong>
 
                                 <p>
-                                    Habilitado para la gestión comercial.
+                                    El estado se modifica desde las acciones del listado.
                                 </p>
 
                             </div>
@@ -683,12 +704,12 @@
                             <label class="ase-switch">
 
                                 <input
-                                    type="checkbox"
-                                    id="estadoAsesor"
-                                    name="activo"
-                                    aria-label="Asesor activo"
-                                    checked>
-
+    type="checkbox"
+    id="estadoAsesor"
+    name="activo"
+    aria-label="Perfil comercial activo"
+    disabled
+    checked>
                                 <span></span>
 
                             </label>
@@ -741,7 +762,70 @@
         </section>
 
     </div>
+    <!-- ==========================================
+     MODAL DE AUDITORÍA DE ASESORES
+=========================================== -->
 
+<div
+    id="modalAuditoriaAsesores"
+    class="ase-modal-overlay"
+    hidden>
+
+    <section
+        class="ase-modal ase-audit-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tituloAuditoriaAsesores">
+
+        <header class="ase-modal-header">
+
+            <div>
+
+                <h2 id="tituloAuditoriaAsesores">
+                    Auditoría de asesores
+                </h2>
+
+                <p>
+                    Últimos 100 movimientos registrados.
+                </p>
+
+            </div>
+
+            <button
+                type="button"
+                id="cerrarAuditoriaAsesores"
+                class="ase-close"
+                aria-label="Cerrar auditoría">
+
+                <span data-icon="close"></span>
+
+            </button>
+
+        </header>
+
+        <div
+            class="ase-modal-body"
+            id="contenidoAuditoriaAsesores"
+            aria-live="polite">
+
+        </div>
+
+        <footer class="ase-modal-footer">
+
+            <button
+                type="button"
+                id="salirAuditoriaAsesores"
+                class="ase-btn ase-btn-secondary">
+
+                Cerrar
+
+            </button>
+
+        </footer>
+
+    </section>
+
+</div>
 
     <!-- NOTIFICACIONES -->
 

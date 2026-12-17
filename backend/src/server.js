@@ -13,6 +13,7 @@ const seguridadRoutes = require("./routes/seguridad");
 const rolesRoutes = require("./routes/roles");
 const empresasRoutes = require("./routes/empresas");
 const usuariosRoutes = require("./routes/usuarios");
+const asesoresRoutes = require("./routes/asesores");
 const { autenticarPagina } = require("./middleware/autenticacion");
 const crearProteccionCSRF = require("./middleware/csrf");
 
@@ -159,6 +160,7 @@ app.use("/api/seguridad", seguridadRoutes);
 app.use("/api/roles", rolesRoutes);
 app.use("/api/empresas", empresasRoutes);
 app.use("/api/usuarios", usuariosRoutes);
+app.use("/api/asesores", asesoresRoutes);
 // ==========================================
 // PROTEGER PÁGINAS PRIVADAS
 // ==========================================
@@ -235,7 +237,19 @@ app.use((error, req, res, next) => {
 // INICIAR SERVIDOR
 // ==========================================
 
-app.listen(PORT, HOST, () => {
+const servidor = app.listen(PORT, HOST, (error) => {
+
+    if (error) {
+
+        console.error("======================================");
+        console.error("ERROR AL INICIAR EL SERVIDOR");
+        console.error("Codigo:", error.code);
+        console.error("Mensaje:", error.message);
+        console.error("======================================");
+
+        process.exit(1);
+
+    }
 
     console.log("======================================");
     console.log("       CRM EMPRESARIAL");
@@ -244,6 +258,12 @@ app.listen(PORT, HOST, () => {
     console.log("PostgreSQL configurado");
     console.log("Autenticacion habilitada");
     console.log(`URL: http://${HOST}:${PORT}`);
+    console.log(`Proceso PID: ${process.pid}`);
+    console.log(`Entorno: ${process.env.CRM_ENV || "original"}`);
     console.log("======================================");
 
+});
+
+servidor.on("close", () => {
+    console.log("[SERVIDOR] Conexion HTTP cerrada.");
 });
